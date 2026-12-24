@@ -287,8 +287,7 @@
 
     var WEEKS_PER_MONTH = 4.345; // 365 ÷ 7 ÷ 12
     var WITHHOLD_RATE = 0.033;   // 사업소득 원천징수 (소득세 3% + 지방소득세 0.3%)
-    var MIN_WAGE_2026 = 10320;   // 고용노동부고시 제2025-47호
-    var MIN_WAGE_2027 = 10700;   // 고용노동부고시 제2026-60호
+    var MIN_WAGE_2026 = 10320;   // 고용노동부고시 제2025-47호 (2027년 10,700원은 preset 버튼·안내 문구 참고)
 
     function num(id) {
       var n = parseFloat(document.getElementById(id).value);
@@ -368,9 +367,6 @@
       if (wage < MIN_WAGE_2026) {
         show('minWageNotice', true);
         setText('minWageText', '입력한 시급 ' + fmt(wage) + '은 2026년 최저임금 ' + fmt(MIN_WAGE_2026) + '보다 낮습니다. 최저임금에 미달하는 임금은 무효이며 최저임금 이상을 지급해야 합니다.');
-      } else if (wage < MIN_WAGE_2027) {
-        show('minWageNotice', true);
-        setText('minWageText', '입력한 시급 ' + fmt(wage) + '은 2026년 최저임금(' + fmt(MIN_WAGE_2026) + ') 이상이지만 2027년 최저임금 ' + fmt(MIN_WAGE_2027) + '보다는 낮습니다. 2027년 1월 1일부터는 10,700원 이상이어야 합니다.');
       }
 
       // 연장근로 안내
