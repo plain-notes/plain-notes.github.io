@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>연봉 실수령액 계산기 (2026년 4대보험·소득세 기준) | 담백한 노트</title>
+  <meta name="description" content="연봉과 비과세액, 부양가족 수를 입력하면 2026년 요율 기준으로 국민연금·건강보험·장기요양·고용보험과 소득세·지방소득세를 뺀 월 예상 실수령액을 항목별로 계산합니다.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://plain-notes.github.io/salary.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="담백한 노트">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="연봉 실수령액 계산기 (2026년 기준) | 담백한 노트">
+  <meta property="og:description" content="연봉·비과세액·부양가족 수를 입력하면 4대보험과 소득세를 뺀 월 예상 실수령액을 항목별로 보여 줍니다.">
+  <meta property="og:url" content="https://plain-notes.github.io/salary.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="연봉 실수령액 계산기 (2026년 기준) | 담백한 노트">
+  <meta name="twitter:description" content="2026년 4대보험 요율과 소득세를 반영한 월 예상 실수령액 계산기.">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google AdSense: 승인 후 사이트 소유 확인 스크립트와 광고 단위 코드를 이 자리에 추가하세요. (가짜 ID 넣지 않음) -->
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">담</span>담백한 노트</a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="salary.html" aria-current="page">연봉 실수령액</a>
+        <a href="severance.html">퇴직금</a>
+        <a href="rent.html">전월세 전환율</a>
+        <a href="guides/year-end-tax-2026.html">연말정산 가이드</a>
+        <a href="about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-head">
+        <nav class="crumbs" aria-label="현재 위치"><a href="index.html">홈</a><span>/</span><span>연봉 실수령액 계산기</span></nav>
+        <h1>연봉 실수령액 계산기</h1>
+        <p class="lead">연봉(세전)과 월 비과세액, 부양가족 수를 입력하면 2026년 요율 기준으로 4대보험과 소득세·지방소득세를 뺀 월 예상 실수령액을 항목별로 보여 줍니다.</p>
+      </div>
+
+      <section class="section" aria-label="연봉 실수령액 계산">
+        <div class="calc-grid">
+          <div class="panel">
+            <h2>내 조건 입력</h2>
+            <p class="panel-desc">입력하면 결과가 바로 바뀝니다. 값을 비우면 0으로 계산합니다.</p>
+
+            <div class="field">
+              <label for="annual">연봉 (세전)</label>
+              <div class="input-unit">
+                <input id="annual" type="number" inputmode="numeric" min="0" step="100" value="5000" autocomplete="off">
+                <span class="unit">만 원</span>
+              </div>
+              <span class="hint">예: 5,000만 원이면 5000을 입력하세요.</span>
+            </div>
+
+            <div class="field">
+              <label for="nontax">월 비과세액</label>
+              <div class="input-unit">
+                <input id="nontax" type="number" inputmode="numeric" min="0" step="1" value="20" autocomplete="off">
+                <span class="unit">만 원 / 월</span>
+              </div>
+              <span class="hint">식대 등 비과세 급여. 비과세가 없으면 0을 입력하세요.</span>
+            </div>
+
+            <div class="field">
+              <label for="dependents">부양가족 수 (본인 포함)</label>
+              <div class="input-unit">
+                <input id="dependents" type="number" inputmode="numeric" min="1" step="1" value="1" autocomplete="off">
+                <span class="unit">명</span>
+              </div>
+              <span class="hint">본인만이면 1명. 부양가족 1명당 기본공제 150만 원을 반영합니다.</span>
+            </div>
+          </div>
+
+          <div class="panel result-panel" aria-live="polite">
+            <p class="result-label">월 예상 실수령액</p>
+            <p class="result-value" id="netMonthly">—<small>원</small></p>
+            <p class="result-sub" id="resultSub">—</p>
+            <div class="result-stats">
+              <div class="stat"><span class="stat-label">월 공제 합계</span><span class="stat-value" id="statDeduct">—</span></div>
+              <div class="stat"><span class="stat-label">연 예상 실수령액</span><span class="stat-value" id="statNetAnnual">—</span></div>
+              <div class="stat"><span class="stat-label">월 4대보험</span><span class="stat-value" id="statInsurance">—</span></div>
+              <div class="stat"><span class="stat-label">월 소득세+지방세</span><span class="stat-value" id="statTax">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <h2>항목별 공제 내역</h2>
+          <p class="panel-desc">월 환산액과 연간 기준 금액을 함께 보여 줍니다. 원 단위는 반올림했습니다.</p>
+          <div class="table-wrap">
+            <table class="breakdown">
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col" class="num">월 금액</th>
+                  <th scope="col" class="num">연 금액</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>세전 급여 (비과세 포함)</td><td class="num" id="bGrossM">—</td><td class="num" id="bGrossY">—</td></tr>
+                <tr class="sub"><td>과세 급여</td><td class="num" id="bTaxableM">—</td><td class="num" id="bTaxableY">—</td></tr>
+                <tr class="sub"><td>비과세액</td><td class="num" id="bNonTaxM">—</td><td class="num" id="bNonTaxY">—</td></tr>
+                <tr><td>국민연금 (근로자 4.75%)</td><td class="num" id="bPensionM">—</td><td class="num" id="bPensionY">—</td></tr>
+                <tr><td>건강보험 (근로자 3.595%)</td><td class="num" id="bHealthM">—</td><td class="num" id="bHealthY">—</td></tr>
+                <tr><td>장기요양보험 (보수월액의 0.4724%)</td><td class="num" id="bCareM">—</td><td class="num" id="bCareY">—</td></tr>
+                <tr><td>고용보험 (근로자 0.9%)</td><td class="num" id="bEmployM">—</td><td class="num" id="bEmployY">—</td></tr>
+                <tr><td>소득세</td><td class="num" id="bIncomeTaxM">—</td><td class="num" id="bIncomeTaxY">—</td></tr>
+                <tr><td>지방소득세 (소득세의 10%)</td><td class="num" id="bLocalTaxM">—</td><td class="num" id="bLocalTaxY">—</td></tr>
+                <tr class="total"><td>공제 합계</td><td class="num" id="bDeductM">—</td><td class="num" id="bDeductY">—</td></tr>
+                <tr class="total"><td>예상 실수령액</td><td class="num" id="bNetM">—</td><td class="num" id="bNetY">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="disclaimer"><strong>참고용 추정치입니다.</strong> 실제 급여명세서·원천징수액은 회사 정산 방식, 상여 지급 시점, 각종 공제에 따라 달라질 수 있습니다.</p>
+        </div>
+      </section>
+
+      <section class="section notes" aria-labelledby="basis-title">
+        <div class="panel">
+          <h2 id="basis-title">계산 기준과 가정 (2026년)</h2>
+          <h3>4대보험 근로자 부담률</h3>
+          <ul>
+            <li><strong>국민연금</strong>: 4.75% (총 9.5%, 2026년부터 인상). 기준소득월액 하한 41만 원·상한 659만 원(2026.7.1.~2027.6.30.) 적용.</li>
+            <li><strong>건강보험</strong>: 3.595% (총 7.19%의 50%).</li>
+            <li><strong>장기요양보험</strong>: 보수월액의 0.4724% (장기요양보험료율 0.9448%의 50%, 근로자분 건강보험료의 13.14%).</li>
+            <li><strong>고용보험</strong>: 0.9% (실업급여분. 고용안정·직업능력개발사업 보험료는 사업주만 부담).</li>
+            <li>보험료는 비과세액을 뺀 <strong>과세 급여(보수월액)</strong>에 요율을 곱해 계산하며, 원 단위 미만은 버렸습니다.</li>
+          </ul>
+
+          <h3>소득세</h3>
+          <ul>
+            <li>연간 과세 급여에서 근로소득공제, 기본공제(본인 포함 1명당 150만 원), 4대보험 근로자 부담분(연금·건강·장기요양·고용 소득공제)을 차감한 금액을 과세표준으로 삼아 종합소득세율표를 적용했습니다.</li>
+            <li>근로소득세액공제(산출세액의 55% 또는 71.5만 원+초과분 30%, 총급여별 한도 74만/66만/50만/20만 원)와 표준세액공제 13만 원을 반영하고, 지방소득세는 소득세의 10%로 계산했습니다.</li>
+            <li>부양가족은 모두 기본공제 대상(1명당 150만 원)으로 가정했습니다. 부양가족 수에 따라 세액이 달라집니다.</li>
+          </ul>
+
+          <h3>반영하지 않은 항목</h3>
+          <ul>
+            <li>건강보험 보수월액 상·하한, 비과세 식대 외의 각종 비과세·수당, 상여·성과급 지급 시점에 따른 월별 변동.</li>
+            <li>특별세액공제(의료비·교육비·월세·기부금 등), 연금저축·IRP 세액공제, 자녀세액공제, 근로장려금 등.</li>
+            <li>회사의 월별 간이세액표 방식 원천징수(연간 정산과 차이가 날 수 있음)와 연말정산 환급·추징.</li>
+          </ul>
+          <p class="disclaimer"><strong>면책:</strong> 이 계산기는 참고용 추정치이며 실제 급여명세서와 다를 수 있습니다. 세무·노무 판단은 국세청(126)이나 세무·노무 전문가에게 확인하세요.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq-title">
+        <div class="section-head"><h2 id="faq-title">자주 묻는 질문</h2></div>
+        <div class="faq">
+          <details class="qa">
+            <summary>월 비과세액에는 무엇을 넣나요?</summary>
+            <div class="qa-body">
+              <p>식대(월 20만 원까지), 출산·보육수당, 연구보조비 등 세법상 비과세로 신고된 급여를 넣습니다. 회사 급여명세서의 '비과세' 항목을 확인해 월 금액으로 입력하세요. 비과세가 없으면 0입니다.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary>부양가족 수는 어떻게 세나요?</summary>
+            <div class="qa-body">
+              <p>본인을 포함해 기본공제 대상(연간 소득금액 100만 원 이하 등 요건 충족)인 배우자·자녀·부모 등의 수를 입력합니다. 본인만이면 1명입니다. 이 계산기는 1명당 150만 원의 기본공제만 반영하며, 경로우대·장애인 등 추가공제는 반영하지 않습니다.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary>연봉을 올리면 실수령액도 그만큼 오르나요?</summary>
+            <div class="qa-body">
+              <p>연봉이 오르면 4대보험료와 소득세도 함께 늘어나므로, 인상분 전액이 실수령액으로 더해지지는 않습니다. 국민연금은 기준소득월액 상한(월 659만 원)이 있어 고소득 구간에서는 더 이상 늘지 않습니다.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary>실제 급여명세서 금액과 왜 다른가요?</summary>
+            <div class="qa-body">
+              <p>회사는 월별 간이세액표로 원천징수하고 연말정산에서 정산하므로, 이 계산기의 연간 기준 추정치와 월별 공제액이 다를 수 있습니다. 상여·수당의 과세 여부, 식대 비과세, 회사별 정산 방식에 따라 차이가 나니 급여명세서와 함께 참고용으로만 사용하세요.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">담백한 노트</div>
+        <p>직장인을 위한 무료 계산기와 공식 자료 기반 생활·절세 가이드</p>
+      </div>
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        <a href="salary.html">연봉 실수령액 계산기</a>
+        <a href="severance.html">퇴직금 계산기</a>
+        <a href="rent.html">전월세 전환율 계산기</a>
+        <a href="guides/year-end-tax-2026.html">연말정산 가이드</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+      <p class="footer-note">© 2026 담백한 노트. 이 사이트의 계산 결과와 내용은 참고용 정보이며 법적·세무적 조언이 아닙니다.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var WON = 10000; // 만 원 → 원
+
+    function num(id) {
+      var v = document.getElementById(id).value;
+      var n = parseFloat(v);
+      return isFinite(n) ? n : 0;
+    }
+
+    function fmt(n) {
+      return Math.round(n).toLocaleString('ko-KR') + '원';
+    }
+
+    // 2026년 기준 근로자 부담 요율
+    var PENSION_RATE = 0.0475;   // 국민연금 (총 9.5%)
+    var HEALTH_RATE = 0.03595;   // 건강보험 (총 7.19%의 50%)
+    var CARE_RATE = 0.004724;    // 장기요양 (0.9448%의 50%)
+    var EMPLOY_RATE = 0.009;     // 고용보험 실업급여 (총 1.8%의 50%)
+    var PENSION_MIN_BASE = 410000;  // 기준소득월액 하한 (2026.7~2027.6)
+    var PENSION_MAX_BASE = 6590000; // 기준소득월액 상한 (2026.7~2027.6)
+
+    function calcSalary(annualMan, nontaxMonthlyMan, dependents) {
+      var annualGross = Math.max(0, annualMan) * WON;
+      var nonTaxAnnual = Math.min(annualGross, Math.max(0, nontaxMonthlyMan) * WON * 12);
+      var taxableAnnual = Math.max(0, annualGross - nonTaxAnnual);
+      var monthlyTaxable = taxableAnnual / 12;
+
+      // 4대보험 (월)
+      var pensionMonthly = 0;
+      if (monthlyTaxable > 0) {
+        var base = Math.min(Math.max(monthlyTaxable, PENSION_MIN_BASE), PENSION_MAX_BASE);
+        pensionMonthly = Math.floor(base * PENSION_RATE);
+      }
+      var healthMonthly = Math.floor(monthlyTaxable * HEALTH_RATE);
+      var careMonthly = Math.floor(monthlyTaxable * CARE_RATE);
+      var employMonthly = Math.floor(monthlyTaxable * EMPLOY_RATE);
+      var insMonthly = pensionMonthly + healthMonthly + careMonthly + employMonthly;
+      var insAnnual = insMonthly * 12;
+
+      // 근로소득공제
+      var g = taxableAnnual;
+      var earnedDed;
+      if (g <= 5000000) earnedDed = g * 0.7;
+      else if (g <= 15000000) earnedDed = 3500000 + (g - 5000000) * 0.4;
+      else if (g <= 45000000) earnedDed = 7500000 + (g - 15000000) * 0.15;
+      else if (g <= 100000000) earnedDed = 12000000 + (g - 45000000) * 0.05;
+      else earnedDed = 14750000 + (g - 100000000) * 0.02;
+
+      // 기본공제: 본인 포함 1명당 150만 원
+      var basicDed = Math.max(1, Math.round(dependents)) * 1500000;
+
+      // 과세표준 = 과세 급여 - 근로소득공제 - 기본공제 - 4대보험 소득공제
+      var taxBase = Math.max(0, g - earnedDed - basicDed - insAnnual);
+
+      // 종합소득세율표 [상한, 세율, 누진공제]
+      var brackets = [
+        [14000000, 0.06, 0],
+        [50000000, 0.15, 1260000],
+        [88000000, 0.24, 5760000],
+        [150000000, 0.35, 15440000],
+        [300000000, 0.38, 19940000],
+        [500000000, 0.40, 25940000],
+        [1000000000, 0.42, 35940000],
+        [Infinity, 0.45, 65940000]
+      ];
+      var rate = 0.45, prog = 65940000;
+      for (var i = 0; i < brackets.length; i++) {
+        if (taxBase <= brackets[i][0]) { rate = brackets[i][1]; prog = brackets[i][2]; break; }
+      }
+      var computedTax = Math.max(0, taxBase * rate - prog);
+
+      // 근로소득세액공제
+      var credit = computedTax <= 1300000
+        ? computedTax * 0.55
+        : 715000 + (computedTax - 1300000) * 0.3;
+      var creditCap;
+      if (g <= 33000000) creditCap = 740000;
+      else if (g <= 70000000) creditCap = 660000;
+      else if (g <= 120000000) creditCap = 500000;
+      else creditCap = 200000;
+      credit = Math.min(credit, creditCap);
+
+      // 표준세액공제 13만 원 (특별세액공제 미적용 가정)
+      var stdCredit = Math.min(130000, Math.max(0, computedTax - credit));
+
+      var incomeTaxAnnual = Math.max(0, computedTax - credit - stdCredit);
+      var localTaxAnnual = incomeTaxAnnual * 0.1;
+
+      return {
+        annualGross: annualGross,
+        nonTaxAnnual: nonTaxAnnual,
+        taxableAnnual: taxableAnnual,
+        monthlyTaxable: monthlyTaxable,
+        pensionMonthly: pensionMonthly,
+        healthMonthly: healthMonthly,
+        careMonthly: careMonthly,
+        employMonthly: employMonthly,
+        insMonthly: insMonthly,
+        insAnnual: insAnnual,
+        taxBase: taxBase,
+        computedTax: computedTax,
+        incomeTaxAnnual: incomeTaxAnnual,
+        localTaxAnnual: localTaxAnnual
+      };
+    }
+
+    function setText(id, text) {
+      document.getElementById(id).textContent = text;
+    }
+
+    function update() {
+      var annualMan = num('annual');
+      var nontaxMan = num('nontax');
+      var dependents = num('dependents');
+      if (dependents < 1) dependents = 1;
+
+      var r = calcSalary(annualMan, nontaxMan, dependents);
+
+      // 월 기준 표시값
+      var monthlyGross = Math.round(r.annualGross / 12);
+      var monthlyNonTax = Math.round(r.nonTaxAnnual / 12);
+      var monthlyTaxable = monthlyGross - monthlyNonTax;
+      var incomeTaxMonthly = Math.round(r.incomeTaxAnnual / 12);
+      var localTaxMonthly = Math.round(r.localTaxAnnual / 12);
+      var taxMonthly = incomeTaxMonthly + localTaxMonthly;
+      var deductMonthly = r.insMonthly + taxMonthly;
+      var netMonthly = monthlyGross - deductMonthly;
+      var netAnnual = netMonthly * 12;
+      var incomeTaxAnnual = Math.round(r.incomeTaxAnnual);
+      var localTaxAnnual = Math.round(r.localTaxAnnual);
+      var deductAnnual = r.insAnnual + incomeTaxAnnual + localTaxAnnual;
+
+      // 결과 카드
+      document.getElementById('netMonthly').innerHTML = fmt(netMonthly).replace('원', '') + '<small>원</small>';
+      setText('resultSub', '연봉 ' + fmt(r.annualGross).replace('원', '') + '원 기준 · 세전 월 ' + fmt(monthlyGross) + '에서 공제 후');
+      setText('statDeduct', fmt(deductMonthly));
+      setText('statNetAnnual', fmt(netAnnual));
+      setText('statInsurance', fmt(r.insMonthly));
+      setText('statTax', fmt(taxMonthly));
+
+      // 항목별 내역
+      setText('bGrossM', fmt(monthlyGross));
+      setText('bGrossY', fmt(r.annualGross));
+      setText('bTaxableM', fmt(monthlyTaxable));
+      setText('bTaxableY', fmt(r.taxableAnnual));
+      setText('bNonTaxM', fmt(monthlyNonTax));
+      setText('bNonTaxY', fmt(r.nonTaxAnnual));
+
+      setText('bPensionM', fmt(r.pensionMonthly));
+      setText('bPensionY', fmt(r.pensionMonthly * 12));
+      setText('bHealthM', fmt(r.healthMonthly));
+      setText('bHealthY', fmt(r.healthMonthly * 12));
+      setText('bCareM', fmt(r.careMonthly));
+      setText('bCareY', fmt(r.careMonthly * 12));
+      setText('bEmployM', fmt(r.employMonthly));
+      setText('bEmployY', fmt(r.employMonthly * 12));
+
+      setText('bIncomeTaxM', fmt(incomeTaxMonthly));
+      setText('bIncomeTaxY', fmt(incomeTaxAnnual));
+      setText('bLocalTaxM', fmt(localTaxMonthly));
+      setText('bLocalTaxY', fmt(localTaxAnnual));
+
+      setText('bDeductM', fmt(deductMonthly));
+      setText('bDeductY', fmt(deductAnnual));
+      setText('bNetM', fmt(netMonthly));
+      setText('bNetY', fmt(netAnnual));
+    }
+
+    ['annual', 'nontax', 'dependents'].forEach(function (id) {
+      var el = document.getElementById(id);
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+
+    update();
+  })();
+  </script>
+</body>
+</html>
