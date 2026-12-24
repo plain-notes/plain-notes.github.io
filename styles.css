@@ -219,6 +219,8 @@ a:hover { color: var(--accent); }
 
 a.card:hover { border-color: var(--accent); transform: translateY(-2px); color: inherit; }
 
+.card > .tag { align-self: flex-start; }
+
 .card-icon {
   width: 40px;
   height: 40px;
