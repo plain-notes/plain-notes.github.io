@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>담백한 노트 — 직장인 무료 계산기와 생활·절세 가이드</title>
-  <meta name="description" content="연봉 실수령액, 퇴직금, 전월세 전환율을 브라우저에서 바로 계산하고, 국세청 등 공식 자료로 정리한 연말정산 가이드를 확인하세요. 회원가입 없이 무료입니다.">
+  <title>담백한 노트 — 직장인 무료 계산기 5종과 생활·절세 가이드</title>
+  <meta name="description" content="연봉 실수령액, 퇴직금, 주휴수당, 연차수당, 전월세 전환율을 브라우저에서 바로 계산하고, 국세청 등 공식 자료로 정리한 연말정산·실업급여 가이드를 확인하세요. 회원가입 없이 무료입니다.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://plain-notes.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="담백한 노트">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="담백한 노트 — 직장인 무료 계산기와 생활·절세 가이드">
-  <meta property="og:description" content="연봉 실수령액·퇴직금·전월세 전환율 계산기와 공식 자료 기반 연말정산 가이드. 입력값은 브라우저에서만 처리됩니다.">
+  <meta property="og:title" content="담백한 노트 — 직장인 무료 계산기 5종과 생활·절세 가이드">
+  <meta property="og:description" content="연봉 실수령액·퇴직금·주휴수당·연차수당·전월세 전환율 계산기와 공식 자료 기반 연말정산·실업급여 가이드. 입력값은 브라우저에서만 처리됩니다.">
   <meta property="og:url" content="https://plain-notes.github.io/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="담백한 노트 — 직장인 무료 계산기와 생활·절세 가이드">
-  <meta name="twitter:description" content="연봉 실수령액·퇴직금·전월세 전환율 계산기와 공식 자료 기반 연말정산 가이드.">
+  <meta name="twitter:title" content="담백한 노트 — 직장인 무료 계산기 5종과 생활·절세 가이드">
+  <meta name="twitter:description" content="연봉 실수령액·퇴직금·주휴수당·연차수당·전월세 전환율 계산기와 공식 자료 기반 연말정산·실업급여 가이드.">
   <meta name="theme-color" content="#f7f6f2">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -30,8 +30,10 @@
       <nav class="site-nav" aria-label="주요 메뉴">
         <a href="salary.html">연봉 실수령액</a>
         <a href="severance.html">퇴직금</a>
-        <a href="rent.html">전월세 전환율</a>
-        <a href="guides/year-end-tax-2026.html">연말정산 가이드</a>
+        <a href="weekly-holiday.html">주휴수당</a>
+        <a href="annual-leave.html">연차수당</a>
+        <a href="rent.html">전월세</a>
+        <a href="#guides">가이드</a>
         <a href="about.html">소개</a>
       </nav>
     </div>
@@ -42,18 +44,18 @@
       <div class="container">
         <span class="eyebrow">무료 · 회원가입 없음 · 입력값은 브라우저에서만 처리</span>
         <h1>돈이 새는 곳을<br>한 번에 확인하는 담백한 계산</h1>
-        <p class="lead">연봉 실수령액, 퇴직금, 전월세 전환율을 2026년 기준으로 계산하고, 국세청 등 공식 자료로 정리한 일정·가이드를 담았습니다.</p>
+        <p class="lead">연봉 실수령액, 퇴직금, 주휴수당, 연차수당, 전월세 전환율을 2026년 기준으로 계산하고, 국세청·고용노동부 등 공식 자료로 정리한 일정·가이드를 담았습니다.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="salary.html">연봉 실수령액 계산하기</a>
-          <a class="btn btn-ghost" href="guides/year-end-tax-2026.html">연말정산 일정 보기</a>
+          <a class="btn btn-ghost" href="annual-leave.html">연차수당 계산하기</a>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="calculators-title">
+    <section class="section" id="calculators" aria-labelledby="calculators-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="calculators-title">계산기 3종</h2>
+          <h2 id="calculators-title">계산기 5종</h2>
           <p>입력하면 바로 결과가 바뀝니다. 숫자는 서버로 전송되지 않습니다.</p>
         </div>
         <div class="card-grid">
@@ -77,6 +79,26 @@
             <span class="card-more">계산하기 →</span>
           </a>
 
+          <a class="card" href="weekly-holiday.html">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            </span>
+            <span class="tag">2026·2027 최저임금</span>
+            <h3>주휴수당 · 알바 월급 계산기</h3>
+            <p>시급과 주당 근무일수·시간을 넣으면 주휴수당 발생 여부, 주급(주휴 포함·제외), 월 예상 급여(4.345주 기준), 3.3% 원천징수 참고 금액을 계산합니다.</p>
+            <span class="card-more">계산하기 →</span>
+          </a>
+
+          <a class="card" href="annual-leave.html">
+            <span class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18M9 15.5l2 2 4-4"/></svg>
+            </span>
+            <span class="tag">근로기준법 제60조</span>
+            <h3>연차수당 · 연차 발생일수 계산기</h3>
+            <p>입사일과 기준일, 사용한 연차, 통상임금을 넣으면 근속기간, 발생 연차일수(3년 이상 가산 포함), 잔여 연차, 예상 미사용 연차수당을 계산합니다.</p>
+            <span class="card-more">계산하기 →</span>
+          </a>
+
           <a class="card" href="rent.html">
             <span class="card-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
@@ -90,11 +112,11 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="guide-title">
+    <section class="section" id="guides" aria-labelledby="guide-title">
       <div class="container">
         <div class="section-head">
           <h2 id="guide-title">공식 자료 가이드</h2>
-          <p>국세청 보도자료 등 1차 자료를 확인해 정리합니다.</p>
+          <p>국세청·고용노동부·법령 등 1차 자료를 확인해 정리합니다.</p>
         </div>
         <a class="card-guide" href="guides/year-end-tax-2026.html">
           <div>
@@ -107,6 +129,19 @@
             <li><span class="dl-label">회사 명단 등록·수정</span><span class="dl-date">2027.1.14(목)까지</span></li>
             <li><span class="dl-label">근로자 동의(확인)</span><span class="dl-date">2027.1.19(화)까지</span></li>
             <li><span class="dl-label">국세청 → 회사 자료 제공</span><span class="dl-date">2027.1.20(수)~22(금)</span></li>
+          </ul>
+        </a>
+        <a class="card-guide" href="guides/unemployment-benefit-2026.html" style="margin-top:16px">
+          <div>
+            <span class="tag">가이드 · 실업급여</span>
+            <h3>2026년 실업급여(구직급여) 조건·수령액·신청 절차 총정리</h3>
+            <p>이직일 이전 18개월 중 180일 이상, 비자발적 이직. 2026년 이직자가 받는 1일 수령액(상한·하한), 연령·가입기간별 120~270일 소정급여일수, 고용24 신청 절차와 2027년·2028년 변경 사항을 공식 자료로 정리했습니다.</p>
+            <span class="card-more">가이드 읽기 →</span>
+          </div>
+          <ul class="date-list" aria-label="핵심 수치">
+            <li><span class="dl-label">1일 상한액</span><span class="dl-date">68,100원</span></li>
+            <li><span class="dl-label">1일 하한액 (8시간)</span><span class="dl-date">66,048원</span></li>
+            <li><span class="dl-label">지급 일수</span><span class="dl-date">120 ~ 270일</span></li>
           </ul>
         </a>
       </div>
@@ -124,7 +159,7 @@
           </div>
           <div class="card">
             <h3>공식 자료 기준</h3>
-            <p>요율과 일정은 국세청·보건복지부·법령 등 공식 자료를 확인해 정리하고, 기준 연도와 가정을 각 페이지에 적습니다.</p>
+            <p>요율과 일정은 국세청·고용노동부·법령 등 공식 자료를 확인해 정리하고, 기준 연도와 가정을 각 페이지에 적습니다.</p>
           </div>
           <div class="card">
             <h3>참고용 추정치</h3>
@@ -144,8 +179,11 @@
       <nav class="footer-nav" aria-label="바닥글 메뉴">
         <a href="salary.html">연봉 실수령액 계산기</a>
         <a href="severance.html">퇴직금 계산기</a>
+        <a href="weekly-holiday.html">주휴수당 계산기</a>
+        <a href="annual-leave.html">연차수당 계산기</a>
         <a href="rent.html">전월세 전환율 계산기</a>
         <a href="guides/year-end-tax-2026.html">연말정산 가이드</a>
+        <a href="guides/unemployment-benefit-2026.html">실업급여 가이드</a>
         <a href="about.html">소개</a>
         <a href="privacy.html">개인정보처리방침</a>
       </nav>
