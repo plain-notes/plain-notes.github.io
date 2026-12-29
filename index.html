@@ -53,7 +53,7 @@
       <div class="container">
         <span class="eyebrow">무료 · 회원가입 없음 · 입력값은 브라우저에서만 처리</span>
         <h1>돈이 새는 곳을<br>한 번에 확인하는 담백한 계산</h1>
-        <p class="lead">연봉 실수령액, 퇴직금, 주휴수당, 연차수당, 전월세 전환율, 실업급여 모의계산기, 연장·야간·휴일근로수당, 주택 취득세, 예금·적금 이자, 대출 이자, 부동산 중개보수, DSR, 증여세, 육아휴직 급여 계산기를 2026년 기준으로 계산하고, 국세청·고용노동부 등 공식 자료로 정리한 일정·가이드를 담았습니다.</p>
+        <p class="lead">연봉·퇴직금·세금·대출까지, 공식 자료를 기준으로 정리한 계산기 14종과 가이드 5종. 숫자는 서버로 보내지 않고 브라우저 안에서만 계산합니다.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="salary.html">연봉 실수령액 계산하기</a>
           <a class="btn btn-ghost" href="annual-leave.html">연차수당 계산하기</a>
@@ -65,148 +65,212 @@
       <div class="container">
         <div class="section-head">
           <h2 id="calculators-title">계산기 14종</h2>
-          <p>입력하면 바로 결과가 바뀝니다. 숫자는 서버로 전송되지 않습니다.</p>
+          <p>분류를 고르면 바로 걸러집니다. 입력하면 결과가 즉시 바뀝니다.</p>
         </div>
-        <div class="card-grid">
-          <a class="card" href="salary.html">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01M8 18h6"/></svg>
-            </span>
-            <span class="tag">2026년 요율 기준</span>
-            <h3>연봉 실수령액 계산기</h3>
-            <p>연봉과 비과세액을 넣으면 4대보험(국민연금·건강·장기요양·고용)과 소득세·지방소득세를 뺀 월 예상 실수령액을 항목별로 보여 줍니다.</p>
-            <span class="card-more">계산하기 →</span>
-          </a>
 
-          <a class="card" href="severance.html">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18M12 12v3"/></svg>
-            </span>
-            <span class="tag">근로기준법 기준</span>
-            <h3>퇴직금 계산기</h3>
-            <p>입사일·퇴사일과 최근 3개월 급여, 연간 상여금·연차수당으로 재직일수, 1일 평균임금, 예상 퇴직금(세전)을 계산합니다.</p>
-            <span class="card-more">계산하기 →</span>
-          </a>
+        <div class="filter-bar" role="group" aria-label="계산기 분류 필터">
+          <button type="button" class="filter-pill" data-filter="all" data-label="전체" aria-pressed="true" aria-controls="calc-groups">전체 <span class="count">14</span></button>
+          <button type="button" class="filter-pill" data-filter="pay" data-label="급여·근로" aria-pressed="false" aria-controls="calc-groups">급여·근로 <span class="count">6</span></button>
+          <button type="button" class="filter-pill" data-filter="estate" data-label="부동산·대출" aria-pressed="false" aria-controls="calc-groups">부동산·대출 <span class="count">4</span></button>
+          <button type="button" class="filter-pill" data-filter="finance" data-label="금융·세금·육아" aria-pressed="false" aria-controls="calc-groups">금융·세금·육아 <span class="count">4</span></button>
+        </div>
+        <p class="sr-only" id="filterStatus" role="status" aria-live="polite"></p>
 
-          <a class="card" href="weekly-holiday.html">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-            </span>
-            <span class="tag">2026·2027 최저임금</span>
-            <h3>주휴수당 · 알바 월급 계산기</h3>
-            <p>시급과 주당 근무일수·시간을 넣으면 주휴수당 발생 여부, 주급(주휴 포함·제외), 월 예상 급여(4.345주 기준), 3.3% 원천징수 참고 금액을 계산합니다.</p>
-            <span class="card-more">계산하기 →</span>
-          </a>
+        <div id="calc-groups">
+          <section class="calc-group" data-cat="pay" aria-labelledby="cat-pay">
+            <div class="group-head">
+              <h3 class="group-label" id="cat-pay">급여·근로</h3>
+              <span class="group-count">6개</span>
+              <p class="group-desc">월급·퇴직금·수당·실업급여</p>
+            </div>
+            <div class="card-grid">
+              <a class="card" href="salary.html">
+                <span class="card-top">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h2M12 11h2M16 11h.01M8 15h2M12 15h2M16 15h.01M8 18h6"/></svg>
+                  </span>
+                  <span class="tag">2026년 요율 기준</span>
+                </span>
+                <h3>연봉 실수령액 계산기</h3>
+                <p class="card-desc">연봉·비과세액으로 4대보험·소득세 뺀 월 실수령액 계산</p>
+                <span class="card-more">계산하기 <span class="arrow" aria-hidden="true">→</span></span>
+              </a>
 
-          <a class="card" href="annual-leave.html">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18M9 15.5l2 2 4-4"/></svg>
-            </span>
-            <span class="tag">근로기준법 제60조</span>
-            <h3>연차수당 · 연차 발생일수 계산기</h3>
-            <p>입사일과 기준일, 사용한 연차, 통상임금을 넣으면 근속기간, 발생 연차일수(3년 이상 가산 포함), 잔여 연차, 예상 미사용 연차수당을 계산합니다.</p>
-            <span class="card-more">계산하기 →</span>
-          </a>
+              <a class="card" href="severance.html">
+                <span class="card-top">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12h18M12 12v3"/></svg>
+                  </span>
+                  <span class="tag">근로기준법 기준</span>
+                </span>
+                <h3>퇴직금 계산기</h3>
+                <p class="card-desc">입사·퇴사일과 급여로 재직일수·평균임금·퇴직금 계산</p>
+                <span class="card-more">계산하기 <span class="arrow" aria-hidden="true">→</span></span>
+              </a>
 
-          <a class="card" href="rent.html">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
-            </span>
-            <span class="tag">양방향 계산</span>
-            <h3>전월세 전환율 계산기</h3>
-            <p>보증금을 월세로, 월세를 보증금으로 서로 바꿔 계산합니다. 기준 전환율은 직접 바꿀 수 있고 기본값은 5.0%입니다.</p>
-            <span class="card-more">계산하기 →</span>
-          </a>
+              <a class="card" href="weekly-holiday.html">
+                <span class="card-top">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+                  </span>
+                  <span class="tag">2026·2027 최저임금</span>
+                </span>
+                <h3>주휴수당 · 알바 월급 계산기</h3>
+                <p class="card-desc">시급·근무시간으로 주휴수당과 월 예상 급여 계산</p>
+                <span class="card-more">계산하기 <span class="arrow" aria-hidden="true">→</span></span>
+              </a>
 
-          <a class="card" href="unemployment-calc.html">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg>
-            </span>
-            <span class="tag">2026년 이직자 기준</span>
-            <h3>실업급여(구직급여) 모의계산기</h3>
-            <p>이직 전 3개월 평균임금과 나이·고용보험 가입기간을 넣으면 1일 수령액(상한 68,100원·하한 66,048원), 소정급여일수(120~270일), 예상 총 수령액을 계산합니다.</p>
-            <span class="card-more">계산하기 →</span>
-          </a>
+              <a class="card" href="annual-leave.html">
+                <span class="card-top">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10h18M9 15.5l2 2 4-4"/></svg>
+                  </span>
+                  <span class="tag">근로기준법 제60조</span>
+                </span>
+                <h3>연차수당 · 연차 발생일수 계산기</h3>
+                <p class="card-desc">입사일 기준 연차 발생일수와 미사용 연차수당 계산</p>
+                <span class="card-more">계산하기 <span class="arrow" aria-hidden="true">→</span></span>
+              </a>
 
-          <a class="card" href="overtime-pay.html">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2M5 3.5 2.5 6M19 3.5 21.5 6"/></svg>
-            </span>
-            <span class="tag">근로기준법 제56조</span>
-            <h3>연장·야간·휴일근로수당 계산기</h3>
-            <p>통상시급과 연장·야간·휴일근로 시간을 넣으면 1.5배·2배·중복 가산을 반영해 주당·월 환산 수당을 계산합니다.</p>
-            <span class="card-more">계산하기 →</span>
-          </a>
+              <a class="card" href="unemployment-calc.html">
+                <span class="card-top">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/></svg>
+                  </span>
+                  <span class="tag">2026년 이직자 기준</span>
+                </span>
+                <h3>실업급여(구직급여) 모의계산기</h3>
+                <p class="card-desc">평균임금·나이·가입기간으로 1일 수령액과 총 수령액 계산</p>
+                <span class="card-more">계산하기 <span class="arrow" aria-hidden="true">→</span></span>
+              </a>
 
-          <a class="card" href="acquisition-tax.html">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 13h5M9.5 15.5h5M12 11.5v6"/></svg>
-            </span>
-            <span class="tag">2026년 지방세법 세율</span>
-            <h3>주택 취득세 계산기</h3>
-            <p>취득가액·주택 수·조정대상지역·면적을 넣으면 취득세·지방교육세·농어촌특별세와 생애최초 감면 후 세액을 계산합니다.</p>
-            <span class="card-more">계산하기 →</span>
-          </a>
+              <a class="card" href="overtime-pay.html">
+                <span class="card-top">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2M5 3.5 2.5 6M19 3.5 21.5 6"/></svg>
+                  </span>
+                  <span class="tag">근로기준법 제56조</span>
+                </span>
+                <h3>연장·야간·휴일근로수당 계산기</h3>
+                <p class="card-desc">통상시급과 근로시간으로 1.5·2배 가산수당 계산</p>
+                <span class="card-more">계산하기 <span class="arrow" aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </section>
 
-          <a class="card" href="savings-calc.html">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.5" rx="6.5" ry="2.8"/><path d="M5.5 6.5v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-5M5.5 11.5v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-5"/></svg>
-            </span>
-            <span class="tag">이자소득세 15.4% 반영</span>
-            <h3>예금·적금 이자 계산기</h3>
-            <p>원금(월 납입액)·연 이율·기간을 넣으면 단리·월복리 세전 이자와 세금 15.4%를 뺀 세후 이자, 만기 수령액, 세후 수익률을 계산합니다.</p>
-            <span class="card-more">계산하기 →</span>
-          </a>
+          <section class="calc-group" data-cat="estate" aria-labelledby="cat-estate">
+            <div class="group-head">
+              <h3 class="group-label" id="cat-estate">부동산·대출</h3>
+              <span class="group-count">4개</span>
+              <p class="group-desc">전월세·취득세·중개보수·DSR</p>
+            </div>
+            <div class="card-grid grid-2">
+              <a class="card" href="rent.html">
+                <span class="card-top">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>
+                  </span>
+                  <span class="tag">양방향 계산</span>
+                </span>
+                <h3>전월세 전환율 계산기</h3>
+                <p class="card-desc">보증금 ↔ 월세, 전환율 기준으로 서로 바꿔 계산</p>
+                <span class="card-more">계산하기 <span class="arrow" aria-hidden="true">→</span></span>
+              </a>
 
-          <a class="card" href="loan-calc.html">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 15.5l7-7M9.5 9.5h.01M14.5 14.5h.01"/></svg>
-            </span>
-            <span class="tag">세 방식 상환 비교</span>
-            <h3>대출 이자 계산기</h3>
-            <p>대출금액·연 이율·기간·거치기간을 넣으면 원리금균등·원금균등·만기일시상환의 월 상환액과 총 이자를 비교하고 연차별 상환 요약을 보여 줍니다.</p>
-            <span class="card-more">계산하기 →</span>
-          </a>
+              <a class="card" href="acquisition-tax.html">
+                <span class="card-top">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 13h5M9.5 15.5h5M12 11.5v6"/></svg>
+                  </span>
+                  <span class="tag">2026년 지방세법 세율</span>
+                </span>
+                <h3>주택 취득세 계산기</h3>
+                <p class="card-desc">취득가액·주택 수로 취득세와 생애최초 감면 후 세액 계산</p>
+                <span class="card-more">계산하기 <span class="arrow" aria-hidden="true">→</span></span>
+              </a>
 
-          <a class="card" href="brokerage-fee.html">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M4 20h16"/><path d="M9 20v-6h6v6"/><path d="M7.5 11h.01M16.5 11h.01"/></svg>
-            </span>
-            <span class="tag">공인중개사법 상한요율</span>
-            <h3>부동산 중개보수(복비) 계산기</h3>
-            <p>매매·전세·월세 거래금액과 주택·오피스텔·상가 구분을 넣으면 법정 상한 중개보수와 한도액, 월세 환산(×100·5천만 원 미만 ×70), 부가세 10% 별도 금액을 계산합니다.</p>
-            <span class="card-more">계산하기 →</span>
-          </a>
+              <a class="card" href="brokerage-fee.html">
+                <span class="card-top">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9l8-5 8 5v11"/><path d="M4 20h16"/><path d="M9 20v-6h6v6"/><path d="M7.5 11h.01M16.5 11h.01"/></svg>
+                  </span>
+                  <span class="tag">공인중개사법 상한요율</span>
+                </span>
+                <h3>부동산 중개보수(복비) 계산기</h3>
+                <p class="card-desc">매매·전세·월세 법정 상한 중개보수와 부가세 계산</p>
+                <span class="card-more">계산하기 <span class="arrow" aria-hidden="true">→</span></span>
+              </a>
 
-          <a class="card" href="dsr-calc.html">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19a8 8 0 1 1 16 0"/><path d="M12 19l4-7"/><path d="M12 8v.01"/></svg>
-            </span>
-            <span class="tag">2026년 스트레스 DSR 기준</span>
-            <h3>DSR(총부채원리금상환비율) 계산기</h3>
-            <p>연 소득과 기존·신규 대출(주담대·신용대출·기타대출)을 넣으면 연간 원리금 상환액과 DSR을 계산해 은행권 40%·비은행권 50% 기준, 스트레스 DSR(3.0%p·0.75%p·1.5%p)과 비교합니다.</p>
-            <span class="card-more">계산하기 →</span>
-          </a>
+              <a class="card" href="dsr-calc.html">
+                <span class="card-top">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19a8 8 0 1 1 16 0"/><path d="M12 19l4-7"/><path d="M12 8v.01"/></svg>
+                  </span>
+                  <span class="tag">2026년 스트레스 DSR 기준</span>
+                </span>
+                <h3>DSR(총부채원리금상환비율) 계산기</h3>
+                <p class="card-desc">연 소득·대출로 DSR과 스트레스 DSR 기준 충족 여부 확인</p>
+                <span class="card-more">계산하기 <span class="arrow" aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </section>
 
-          <a class="card" href="gift-tax.html">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12.5h18M12 8c-2-3-5-3-5-1s2.5 1 5 1c2.5 0 5 .5 5-1s-3-2-5 1z"/></svg>
-            </span>
-            <span class="tag">2026년 상속·증여세법</span>
-            <h3>증여세 계산기</h3>
-            <p>증여재산가액과 관계(배우자 6억·직계존속 5천만·미성년 2천만·직계비속 5천만·기타친족 1천만)를 넣으면 증여재산공제, 혼인·출산 공제 1억 원, 누진세율 10~50%, 신고세액공제 3%, 세대생략 30% 할증과 10년 합산을 반영해 예상 증여세를 계산합니다.</p>
-            <span class="card-more">계산하기 →</span>
-          </a>
+          <section class="calc-group" data-cat="finance" aria-labelledby="cat-finance">
+            <div class="group-head">
+              <h3 class="group-label" id="cat-finance">금융·세금·육아</h3>
+              <span class="group-count">4개</span>
+              <p class="group-desc">예적금·대출이자·증여세·육아휴직</p>
+            </div>
+            <div class="card-grid grid-2">
+              <a class="card" href="savings-calc.html">
+                <span class="card-top">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.5" rx="6.5" ry="2.8"/><path d="M5.5 6.5v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-5M5.5 11.5v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-5"/></svg>
+                  </span>
+                  <span class="tag">이자소득세 15.4% 반영</span>
+                </span>
+                <h3>예금·적금 이자 계산기</h3>
+                <p class="card-desc">원금·이율·기간으로 세전·세후 이자와 만기 수령액 계산</p>
+                <span class="card-more">계산하기 <span class="arrow" aria-hidden="true">→</span></span>
+              </a>
 
-          <a class="card" href="parental-leave.html">
-            <span class="card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9a4 4 0 0 1 4-4h1"/><path d="M9 5h5a4 4 0 0 1 4 4v11"/><path d="M4 20h16"/><circle cx="9" cy="12" r="1.6"/><path d="M9 13.6V17M7 15h4"/></svg>
-            </span>
-            <span class="tag">2026년 고용보험법 시행령</span>
-            <h3>육아휴직 급여 계산기</h3>
-            <p>월 통상임금과 육아휴직 기간을 넣으면 1~3개월 100%(250만)·4~6개월 100%(200만)·7개월~ 80%(160만) 상한과 하한 70만 원으로 월별 급여를 계산하고, 6+6 부모함께육아휴직제(250~450만)·한부모 상한과 비교합니다.</p>
-            <span class="card-more">계산하기 →</span>
-          </a>
+              <a class="card" href="loan-calc.html">
+                <span class="card-top">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 15.5l7-7M9.5 9.5h.01M14.5 14.5h.01"/></svg>
+                  </span>
+                  <span class="tag">세 방식 상환 비교</span>
+                </span>
+                <h3>대출 이자 계산기</h3>
+                <p class="card-desc">원리금균등·원금균등·만기일시 월 상환액과 총 이자 비교</p>
+                <span class="card-more">계산하기 <span class="arrow" aria-hidden="true">→</span></span>
+              </a>
+
+              <a class="card" href="gift-tax.html">
+                <span class="card-top">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12.5h18M12 8c-2-3-5-3-5-1s2.5 1 5 1c2.5 0 5 .5 5-1s-3-2-5 1z"/></svg>
+                  </span>
+                  <span class="tag">2026년 상속·증여세법</span>
+                </span>
+                <h3>증여세 계산기</h3>
+                <p class="card-desc">증여재산·관계로 공제와 누진세율 반영한 예상 증여세 계산</p>
+                <span class="card-more">계산하기 <span class="arrow" aria-hidden="true">→</span></span>
+              </a>
+
+              <a class="card" href="parental-leave.html">
+                <span class="card-top">
+                  <span class="card-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9a4 4 0 0 1 4-4h1"/><path d="M9 5h5a4 4 0 0 1 4 4v11"/><path d="M4 20h16"/><circle cx="9" cy="12" r="1.6"/><path d="M9 13.6V17M7 15h4"/></svg>
+                  </span>
+                  <span class="tag">2026년 고용보험법 시행령</span>
+                </span>
+                <h3>육아휴직 급여 계산기</h3>
+                <p class="card-desc">통상임금·휴직 기간으로 월별 육아휴직 급여와 6+6 비교</p>
+                <span class="card-more">계산하기 <span class="arrow" aria-hidden="true">→</span></span>
+              </a>
+            </div>
+          </section>
         </div>
       </div>
     </section>
@@ -217,71 +281,93 @@
           <h2 id="guide-title">공식 자료 가이드</h2>
           <p>국세청·고용노동부·법령 등 1차 자료를 확인해 정리합니다.</p>
         </div>
-        <a class="card-guide" href="guides/year-end-tax-2026.html">
-          <div>
-            <span class="tag">가이드 · 연말정산</span>
-            <h3>2026년 귀속 연말정산 일괄제공 서비스 일정 총정리</h3>
-            <p>회사는 언제까지 명단을 등록하고, 근로자는 언제까지 동의해야 할까요? 국세청 2026년 12월 2일 보도자료 기준으로 일정·동의 경로·부양가족 조건·올해 달라진 점을 정리했습니다.</p>
-            <span class="card-more">가이드 읽기 →</span>
-          </div>
-          <ul class="date-list" aria-label="핵심 일정">
-            <li><span class="dl-label">회사 명단 등록·수정</span><span class="dl-date">2027.1.14(목)까지</span></li>
-            <li><span class="dl-label">근로자 동의(확인)</span><span class="dl-date">2027.1.19(화)까지</span></li>
-            <li><span class="dl-label">국세청 → 회사 자료 제공</span><span class="dl-date">2027.1.20(수)~22(금)</span></li>
-          </ul>
-        </a>
-        <a class="card-guide" href="guides/unemployment-benefit-2026.html" style="margin-top:16px">
-          <div>
-            <span class="tag">가이드 · 실업급여</span>
-            <h3>2026년 실업급여(구직급여) 조건·수령액·신청 절차 총정리</h3>
-            <p>이직일 이전 18개월 중 180일 이상, 비자발적 이직. 2026년 이직자가 받는 1일 수령액(상한·하한), 연령·가입기간별 120~270일 소정급여일수, 고용24 신청 절차와 2027년·2028년 변경 사항을 공식 자료로 정리했습니다.</p>
-            <span class="card-more">가이드 읽기 →</span>
-          </div>
-          <ul class="date-list" aria-label="핵심 수치">
-            <li><span class="dl-label">1일 상한액</span><span class="dl-date">68,100원</span></li>
-            <li><span class="dl-label">1일 하한액 (8시간)</span><span class="dl-date">66,048원</span></li>
-            <li><span class="dl-label">지급 일수</span><span class="dl-date">120 ~ 270일</span></li>
-          </ul>
-        </a>
-        <a class="card-guide" href="guides/health-insurance-2027.html" style="margin-top:16px">
-          <div>
-            <span class="tag">가이드 · 4대보험</span>
-            <h3>2027년 4대보험 요율·건강보험료 달라지는 점 총정리</h3>
-            <p>국민연금 9.5%→10%, 건강보험 7.19% 동결, 장기요양 0.9448%→0.9994%(건보료의 13.90%). 고용보험 2.0%와 산재보험은 공포·고시 전이라 상태를 나눠 정리했습니다.</p>
-            <span class="card-more">가이드 읽기 →</span>
-          </div>
-          <ul class="date-list" aria-label="핵심 수치">
-            <li><span class="dl-label">국민연금</span><span class="dl-date">10% (근로자 5.0%)</span></li>
-            <li><span class="dl-label">건강보험</span><span class="dl-date">7.19% 동결</span></li>
-            <li><span class="dl-label">장기요양</span><span class="dl-date">건보료의 13.90%</span></li>
-          </ul>
-        </a>
-        <a class="card-guide" href="guides/year-end-tax-deduction-tips.html" style="margin-top:16px">
-          <div>
-            <span class="tag">가이드 · 연말정산</span>
-            <h3>2026년 귀속 연말정산 소득·세액공제 체크리스트</h3>
-            <p>신용카드·체크카드·현금영수증, 월세, 연금저축·IRP, 주택청약, 의료비·교육비·출산·혼인세액공제까지 국세청 기준으로 정리했습니다.</p>
-            <span class="card-more">가이드 읽기 →</span>
-          </div>
-          <ul class="date-list" aria-label="핵심 수치">
-            <li><span class="dl-label">신용카드 공제 한도</span><span class="dl-date">최대 400만 원</span></li>
-            <li><span class="dl-label">월세 세액공제</span><span class="dl-date">15~17%</span></li>
-            <li><span class="dl-label">연금저축·IRP</span><span class="dl-date">900만 원</span></li>
-          </ul>
-        </a>
-        <a class="card-guide" href="guides/policy-calendar-2027.html" style="margin-top:16px">
-          <div>
-            <span class="tag">가이드 · 정책 캘린더</span>
-            <h3>2027년 지원금·직장인 정책 캘린더 &amp; 체크리스트</h3>
-            <p>2027년에 달라지는 최저임금·국민연금·장기요양·연말정산·근로장려금 일정을 월별로 정리했습니다. 놓치기 쉬운 신청·마감일은 체크리스트로 확인할 수 있고, 확정되지 않은 날짜·금액은 ‘확인 필요’로 표시했습니다.</p>
-            <span class="card-more">가이드 읽기 →</span>
-          </div>
-          <ul class="date-list" aria-label="핵심 일정">
-            <li><span class="dl-label">최저임금 10,700원 시행</span><span class="dl-date">2027.1.1</span></li>
-            <li><span class="dl-label">연말정산 일괄제공 동의</span><span class="dl-date">2027.1.19(화)까지</span></li>
-            <li><span class="dl-label">근로장려금 정기신청</span><span class="dl-date">2027.5.1~5.31</span></li>
-          </ul>
-        </a>
+
+        <div class="guide-list">
+          <a class="card-guide" href="guides/year-end-tax-2026.html">
+            <div>
+              <div class="badge-row">
+                <span class="guide-badge gb-tax">연말정산·절세</span>
+                <span class="guide-meta">읽는 데 약 8분</span>
+              </div>
+              <h3>2026년 귀속 연말정산 일괄제공 서비스 일정 총정리</h3>
+              <p>회사 명단 등록(~1.14)·근로자 동의(~1.19)·자료 제공(1.20~22)을 순서대로 정리.</p>
+              <span class="card-more">가이드 읽기 <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+            <ul class="date-list" aria-label="핵심 일정">
+              <li><span class="dl-label">회사 명단 등록·수정</span><span class="dl-date">2027.1.14(목)까지</span></li>
+              <li><span class="dl-label">근로자 동의(확인)</span><span class="dl-date">2027.1.19(화)까지</span></li>
+              <li><span class="dl-label">국세청 → 회사 자료 제공</span><span class="dl-date">2027.1.20(수)~22(금)</span></li>
+            </ul>
+          </a>
+
+          <a class="card-guide" href="guides/unemployment-benefit-2026.html">
+            <div>
+              <div class="badge-row">
+                <span class="guide-badge gb-labor">근로·실업급여</span>
+                <span class="guide-meta">읽는 데 약 13분</span>
+              </div>
+              <h3>2026년 실업급여(구직급여) 조건·수령액·신청 절차 총정리</h3>
+              <p>수급 조건부터 1일 수령액·소정급여일수·고용24 신청 절차까지 한 번에.</p>
+              <span class="card-more">가이드 읽기 <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+            <ul class="date-list" aria-label="핵심 수치">
+              <li><span class="dl-label">1일 상한액</span><span class="dl-date">68,100원</span></li>
+              <li><span class="dl-label">1일 하한액 (8시간)</span><span class="dl-date">66,048원</span></li>
+              <li><span class="dl-label">지급 일수</span><span class="dl-date">120 ~ 270일</span></li>
+            </ul>
+          </a>
+
+          <a class="card-guide" href="guides/health-insurance-2027.html">
+            <div>
+              <div class="badge-row">
+                <span class="guide-badge gb-policy">2027 정책</span>
+                <span class="guide-meta">읽는 데 약 13분</span>
+              </div>
+              <h3>2027년 4대보험 요율·건강보험료 달라지는 점 총정리</h3>
+              <p>국민연금 10%·건강보험 7.19% 동결·장기요양 0.9994%, 확정과 확인 필요를 구분.</p>
+              <span class="card-more">가이드 읽기 <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+            <ul class="date-list" aria-label="핵심 수치">
+              <li><span class="dl-label">국민연금</span><span class="dl-date">10% (근로자 5.0%)</span></li>
+              <li><span class="dl-label">건강보험</span><span class="dl-date">7.19% 동결</span></li>
+              <li><span class="dl-label">장기요양</span><span class="dl-date">건보료의 13.90%</span></li>
+            </ul>
+          </a>
+
+          <a class="card-guide" href="guides/year-end-tax-deduction-tips.html">
+            <div>
+              <div class="badge-row">
+                <span class="guide-badge gb-tax">연말정산·절세</span>
+                <span class="guide-meta">읽는 데 약 16분</span>
+              </div>
+              <h3>2026년 귀속 연말정산 소득·세액공제 체크리스트</h3>
+              <p>신용카드·월세·연금저축·IRP·청약, 놓치기 쉬운 공제를 한 장에 정리.</p>
+              <span class="card-more">가이드 읽기 <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+            <ul class="date-list" aria-label="핵심 수치">
+              <li><span class="dl-label">신용카드 공제 한도</span><span class="dl-date">최대 400만 원</span></li>
+              <li><span class="dl-label">월세 세액공제</span><span class="dl-date">15~17%</span></li>
+              <li><span class="dl-label">연금저축·IRP</span><span class="dl-date">900만 원</span></li>
+            </ul>
+          </a>
+
+          <a class="card-guide" href="guides/policy-calendar-2027.html">
+            <div>
+              <div class="badge-row">
+                <span class="guide-badge gb-policy">2027 정책</span>
+                <span class="guide-meta">읽는 데 약 26분</span>
+              </div>
+              <h3>2027년 지원금·직장인 정책 캘린더 &amp; 체크리스트</h3>
+              <p>최저임금 인상부터 근로장려금 신청까지, 2027년 월별 일정과 체크리스트.</p>
+              <span class="card-more">가이드 읽기 <span class="arrow" aria-hidden="true">→</span></span>
+            </div>
+            <ul class="date-list" aria-label="핵심 일정">
+              <li><span class="dl-label">최저임금 10,700원 시행</span><span class="dl-date">2027.1.1</span></li>
+              <li><span class="dl-label">연말정산 일괄제공 동의</span><span class="dl-date">2027.1.19(화)까지</span></li>
+              <li><span class="dl-label">근로장려금 정기신청</span><span class="dl-date">2027.5.1~5.31</span></li>
+            </ul>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -328,5 +414,26 @@
       <p class="footer-note">© 2026 담백한 노트. 이 사이트의 계산 결과와 내용은 참고용 정보이며 법적·세무적 조언이 아닙니다.</p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var pills = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.calc-group'));
+      var status = document.getElementById('filterStatus');
+      function apply(filter, active) {
+        var shown = 0;
+        groups.forEach(function (g) {
+          var on = filter === 'all' || g.getAttribute('data-cat') === filter;
+          g.hidden = !on;
+          if (on) shown += g.querySelectorAll('a.card').length;
+        });
+        pills.forEach(function (b) { b.setAttribute('aria-pressed', b === active ? 'true' : 'false'); });
+        if (status) status.textContent = active.getAttribute('data-label') + ' — 계산기 ' + shown + '개 표시';
+      }
+      pills.forEach(function (btn) {
+        btn.addEventListener('click', function () { apply(btn.getAttribute('data-filter'), btn); });
+      });
+    })();
+  </script>
 </body>
 </html>
