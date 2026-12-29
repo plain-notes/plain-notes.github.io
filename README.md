@@ -34,7 +34,8 @@
 | `privacy.html` | 개인정보처리방침 |
 | `styles.css` | 공통 스타일 (모바일 반응형) |
 | `favicon.svg` | 사이트 아이콘 |
-| `robots.txt`, `sitemap.xml` | 검색엔진 안내 (sitemap 22 URL) |
+| `robots.txt`, `sitemap.xml` | 검색엔진 안내 (sitemap 22 URL). 검색엔진은 허용, AI 학습·수집 크롤러는 차단 |
+| `protect.js` | 60자 이상 본문 복사 시 클립보드 끝에 `출처: 담백한 노트 (현재 페이지 URL)` 자동 표기 (모든 콘텐츠 페이지에 `defer`로 포함) |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리 생략 |
 
 모든 공개 페이지 `<head>`에는 GA4 측정 ID `G-1C1713NPSQ`의 `gtag.js` 스니펫이 들어 있습니다.
@@ -125,6 +126,14 @@
 - 모든 계산 입력값은 사용자 브라우저에서만 처리되며 서버로 전송·저장하지 않습니다.
 - 판매·결제 기능 없음. 개인정보·실명·연락처 표기 없음.
 - 광고는 아직 없음. Google AdSense 승인 후 각 HTML `<head>`의 주석 자리에 소유 확인 스크립트와 광고 단위를 추가합니다(가짜 ID 넣지 않음).
+
+## 저작권 및 콘텐츠 보호
+
+© 2026 담백한 노트. 무단 복제·재배포 금지. (All Rights Reserved — 오픈소스 라이선스 없음)
+
+- 이 사이트의 계산기, 가이드, 글과 디자인 등 모든 콘텐츠의 저작권은 담백한 노트에 있습니다. 인용 시 출처와 원문 링크를 밝혀 주세요.
+- `robots.txt`: 검색엔진(Googlebot·Naver Yeti·Bingbot 등)은 `User-agent: *` / `Allow: /`로 허용하고, AI 학습·수집 크롤러(`GPTBot`, `ChatGPT-User`, `CCBot`, `Bytespider`, `ClaudeBot`, `anthropic-ai`, `Google-Extended`, `PerplexityBot`, `meta-externalagent`)는 `Disallow: /`로 차단합니다.
+- `protect.js`: 60자 이상의 본문을 복사하면 클립보드 `text/plain` 끝에 `출처: 담백한 노트 (현재 페이지 URL)`를 자동으로 덧붙입니다. 60자 미만 선택과 입력창·`<code>`·`<pre>` 안의 복사는 건드리지 않습니다.
 
 ## 배포
 
