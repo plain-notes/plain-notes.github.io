@@ -526,8 +526,12 @@
       if (type === 'ev') {
         sub = '그 밖의 승용차 정액 100,000원 + 지방교육세 30,000원';
       } else {
-        var rateTxt = (r.n1 >= 12 ? 12 : r.n1) + '년';
-        var nTxt = r.n1 === r.n2 ? '차령 ' + r.n1 + '년(적용 ' + rateTxt + ')' : '차령 1기분 ' + r.n1 + '년 · 2기분 ' + r.n2 + '년';
+        var nTxt;
+        if (r.n1 === r.n2) {
+          nTxt = '차령 ' + r.n1 + '년' + (r.red1 > 0 ? ' · 경감 ' + Math.round(r.red1 * 100) + '%' : ' · 경감 없음');
+        } else {
+          nTxt = '차령 1기분 ' + r.n1 + '년 · 2기분 ' + r.n2 + '년';
+        }
         sub = cc.toLocaleString('ko-KR') + 'cc × ' + r.rate + '원 · ' + nTxt;
       }
       sub += ' · 연세액 ' + fmt(r.yearTotal);
