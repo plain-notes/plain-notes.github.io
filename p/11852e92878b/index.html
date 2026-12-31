@@ -1,0 +1,1976 @@
+<!doctype html>
+<html lang="ko" data-theme="light" data-font="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>딸깍 엑셀 대시보드</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+  <style>
+  :root {
+    --brand: #f97316;
+    --brand-dk: #c25a11;
+    --brand-lt: #fbbf8a;
+    --on-brand: #ffffff;
+    --bg: #f2f5f9;
+    --bg-glow: radial-gradient(900px 420px at 12% -8%, color-mix(in srgb, var(--brand) 15%, transparent), transparent 62%), radial-gradient(700px 380px at 100% 0%, rgba(16, 185, 129, 0.10), transparent 60%);
+    --surface: #ffffff;
+    --surface-2: #f7f9fc;
+    --ink: #111827;
+    --ink-soft: #374151;
+    --muted: #647084;
+    --line: #e1e7ef;
+    --line-strong: #c8d2df;
+    --accent: var(--brand);
+    --accent-soft: color-mix(in srgb, var(--brand) 12%, var(--surface));
+    --ok: #0e7a54;
+    --ok-soft: #e4f5ee;
+    --warn: #b45309;
+    --warn-soft: #fef3c7;
+    --bad: #b91c1c;
+    --bad-soft: #fee2e2;
+    --line2: #0f766e;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.06);
+    --shadow-lift: 0 2px 4px rgba(15, 23, 42, 0.05), 0 18px 40px rgba(15, 23, 42, 0.11);
+    --radius: 20px;
+    --radius-sm: 14px;
+    --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+  }
+  html[data-theme="dark"] {
+    --bg: #0b0e14;
+    --bg-glow: radial-gradient(900px 420px at 12% -8%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 62%), radial-gradient(700px 380px at 100% 0%, rgba(45, 212, 191, 0.10), transparent 60%);
+    --surface: #141924;
+    --surface-2: #1a2030;
+    --ink: #f2f4f9;
+    --ink-soft: #c9d1de;
+    --muted: #8e9aae;
+    --line: #252d3d;
+    --line-strong: #3a455a;
+    --accent: var(--brand-lt);
+    --accent-soft: color-mix(in srgb, var(--brand) 24%, var(--surface));
+    --ok: #6ee7b7;
+    --ok-soft: #123227;
+    --warn: #fcd34d;
+    --warn-soft: #3b2f10;
+    --bad: #fca5a5;
+    --bad-soft: #3b1717;
+    --line2: #5eead4;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.30), 0 10px 28px rgba(0, 0, 0, 0.35);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  html[data-font="pretendard"] { --font: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  html[data-font="noto"] { --font: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  html[data-font="mono"] { --font: "JetBrains Mono", "D2Coding", ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans KR", monospace; }
+  html.motion-off *, html.motion-off *::before, html.motion-off *::after { transition: none !important; animation: none !important; }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image: var(--bg-glow);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  a { color: inherit; }
+  button, input, select { font-family: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+  .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+  .num { font-variant-numeric: tabular-nums; }
+  .print-only { display: none; }
+  [hidden] { display: none !important; }
+
+  /* ── top bar ── */
+  header.top { padding: 18px 0 4px; }
+  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .top-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .brand { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+  .back-link {
+    display: inline-flex; align-items: center; height: 34px; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+    font-size: 0.8rem; font-weight: 700; color: var(--muted); text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .back-link:hover { border-color: var(--accent); color: var(--accent); }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .theme-btn {
+    display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 13px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-soft);
+    font-size: 0.86rem; font-weight: 600; cursor: pointer; box-shadow: var(--shadow);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .theme-btn:hover { border-color: var(--line-strong); }
+  .theme-btn:active { transform: translateY(1px); }
+  .theme-btn .ico { font-size: 1rem; line-height: 1; }
+
+  /* ── buttons ── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    height: 38px; padding: 0 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+    font-size: 0.86rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    box-shadow: var(--shadow);
+    transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover { border-color: var(--line-strong); }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost { background: transparent; box-shadow: none; }
+  .btn.soft { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 32%, var(--line)); color: var(--accent); box-shadow: none; }
+  .btn.tiny { height: 32px; padding: 0 11px; font-size: 0.8rem; border-radius: 10px; box-shadow: none; }
+  .btn.danger-ghost { width: 100%; margin-top: 4px; background: transparent; color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, var(--line)); box-shadow: none; }
+  .btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+  /* ── hero ── */
+  .hero { padding: 20px 0 4px; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; line-height: 1.5; }
+  .pill-sample { background: var(--warn-soft); color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 25%, transparent); }
+  .pill-upload { background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+  .pill-privacy { background: var(--ok-soft); color: var(--ok); }
+  #titleEl {
+    margin: 0 0 6px -4px; padding: 2px 4px; border-radius: 10px; outline: none;
+    font-size: clamp(1.7rem, 4.6vw, 2.5rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.22;
+    transition: background 0.15s ease;
+  }
+  #titleEl:hover, #subtitleEl:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  #titleEl:focus, #subtitleEl:focus { background: var(--surface); box-shadow: 0 0 0 2px var(--accent-soft); }
+  #titleEl:empty::before { content: attr(data-placeholder); color: var(--muted); }
+  #subtitleEl {
+    margin: 0 0 0 -4px; padding: 2px 4px; border-radius: 8px; outline: none;
+    max-width: 760px; color: var(--muted); font-size: 0.98rem; line-height: 1.65; min-height: 1.6em;
+  }
+  #subtitleEl:empty::before { content: attr(data-placeholder); color: var(--muted); opacity: 0.7; }
+
+  /* ── cards ── */
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 18px 18px 16px; min-width: 0;
+  }
+  .data-card, .verify-card, .table-card { margin-top: 16px; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .card-head h2 { margin: 0; font-size: 1.02rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+  .hint { font-size: 0.76rem; font-weight: 600; color: var(--muted); }
+  .card-desc { font-size: 0.84rem; color: var(--muted); margin: 4px 0 12px; line-height: 1.6; }
+  .empty-box { padding: 26px 14px; text-align: center; color: var(--muted); font-size: 0.86rem; font-weight: 600; border: 1px dashed var(--line-strong); border-radius: 14px; background: var(--surface-2); }
+
+  /* ── data card ── */
+  .data-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; align-items: stretch; }
+  .dropzone {
+    border: 1.5px dashed var(--line-strong); border-radius: 16px; padding: 20px 16px;
+    text-align: center; background: var(--surface-2); cursor: pointer; outline: none;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+  }
+  .dropzone:hover, .dropzone:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+  .dropzone.is-over { border-color: var(--accent); background: var(--accent-soft); transform: scale(1.01); }
+  .dz-icon { font-size: 1.6rem; line-height: 1.2; }
+  .dz-title { font-size: 0.9rem; font-weight: 700; color: var(--ink-soft); line-height: 1.5; }
+  .dz-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+  .data-side { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+  .sheet-wrap { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+  .upload-msg { margin-top: 10px; padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); line-height: 1.5; }
+  .upload-msg.is-err { background: var(--bad-soft); color: var(--bad); }
+  select {
+    height: 36px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+    color: var(--ink); font-size: 0.82rem; padding: 0 8px; max-width: 100%; min-width: 0;
+  }
+  select:disabled { opacity: 0.5; }
+  .mapping { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .map-title { font-size: 0.86rem; font-weight: 800; color: var(--ink-soft); margin-bottom: 10px; }
+  .map-note { font-weight: 600; color: var(--muted); font-size: 0.78rem; }
+  .map-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  .map-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 0.76rem; font-weight: 700; color: var(--muted); min-width: 0; }
+  .map-grid select { width: 100%; }
+  .switch-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.84rem; font-weight: 700; color: var(--ink-soft); margin-top: 12px; cursor: pointer; }
+  input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; }
+  input[type="color"] { width: 38px; height: 34px; padding: 2px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); cursor: pointer; }
+
+  /* ── verify card ── */
+  .badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; white-space: nowrap; }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge.bad { background: var(--bad-soft); color: var(--bad); }
+  .verify-scroll { overflow-x: auto; }
+  .verify-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 480px; }
+  .verify-table th, .verify-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  .verify-table th:first-child, .verify-table td:first-child { text-align: left; font-weight: 700; color: var(--ink-soft); }
+  .verify-table thead th { color: var(--muted); font-size: 0.76rem; font-weight: 700; }
+  .verify-table tbody tr:last-child td { border-bottom: 0; }
+  .verify-table td.diff { font-weight: 700; color: var(--warn); }
+  .verify-table td.diff.zero { color: var(--ok); }
+  .verify-table td.diff.bad { color: var(--bad); }
+  .verify-note { font-size: 0.82rem; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
+
+  /* ── KPI cards ── */
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+  .kpi-card {
+    position: relative; display: flex; flex-direction: column; align-items: stretch; min-width: 0;
+    padding: 15px 16px 12px; border: 1px solid var(--line); border-radius: 18px;
+    background: var(--surface); box-shadow: var(--shadow); cursor: pointer; text-align: left;
+    color: inherit; font: inherit; overflow: hidden;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.3, 1.25), box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  @media (hover: hover) {
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--line-strong); }
+  }
+  .kpi-card:active { transform: scale(0.985); }
+  .kpi-card.is-active {
+    transform: scale(1.035) translateY(-3px); z-index: 2;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-lift);
+  }
+  @media (hover: hover) { .kpi-card.is-active:hover { transform: scale(1.035) translateY(-3px); } }
+  .kpi-top { display: flex; align-items: center; gap: 7px; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+  .kpi-ico { font-size: 1rem; line-height: 1; }
+  .kpi-open { margin-left: auto; font-size: 0.86rem; color: var(--muted); }
+  .kpi-card.is-active .kpi-open { color: var(--accent); }
+  .kpi-value { display: flex; align-items: baseline; gap: 4px; margin: 7px 0 1px; min-width: 0; }
+  .kpi-num { font-size: clamp(1.35rem, 2.3vw, 1.85rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; color: var(--ink); white-space: nowrap; }
+  .kpi-card.is-active .kpi-num { color: var(--accent); animation: kpiPop 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.3); }
+  @keyframes kpiPop { 0% { transform: scale(0.92); } 55% { transform: scale(1.09); } 100% { transform: scale(1); } }
+  .kpi-unit { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+  .kpi-sub { font-size: 0.8rem; font-weight: 600; color: var(--muted); line-height: 1.45; }
+  .kpi-spark { display: block; height: 38px; margin-top: 8px; }
+  .kpi-spark svg { display: block; width: 100%; height: 38px; }
+  .kpi-hint { margin-top: 5px; font-size: 0.72rem; font-weight: 600; color: var(--muted); opacity: 0.85; }
+  .spark-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .spark-area { fill: var(--accent); opacity: 0.10; }
+  .spark-dot { fill: var(--accent); }
+
+  /* ── KPI detail drawer ── */
+  .drawer { margin-top: 12px; border-color: var(--accent); animation: drawerIn 0.28s ease; }
+  @keyframes drawerIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  .drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .drawer-eyebrow { font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+  .drawer-head h3 { margin: 2px 0 0; font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; }
+  .drawer-big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+  .drawer-num { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -0.04em; color: var(--accent); }
+  .drawer-unit { font-size: 0.88rem; font-weight: 700; color: var(--muted); }
+  .drawer-sub { font-size: 0.84rem; font-weight: 600; color: var(--muted); margin-left: 4px; }
+  .drawer-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .dstat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 0; }
+  .dstat span { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+  .dstat b { display: block; font-size: 0.84rem; font-weight: 800; color: var(--ink-soft); line-height: 1.4; }
+  .drawer-chart svg { width: 100%; height: auto; display: block; }
+  .drawer-table-wrap { max-height: 230px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
+  .drawer-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .drawer-table th, .drawer-table td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+  .drawer-table th { background: var(--surface-2); color: var(--muted); font-size: 0.74rem; position: sticky; top: 0; }
+  .drawer-table td.num, .drawer-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .drawer-table td.up { color: var(--ok); }
+  .drawer-table td.down { color: var(--bad); }
+  .drawer-table tr:last-child td { border-bottom: 0; }
+
+  /* ── charts ── */
+  .charts { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  .trend-card { grid-column: span 8; }
+  .gauge-card { grid-column: span 4; }
+  .donut-card { grid-column: span 5; }
+  .rank-card { grid-column: span 7; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin: 2px 0 6px; }
+  .lg { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .dot.bar { background: var(--accent); }
+  .dot.line { width: 14px; height: 3px; border-radius: 2px; background: var(--line2); }
+  .chart-wrap svg { width: 100%; height: auto; display: block; }
+  .grid-line { stroke: var(--line); stroke-width: 1; }
+  .axis-text { fill: var(--muted); font-size: 11px; font-weight: 600; }
+  .bar-val { fill: var(--muted); font-size: 10px; font-weight: 700; }
+  .bar-g { cursor: pointer; outline: none; }
+  .bar-vis { fill: var(--accent); opacity: 0.86; transition: opacity 0.18s ease, transform 0.18s ease, filter 0.18s ease; }
+  .bar-g:hover .bar-vis, .bar-g:focus-visible .bar-vis { opacity: 1; filter: brightness(1.08); transform: translateY(-2px); }
+  .bar-g.is-dim .bar-vis { opacity: 0.28; }
+  .bar-g.is-active .bar-vis { opacity: 1; stroke: var(--ink); stroke-width: 1.4; }
+  .trend-line { fill: none; stroke: var(--line2); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+  .trend-dot { fill: var(--surface); stroke: var(--line2); stroke-width: 2.4; cursor: pointer; transition: r 0.15s ease; }
+  .trend-dot:hover { r: 6; }
+  .trend-dot.is-active { fill: var(--line2); }
+
+  .donut-layout { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .donut-wrap svg { width: 100%; max-width: 232px; height: auto; display: block; margin: 0 auto; }
+  .donut-slice { cursor: pointer; outline: none; transition: opacity 0.18s ease, transform 0.18s ease, filter 0.18s ease; transform-origin: 110px 110px; }
+  .donut-slice:hover, .donut-slice:focus-visible { filter: brightness(1.08); transform: scale(1.035); }
+  .donut-slice.is-dim { opacity: 0.28; }
+  .donut-slice.is-active { filter: saturate(1.15); transform: scale(1.04); }
+  .donut-cap { fill: var(--muted); font-size: 11px; font-weight: 700; }
+  .donut-total { fill: var(--ink); font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .donut-sub { fill: var(--muted); font-size: 10.5px; font-weight: 600; }
+  .donut-legend { width: 100%; display: grid; grid-template-columns: 1fr; gap: 2px; }
+  .dl-item { display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 6px 8px; border-radius: 10px; cursor: pointer; font: inherit; font-size: 0.84rem; color: var(--ink-soft); text-align: left; transition: background 0.15s ease; }
+  .dl-item:hover { background: var(--surface-2); }
+  .dl-item.is-active { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+  .dot-c { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+  .dl-name { font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dl-val { font-size: 0.78rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .gauge-svg svg { width: 100%; max-width: 270px; height: auto; display: block; margin: 2px auto 0; }
+  .gauge-track { fill: none; stroke: var(--line); stroke-width: 17; stroke-linecap: round; }
+  .gauge-fill { fill: none; stroke: var(--accent); stroke-width: 17; stroke-linecap: round; transition: stroke-dasharray 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .gauge-fill.is-ok { stroke: var(--ok); }
+  .gauge-num { font-size: 30px; font-weight: 800; fill: var(--ink); letter-spacing: -0.03em; }
+  .gauge-cap { font-size: 11.5px; font-weight: 700; fill: var(--muted); }
+  .gauge-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-top: 8px; }
+  .gauge-meta b { color: var(--ink-soft); }
+  .gauge-gap { text-align: center; font-size: 0.82rem; font-weight: 700; color: var(--accent); margin-top: 6px; }
+
+  .rank-list { display: grid; gap: 9px; margin-top: 4px; }
+  .rank-item {
+    display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 9px 12px;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2);
+    cursor: pointer; font: inherit; color: inherit; text-align: left;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .rank-item:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: var(--shadow); }
+  .rank-item.is-active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .rank-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.86rem; font-weight: 700; flex-wrap: wrap; }
+  .rank-name { display: inline-flex; align-items: center; min-width: 0; }
+  .rank-name i { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 7px; background: var(--accent-soft); color: var(--accent); font-style: normal; font-size: 0.72rem; font-weight: 800; margin-right: 6px; flex: none; }
+  .rank-val { font-variant-numeric: tabular-nums; }
+  .rank-val em { font-style: normal; color: var(--muted); font-weight: 600; margin-left: 4px; }
+  .rank-track { display: block; height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .rank-bar { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 60%, var(--line2))); transform-origin: left center; animation: rankGrow 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes rankGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* ── table card ── */
+  .filter-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0; }
+  .chips-empty { font-size: 0.8rem; color: var(--muted); font-weight: 600; display: inline-flex; align-items: center; height: 30px; }
+  .filter-chip {
+    display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px; border-radius: 999px;
+    border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent);
+    font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  }
+  .filter-chip:hover { filter: brightness(0.97); }
+  .table-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  #tableSearch { flex: 1; min-width: 170px; height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--ink); font-size: 0.88rem; }
+  .tools-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; -webkit-overflow-scrolling: touch; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 560px; }
+  .data-table th, .data-table td { padding: 9px 12px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
+  .data-table thead th { background: var(--surface-2); font-size: 0.78rem; color: var(--muted); }
+  .data-table tbody tr:last-child td { border-bottom: 0; }
+  .data-table td.num, .data-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .data-table tbody tr:hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+  .data-table .empty-cell { text-align: center; color: var(--muted); padding: 26px 12px; font-weight: 600; }
+  .th-sort { border: 0; background: transparent; font: inherit; font-weight: 700; font-size: 0.78rem; color: var(--muted); cursor: pointer; padding: 0; display: inline-flex; gap: 4px; align-items: center; }
+  .th-sort:hover { color: var(--accent); }
+  .th-sort .ind { font-size: 0.68rem; opacity: 0.7; }
+  .pager { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 12px; font-size: 0.84rem; font-weight: 700; color: var(--muted); }
+
+  /* ── settings panel ── */
+  .settings-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); z-index: 40; }
+  .settings-panel {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(390px, 100vw);
+    background: var(--surface); border-left: 1px solid var(--line); z-index: 50;
+    display: flex; flex-direction: column; box-shadow: -12px 0 40px rgba(0, 0, 0, 0.18);
+    animation: panelIn 0.25s ease;
+  }
+  @keyframes panelIn { from { transform: translateX(24px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 15px 18px; border-bottom: 1px solid var(--line); }
+  .panel-head h2 { margin: 0; font-size: 1.02rem; font-weight: 800; }
+  .panel-body { padding: 16px 18px 26px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+  .set-block h3 { font-size: 0.84rem; margin: 0 0 8px; color: var(--ink-soft); font-weight: 800; }
+  .set-note { font-size: 0.76rem; color: var(--muted); margin: 6px 0 0; line-height: 1.55; }
+  .presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .preset {
+    display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px; border-radius: 11px;
+    border: 1px solid var(--line); background: var(--surface-2); font: inherit; font-size: 0.82rem; font-weight: 700;
+    color: var(--ink-soft); cursor: pointer; text-align: left; min-width: 0;
+  }
+  .preset:hover { border-color: var(--line-strong); }
+  .preset.is-active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .preset i { width: 18px; height: 18px; border-radius: 6px; flex: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
+  .custom-color { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .custom-color label { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+  #brandHex { flex: 1; min-width: 90px; height: 36px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); color: var(--ink); font-size: 0.84rem; padding: 0 10px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .seg { display: flex; gap: 6px; }
+  .seg-btn { flex: 1; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-soft); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+  .seg-btn.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+  footer { padding: 24px 0 36px; color: var(--muted); font-size: 0.8rem; line-height: 1.7; }
+  footer .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  footer ul { margin: 0 0 10px; padding: 0; list-style: none; display: grid; gap: 4px; }
+  footer li { position: relative; padding-left: 14px; }
+  footer li::before { content: ""; position: absolute; left: 2px; top: 0.68em; width: 4px; height: 4px; border-radius: 50%; background: var(--line-strong); }
+  footer li b { color: var(--ink-soft); font-weight: 700; }
+
+  @media (max-width: 1000px) {
+    .trend-card, .gauge-card, .donut-card, .rank-card { grid-column: span 12; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .map-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .data-grid { grid-template-columns: 1fr; }
+    .drawer-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 14px; }
+    .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .top-actions { width: 100%; }
+    .top-actions .btn, .top-actions .theme-btn { flex: 1; }
+    .card { padding: 15px 13px 13px; border-radius: 16px; }
+    .kpi-card { padding: 13px 12px 10px; border-radius: 15px; }
+    .kpi-num { font-size: 1.3rem; }
+    .kpi-hint { display: none; }
+    .data-table { min-width: 520px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+  @media print {
+    .no-print { display: none !important; }
+    .print-only { display: block !important; }
+    body { background: #ffffff !important; background-image: none !important; color: #000; font-size: 11px; }
+    .wrap { max-width: none; padding: 0; }
+    .card, .kpi-card { box-shadow: none !important; border-color: #c9c9c9 !important; break-inside: avoid; }
+    .kpi-card.is-active { transform: none !important; box-shadow: none !important; }
+    .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    .charts { display: block; }
+    .chart-card { margin-bottom: 10px; break-inside: avoid; }
+    .table-scroll { overflow: visible !important; }
+    .data-table { font-size: 10px; min-width: 0; }
+    .data-table th, .data-table td { padding: 4px 6px; white-space: normal; }
+    .rank-bar { animation: none !important; }
+    a { text-decoration: none; color: #000; }
+    @page { size: A4; margin: 10mm; }
+  }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top no-print">
+      <div class="top-row">
+        <div class="top-left">
+          <span class="brand"><span aria-hidden="true">🔒</span>Private Tool</span>
+          <a class="back-link" id="hubBackLink" href="../3655be317266/">← 개인용 도구 허브</a>
+        </div>
+        <div class="top-actions">
+          <button class="btn ghost" id="btnPrint" type="button">🖨 보고용 인쇄 / PDF</button>
+          <button class="btn ghost" id="btnSettings" type="button">🎨 스타일 꾸미기</button>
+          <button class="theme-btn" id="themeToggle" type="button" aria-label="라이트/다크 테마 바꾸기">
+            <span class="ico" id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel">다크</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-badges">
+          <span class="pill pill-sample" id="dataBadge">가상 데이터</span>
+          <span class="pill pill-privacy" id="privacyBadge">🔒 외부 서버 전송 0건 · 이 브라우저 안에서만 처리</span>
+        </div>
+        <h1 id="titleEl" contenteditable="true" spellcheck="false" role="textbox" aria-label="대시보드 제목" data-placeholder="대시보드 제목을 입력하세요">딸깍 엑셀 대시보드</h1>
+        <p id="subtitleEl" contenteditable="true" spellcheck="false" role="textbox" aria-label="대시보드 부제목" data-placeholder="부제목을 입력하세요 (눌러서 수정)"></p>
+        <p class="print-only" id="printMeta"></p>
+      </section>
+
+      <section class="card data-card no-print" id="dataCard">
+        <div class="card-head">
+          <h2>데이터 넣기</h2>
+          <span class="hint">샘플로 먼저 체험하거나, 내 엑셀·CSV를 올려 보세요</span>
+        </div>
+        <div class="data-grid">
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="엑셀 또는 CSV 파일 올리기">
+            <div class="dz-icon" aria-hidden="true">📄</div>
+            <div class="dz-title">엑셀(.xlsx, .xls) · CSV 파일을 여기로 끌어다 놓거나 <u>눌러서 선택</u></div>
+            <div class="dz-sub" id="fileName">아직 올린 파일 없음 — 지금은 샘플(가상) 데이터로 보고 있어요</div>
+            <input id="fileInput" type="file" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden>
+          </div>
+          <div class="data-side">
+            <button id="btnSampleCsv" class="btn soft" type="button">⬇ 샘플 CSV 다운로드</button>
+            <button id="btnSampleXlsx" class="btn soft" type="button">⬇ 샘플 XLSX 다운로드</button>
+            <label class="sheet-wrap" id="sheetWrap" hidden>시트 선택
+              <select id="sheetSelect" aria-label="시트 선택"></select>
+            </label>
+            <button id="btnSampleReset" class="btn ghost" type="button" hidden>샘플 데이터로 되돌리기</button>
+          </div>
+        </div>
+        <div id="uploadMsg" class="upload-msg" hidden></div>
+        <div class="mapping" id="mappingBar">
+          <div class="map-title">열 자동 매핑 <span class="map-note">— 잘못 잡혔으면 아래에서 바꿀 수 있어요</span></div>
+          <div class="map-grid">
+            <label>기간 / 날짜 <select id="mapPeriod" aria-label="기간 열"></select></label>
+            <label>분류 (부서) <select id="mapCategory" aria-label="분류 열"></select></label>
+            <label>세부 분류 (채널) <select id="mapSub" aria-label="세부 분류 열"></select></label>
+            <label>메인 값 (매출) <select id="mapMain" aria-label="메인 값 열"></select></label>
+            <label>보조 값 (비용) <select id="mapSecondary" aria-label="보조 값 열"></select></label>
+            <label>목표액 <select id="mapTarget" aria-label="목표액 열"></select></label>
+          </div>
+          <label class="switch-line"><input type="checkbox" id="autoNetToggle" checked> 순이익 자동 계산 (매출 − 비용) <span class="map-note">끄면 '단일 값 모드'로, 메인 값을 그대로 순이익으로 봅니다</span></label>
+        </div>
+      </section>
+
+      <section class="card verify-card" id="verifyPanel">
+        <div class="card-head">
+          <h2>원본 합계 대조 검증</h2>
+          <span class="badge ok" id="verifyBadge">일치 ✓</span>
+        </div>
+        <p class="card-desc">엑셀 원본의 행 수·합계와 대시보드가 실제로 집계한 값을 나란히 비교합니다. 필터를 걸면 차이를 투명하게 알려 줍니다.</p>
+        <div class="verify-scroll">
+          <table class="verify-table">
+            <thead><tr><th>항목</th><th>원본 (업로드/샘플)</th><th>대시보드 집계</th><th>차이</th></tr></thead>
+            <tbody>
+              <tr><td>행 수</td><td class="num" id="vRawCount">0</td><td class="num" id="vDashCount">0</td><td class="num diff zero" id="vDiffCount">0</td></tr>
+              <tr><td>매출 합계</td><td class="num" id="vRawMain">0</td><td class="num" id="vDashMain">0</td><td class="num diff zero" id="vDiffMain">0</td></tr>
+              <tr id="vCostRow"><td>비용 합계</td><td class="num" id="vRawCost">0</td><td class="num" id="vDashCost">0</td><td class="num diff zero" id="vDiffCost">0</td></tr>
+              <tr id="vTargetRow"><td>목표 합계</td><td class="num" id="vRawTarget">0</td><td class="num" id="vDashTarget">0</td><td class="num diff zero" id="vDiffTarget">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="verify-note" id="verifyNote"></p>
+      </section>
+
+      <section class="kpi-grid" id="kpiGrid" aria-label="핵심 지표 카드"></section>
+      <section class="card drawer" id="kpiDrawer" hidden aria-live="polite"></section>
+
+      <section class="charts">
+        <div class="card chart-card trend-card">
+          <div class="card-head">
+            <h2 id="trendTitle">기간별 매출·순이익 추이</h2>
+            <span class="hint">막대를 누르면 그 기간으로 필터</span>
+          </div>
+          <div class="legend"><span class="lg"><i class="dot bar"></i>매출 (막대)</span><span class="lg"><i class="dot line"></i>순이익 (선)</span></div>
+          <div class="chart-wrap" id="trendChart"></div>
+        </div>
+
+        <div class="card chart-card gauge-card">
+          <div class="card-head"><h2>목표 달성률</h2><span class="hint" id="gaugeHint"></span></div>
+          <div id="goalGauge"></div>
+        </div>
+
+        <div class="card chart-card donut-card">
+          <div class="card-head"><h2 id="donutTitle">분류별 매출 비중</h2><span class="hint">조각을 누르면 필터</span></div>
+          <div class="donut-layout">
+            <div class="donut-wrap" id="donutChart"></div>
+            <div class="donut-legend" id="donutLegend"></div>
+          </div>
+        </div>
+
+        <div class="card chart-card rank-card">
+          <div class="card-head"><h2>Top 랭킹</h2><span class="hint">막대를 누르면 필터</span></div>
+          <div id="rankList" class="rank-list"></div>
+        </div>
+      </section>
+
+      <section class="card table-card" id="tableCard">
+        <div class="card-head">
+          <h2>상세 데이터</h2>
+          <span class="hint" id="tableCount"></span>
+        </div>
+        <div class="filter-bar no-print">
+          <div class="chips" id="filterChips"></div>
+          <button id="btnResetFilters" class="btn tiny" type="button">필터 초기화</button>
+        </div>
+        <div class="table-tools no-print">
+          <input id="tableSearch" type="search" placeholder="표에서 검색 (분류·기간·금액…)" aria-label="표 검색">
+          <div class="tools-right">
+            <select id="pageSize" aria-label="페이지당 행 수">
+              <option value="10">10행씩</option>
+              <option value="20">20행씩</option>
+              <option value="50">50행씩</option>
+            </select>
+            <button id="btnExportCsv" class="btn tiny soft" type="button">⬇ 현재 표 CSV 저장</button>
+          </div>
+        </div>
+        <div class="table-scroll"><table id="dataTable" class="data-table"></table></div>
+        <div class="pager no-print">
+          <button id="pagePrev" class="btn tiny" type="button">← 이전</button>
+          <span id="pageInfo">1 / 1</span>
+          <button id="pageNext" class="btn tiny" type="button">다음 →</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <ul>
+        <li><b>비공개 주소</b> — 검색 엔진에 노출되지 않도록 noindex로 설정한 목록 없는 페이지입니다. 진짜 비밀번호 잠금은 아니므로 주소를 아는 사람은 열 수 있습니다.</li>
+        <li><b>100% 브라우저 처리</b> — 올린 엑셀·CSV 파일은 외부 서버로 전송되지 않고 이 브라우저 안에서만 읽고 계산합니다. 페이지를 새로고침하면 올린 파일은 사라집니다.</li>
+        <li><b>추적 없음</b> — 분석 도구·광고·외부 추적 스크립트를 넣지 않았고, 외부 폰트·CDN도 불러오지 않습니다.</li>
+      </ul>
+      <div class="foot-row">
+        <span>딸깍 엑셀 대시보드 · 개인용 비공개 도구 · 검색 노출 없음</span>
+        <span>만든 날 2027.01.01</span>
+      </div>
+    </footer>
+  </div>
+
+  <div id="settingsBackdrop" class="settings-backdrop no-print" hidden></div>
+  <aside id="settingsPanel" class="settings-panel no-print" hidden aria-label="스타일 설정">
+    <div class="panel-head">
+      <h2>스타일 꾸미기</h2>
+      <button id="btnSettingsClose" class="btn tiny" type="button">닫기 ✕</button>
+    </div>
+    <div class="panel-body">
+      <section class="set-block">
+        <h3>회사 컬러</h3>
+        <div class="presets" id="colorPresets"></div>
+        <div class="custom-color">
+          <label>직접 고르기 <input type="color" id="brandPicker" value="#f97316" aria-label="메인 컬러 선택"></label>
+          <input type="text" id="brandHex" value="#f97316" maxlength="7" spellcheck="false" aria-label="메인 컬러 Hex 값">
+        </div>
+      </section>
+      <section class="set-block">
+        <h3>테마</h3>
+        <div class="seg">
+          <button type="button" id="setLight" class="seg-btn is-active">☀️ 라이트</button>
+          <button type="button" id="setDark" class="seg-btn">🌙 다크</button>
+        </div>
+        <p class="set-note">개인용 허브와 같은 설정을 공유합니다.</p>
+      </section>
+      <section class="set-block">
+        <h3>폰트</h3>
+        <select id="fontSelect" aria-label="폰트 선택">
+          <option value="system">시스템 / 기본</option>
+          <option value="pretendard">Pretendard</option>
+          <option value="noto">Noto Sans KR</option>
+          <option value="mono">모노 / 숫자 강조</option>
+        </select>
+        <p class="set-note">외부 폰트를 내려받지 않고, 기기에 설치된 글꼴 중 가장 비슷한 것으로 보여 줍니다. 모노는 숫자가 또렷해요.</p>
+      </section>
+      <section class="set-block">
+        <h3>클릭·호버 모션</h3>
+        <label class="switch-line"><input type="checkbox" id="motionToggle" checked> 모션 효과 켜기</label>
+      </section>
+      <section class="set-block">
+        <h3>제목·부제목</h3>
+        <p class="set-note">화면 맨 위 제목과 부제목을 직접 눌러 고칠 수 있어요.</p>
+        <button id="btnResetTitle" class="btn tiny" type="button">기본 제목으로 되돌리기</button>
+      </section>
+      <section class="set-block">
+        <h3>보고용 출력</h3>
+        <button id="btnPrint2" class="btn soft" type="button">🖨 보고용 인쇄 / PDF 저장</button>
+      </section>
+      <button id="btnResetStyle" class="btn danger-ghost" type="button">스타일 기본값으로 되돌리기</button>
+    </div>
+  </aside>
+
+  <script src="./vendor/xlsx.full.min.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    /* ───────────── constants & helpers ───────────── */
+    const LS_THEME = 'pnPrivateHub.theme';
+    const LS_SET = 'pnExcelDash.settings.v1';
+    const DEFAULT_TITLE = '딸깍 엑셀 대시보드';
+    const DEFAULT_SUBTITLE = '엑셀·CSV를 올리면 바로 움직이는 보고용 대시보드 — 샘플(가상) 데이터로 먼저 체험해 보세요.';
+    const PRESETS = [
+      { name: '오렌지·슬레이트', hex: '#f97316' },
+      { name: '블루 네이비', hex: '#2563eb' },
+      { name: '그린 에메랄드', hex: '#10b981' },
+      { name: 'SK 레드', hex: '#e6002d' },
+      { name: '퍼플', hex: '#7c3aed' },
+      { name: '모노', hex: '#475569' }
+    ];
+    const root = document.documentElement;
+    const $ = (s, el) => (el || document).querySelector(s);
+    const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function pad2(n) { return (n < 10 ? '0' : '') + n; }
+    function fmtNum(n, digits) {
+      if (n == null || !isFinite(n)) return '—';
+      return Number(n).toLocaleString('ko-KR', { maximumFractionDigits: digits || 0, minimumFractionDigits: digits || 0 });
+    }
+    function fmtCompact(n) {
+      if (n == null || !isFinite(n)) return '—';
+      const a = Math.abs(n), sign = n < 0 ? '-' : '';
+      if (a >= 1e8) { const v = a / 1e8; return sign + (v >= 10 ? v.toFixed(1) : v.toFixed(2)) + '억'; }
+      if (a >= 1e4) { return sign + Math.round(a / 1e4).toLocaleString('ko-KR') + '만'; }
+      return sign + Math.round(a).toLocaleString('ko-KR');
+    }
+    function fmtWon(n) { return (n < 0 ? '-' : '') + '₩' + Math.round(Math.abs(n)).toLocaleString('ko-KR'); }
+    function fmtSignedWon(n) { if (Math.abs(n) < 0.5) return '0원'; return (n > 0 ? '+' : '-') + '₩' + Math.round(Math.abs(n)).toLocaleString('ko-KR'); }
+    function fmtPct(v, d) { return (v == null || !isFinite(v)) ? '—' : v.toFixed(d == null ? 1 : d) + '%'; }
+    function emptyBox(msg) { return '<div class="empty-box">' + esc(msg) + '</div>'; }
+
+    /* ───────────── color helpers ───────────── */
+    function hexToRgb(hex) {
+      hex = String(hex || '').replace('#', '');
+      if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+      if (!/^[0-9a-fA-F]{6}$/.test(hex)) return null;
+      const n = parseInt(hex, 16);
+      return [n >> 16 & 255, n >> 8 & 255, n & 255];
+    }
+    function rgbToHex(r, g, b) {
+      return '#' + [r, g, b].map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('');
+    }
+    function mixHex(a, b, t) {
+      const A = hexToRgb(a), B = hexToRgb(b);
+      if (!A || !B) return a;
+      return rgbToHex(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t);
+    }
+    function relLum(hex) {
+      const c = hexToRgb(hex); if (!c) return 0;
+      const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+    }
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+      let h = 0, s = 0; const l = (mx + mn) / 2;
+      if (mx !== mn) {
+        const d = mx - mn;
+        s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+        if (mx === r) h = (g - b) / d + (g < b ? 6 : 0);
+        else if (mx === g) h = (b - r) / d + 2;
+        else h = (r - g) / d + 4;
+        h *= 60;
+      }
+      return [h, s * 100, l * 100];
+    }
+    function hslToHex(h, s, l) {
+      h = ((h % 360) + 360) % 360; s = clamp(s, 0, 100) / 100; l = clamp(l, 0, 100) / 100;
+      const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2;
+      let r = 0, g = 0, b = 0;
+      if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; } else if (h < 180) { g = c; b = x; }
+      else if (h < 240) { g = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; }
+      return rgbToHex((r + m) * 255, (g + m) * 255, (b + m) * 255);
+    }
+    function makePalette(n) {
+      const c = hexToRgb(settings.brand) || [249, 115, 22];
+      const hsl = rgbToHsl(c[0], c[1], c[2]);
+      const h = hsl[0], s = Math.max(hsl[1], 42);
+      const out = [];
+      for (let i = 0; i < n; i++) {
+        if (i === 0) out.push(hslToHex(h, Math.max(s, 50), clamp(hsl[2], 40, 50)));
+        else {
+          const hh = (h + i * (360 / Math.max(n, 5)) + 25) % 360;
+          out.push(hslToHex(hh, Math.max(s - 10, 34), i % 2 ? 46 : 60));
+        }
+      }
+      return out;
+    }
+
+    /* ───────────── settings ───────────── */
+    function defaultSettings() { return { brand: '#f97316', font: 'system', motion: true, title: DEFAULT_TITLE, subtitle: DEFAULT_SUBTITLE }; }
+    function loadSettings() {
+      try {
+        const o = JSON.parse(localStorage.getItem(LS_SET) || 'null');
+        if (o && typeof o === 'object') return Object.assign(defaultSettings(), o);
+      } catch (e) {}
+      return defaultSettings();
+    }
+    let settings = loadSettings();
+    let saveTimer = null;
+    function saveSettings() { try { localStorage.setItem(LS_SET, JSON.stringify(settings)); } catch (e) {} }
+    function saveSettingsDebounced() { clearTimeout(saveTimer); saveTimer = setTimeout(saveSettings, 250); }
+
+    /* ───────────── state ───────────── */
+    const state = {
+      source: 'sample', fileName: '', sheets: [], sheetIndex: 0,
+      aoa: [], headers: [], headerRow: 0,
+      mapping: { period: -1, category: -1, sub: -1, main: -1, secondary: -1, target: -1 },
+      autoNet: true, rows: [], skipped: 0, periodLabels: {},
+      filters: { period: null, cat: null, sub: null },
+      search: '', sort: null, page: 1, pageSize: 10, kpiFocus: null, printing: false
+    };
+
+    function hasCost() { return state.autoNet && state.mapping.secondary >= 0; }
+    function hasTargetCol() { return state.mapping.target >= 0; }
+
+    /* ───────────── number / period parsing ───────────── */
+    function toNum(v) {
+      if (typeof v === 'number') return isFinite(v) ? v : null;
+      if (v instanceof Date || v == null) return null;
+      let s = String(v).trim();
+      if (!s) return null;
+      let neg = false;
+      if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1).trim(); }
+      s = s.replace(/[,\s₩￦$원]/g, '');
+      let mult = 1;
+      if (/억$/.test(s)) { mult = 1e8; s = s.slice(0, -1); }
+      else if (/만$/.test(s)) { mult = 1e4; s = s.slice(0, -1); }
+      if (/%$/.test(s) || s === '' || s === '-' || s === '+') return null;
+      const n = Number(s);
+      if (!isFinite(n)) return null;
+      const out = n * mult;
+      return neg ? -Math.abs(out) : out;
+    }
+    function parsePeriod(v) {
+      if (v == null || v === '') return null;
+      if (v instanceof Date && !isNaN(v)) return v.getFullYear() + '-' + pad2(v.getMonth() + 1);
+      if (typeof v === 'number') {
+        if (v >= 1 && v <= 12) return 'M:' + pad2(Math.round(v));
+        if (v >= 20000 && v <= 80000) {
+          const d = new Date(Date.UTC(1899, 11, 30) + v * 86400000);
+          return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1);
+        }
+        if (v >= 1900 && v <= 2999) return String(Math.round(v));
+        if (v >= 190001 && v <= 299912) { const s = String(Math.round(v)); return s.slice(0, 4) + '-' + s.slice(4, 6); }
+        return null;
+      }
+      const s = String(v).trim();
+      let m = s.match(/(\d{4})\s*[.\-\/년]\s*(\d{1,2})/);
+      if (m) return m[1] + '-' + pad2(clamp(parseInt(m[2], 10), 1, 12));
+      m = s.match(/^(\d{4})(\d{2})$/);
+      if (m && +m[2] >= 1 && +m[2] <= 12) return m[1] + '-' + m[2];
+      m = s.match(/^(\d{1,2})\s*월$/);
+      if (m) return 'M:' + pad2(clamp(parseInt(m[1], 10), 1, 12));
+      m = s.match(/^(\d{4})\s*년?$/);
+      if (m) return m[1];
+      return null;
+    }
+    function periodSortKey(k) {
+      if (k === '__all__') return '0';
+      if (k.startsWith('M:')) return '1' + k.slice(2);
+      return '2' + k;
+    }
+    function computePeriodLabels() {
+      const keys = Array.from(new Set(state.rows.map(r => r.periodKey)));
+      const yearKeys = keys.filter(k => /^\d{4}-\d{2}$/.test(k));
+      const years = new Set(yearKeys.map(k => k.slice(0, 4)));
+      const map = {};
+      for (const k of keys) {
+        if (k === '__all__') map[k] = '전체';
+        else if (k.startsWith('M:')) map[k] = parseInt(k.slice(2), 10) + '월';
+        else if (/^\d{4}$/.test(k)) map[k] = k + '년';
+        else if (/^\d{4}-\d{2}$/.test(k)) map[k] = years.size <= 1 ? parseInt(k.slice(5), 10) + '월' : (k.slice(0, 4) + '.' + k.slice(5));
+        else map[k] = k;
+      }
+      state.periodLabels = map;
+    }
+    function periodLabel(k) { return (state.periodLabels && state.periodLabels[k]) || k; }
+
+    /* ───────────── sample data ───────────── */
+    function rng(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    const SAMPLE_HEADERS = ['기간', '부서', '채널', '매출', '비용', '목표액'];
+    let SAMPLE_AOA = null;
+    function getSampleAoa() {
+      if (SAMPLE_AOA) return SAMPLE_AOA;
+      const rnd = rng(20370101);
+      const depts = [['영업1팀', 1.00, 0.912], ['영업2팀', 0.86, 0.930], ['마케팅팀', 0.72, 0.952], ['온라인팀', 1.12, 0.898], ['파트너십팀', 0.62, 0.942]];
+      const chans = [['리테일', 1.20, 0.014], ['온라인', 1.00, -0.020], ['제휴', 0.68, -0.008]];
+      const season = [0.82, 0.78, 0.90, 0.95, 1.00, 1.02, 0.96, 0.94, 1.00, 1.06, 1.14, 1.24];
+      const B = 4200000;
+      const rows = [SAMPLE_HEADERS.slice()];
+      for (let m = 0; m < 12; m++) {
+        for (const [dn, dw, dr] of depts) {
+          for (const [cn, cw, ca] of chans) {
+            const noise = 0.88 + rnd() * 0.24;
+            const rev = Math.round(B * dw * cw * season[m] * noise / 1000) * 1000;
+            const costRatio = clamp(dr + ca + (rnd() - 0.5) * 0.04, 0.70, 0.99);
+            const cost = Math.round(rev * costRatio / 1000) * 1000;
+            const target = Math.round(B * dw * cw * season[m] * 0.985 / 1000) * 1000;
+            rows.push(['2026-' + pad2(m + 1), dn, cn, rev, cost, target]);
+          }
+        }
+      }
+      SAMPLE_AOA = rows;
+      return SAMPLE_AOA;
+    }
+
+    /* ───────────── CSV / XLSX parsing ───────────── */
+    function decodeText(buf) {
+      const bytes = new Uint8Array(buf);
+      try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+      catch (e1) {
+        try { return new TextDecoder('euc-kr').decode(bytes); }
+        catch (e2) { return new TextDecoder('utf-8').decode(bytes); }
+      }
+    }
+    function parseCSVText(text) {
+      text = String(text || '').replace(/^\uFEFF/, '');
+      const firstLine = (text.split(/\r?\n/).find(l => l.trim() !== '') || '');
+      const counts = { ',': (firstLine.match(/,/g) || []).length, '\t': (firstLine.match(/\t/g) || []).length, ';': (firstLine.match(/;/g) || []).length };
+      let delim = ',', best = -1;
+      for (const d in counts) { if (counts[d] > best) { best = counts[d]; delim = d; } }
+      const rows = []; let row = []; let cell = ''; let inQ = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        if (inQ) {
+          if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else inQ = false; }
+          else cell += ch;
+        } else {
+          if (ch === '"' && cell === '') inQ = true;
+          else if (ch === delim) { row.push(cell); cell = ''; }
+          else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+          else if (ch === '\r') { if (text[i + 1] !== '\n') { row.push(cell); rows.push(row); row = []; cell = ''; } }
+          else cell += ch;
+        }
+      }
+      if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+      return rows.filter(r => r.some(c => String(c).trim() !== ''));
+    }
+    function detectHeader(aoa) {
+      let best = -1, bestScore = -1;
+      const lim = Math.min(aoa.length, 12);
+      for (let i = 0; i < lim; i++) {
+        const r = aoa[i] || [];
+        const nonEmpty = r.filter(c => c !== null && c !== undefined && String(c).trim() !== '');
+        if (nonEmpty.length < 2) continue;
+        const textCells = nonEmpty.filter(c => !(c instanceof Date) && toNum(c) === null).length;
+        const score = textCells * 2 + nonEmpty.length;
+        if (textCells >= Math.max(2, nonEmpty.length * 0.5) && score > bestScore) { best = i; bestScore = score; }
+      }
+      if (best < 0) best = 0;
+      const raw = aoa[best] || [];
+      let width = raw.length;
+      for (let i = best; i < Math.min(aoa.length, best + 30); i++) width = Math.max(width, (aoa[i] || []).length);
+      const seen = {}; const headers = [];
+      for (let i = 0; i < width; i++) {
+        let h = raw[i] === null || raw[i] === undefined ? '' : String(raw[i]).trim();
+        if (!h) h = '열 ' + (i + 1);
+        if (seen[h]) { seen[h]++; h = h + ' (' + seen[h] + ')'; } else seen[h] = 1;
+        headers.push(h);
+      }
+      return { headers, headerRow: best };
+    }
+    function autoMap(headers, aoa, headerRow) {
+      const m = { period: -1, category: -1, sub: -1, main: -1, secondary: -1, target: -1 };
+      const n = headers.length;
+      const norm = headers.map(h => String(h).toLowerCase().replace(/[\s_\-\/()\[\].]/g, ''));
+      const dataRows = aoa.slice(headerRow + 1, headerRow + 1 + 300).filter(r => r && r.length);
+      const numScore = [], dateScore = [];
+      for (let c = 0; c < n; c++) {
+        let num = 0, date = 0, tot = 0;
+        for (const r of dataRows) {
+          const v = r[c];
+          if (v === null || v === undefined || String(v).trim() === '') continue;
+          tot++;
+          if (v instanceof Date) date++;
+          else if (typeof v === 'string' && /^\d{4}\s*[.\-\/년]\s*\d{1,2}/.test(v.trim())) date++;
+          else if (toNum(v) !== null) num++;
+          else if (typeof v === 'number' && v >= 1900 && v <= 2999) date++;
+        }
+        numScore[c] = tot ? num / tot : 0;
+        dateScore[c] = tot ? date / tot : 0;
+      }
+      const isNum = c => numScore[c] >= 0.5;
+      const isTxt = c => numScore[c] < 0.5 && dateScore[c] < 0.5;
+      const used = new Set();
+      function pick(re, mode) {
+        const cand = [];
+        for (let c = 0; c < n; c++) {
+          if (used.has(c)) continue;
+          if (mode === 'num' && !isNum(c)) continue;
+          if (mode === 'txt' && !isTxt(c)) continue;
+          if (re.test(norm[c])) cand.push(c);
+        }
+        if (!cand.length) return -1;
+        used.add(cand[0]);
+        return cand[0];
+      }
+      const periodRe = /(날짜|일자|일시|기간|연월|년월|월별|date|month|period|yearmonth|^ym$|^년$|^월$|^월별|^날짜)/;
+      const targetRe = /(목표|target|goal|quota)/;
+      const costRe = /(비용|원가|지출|비용액|판관비|cost|expense|원재료)/;
+      const mainRe = /(매출|수익|금액|합계|총액|판매액|판매금액|매출액|revenue|sales|amount|total|금액)/;
+      const catRe = /(분류|부서|카테고리|팀|구분|유형|제품|품목|상품|지역|항목|내역|이름|category|dept|department|team|type|group|class|조직|item|name)/;
+      const subRe = /(채널|경로|channel|매장|지점|담당|segment|sub|지역|분류|부서|카테고리|제품|상품|품목|유형|팀)/;
+      const skipRe = /(메모|비고|note|memo|설명|comment|번호|no$|id$)/;
+
+      // 1) period: header match (prefer text/date col), else date-like column
+      let c = pick(periodRe, 'txt');
+      if (c < 0) c = pick(periodRe, 'any');
+      if (c < 0) { for (let i = 0; i < n; i++) { if (!used.has(i) && dateScore[i] >= 0.5) { c = i; used.add(i); break; } } }
+      m.period = c;
+
+      // 2) target / cost / main (numeric)
+      m.target = pick(targetRe, 'num');
+      m.secondary = pick(costRe, 'num');
+      m.main = pick(mainRe, 'num');
+
+      // 3) category / sub (text)
+      m.category = pick(catRe, 'txt');
+      m.sub = pick(subRe, 'txt');
+
+      // 4) fallbacks
+      if (m.main < 0) { for (let i = 0; i < n; i++) { if (!used.has(i) && isNum(i)) { m.main = i; used.add(i); break; } } }
+      if (m.category < 0) { for (let i = 0; i < n; i++) { if (!used.has(i) && isTxt(i) && !skipRe.test(norm[i])) { m.category = i; used.add(i); break; } } }
+      if (m.secondary < 0) { for (let i = 0; i < n; i++) { if (!used.has(i) && i !== m.main && isNum(i) && !targetRe.test(norm[i])) { m.secondary = i; used.add(i); break; } } }
+      if (m.sub < 0) { for (let i = 0; i < n; i++) { if (!used.has(i) && isTxt(i) && !skipRe.test(norm[i])) { m.sub = i; used.add(i); break; } } }
+      if (m.sub === m.category) m.sub = -1;
+      return m;
+    }
+    function cleanText(v) {
+      if (v == null) return '';
+      if (v instanceof Date) return v.toISOString().slice(0, 10);
+      const s = String(v).trim();
+      return s;
+    }
+    function buildRows() {
+      const m = state.mapping, aoa = state.aoa, headerRow = state.headerRow;
+      const rows = []; let skipped = 0;
+      const single = !hasCost();
+      for (let i = headerRow + 1; i < aoa.length; i++) {
+        const r = aoa[i];
+        if (!r || !r.some(c => c !== null && c !== undefined && String(c).trim() !== '')) continue;
+        const main = m.main >= 0 ? toNum(r[m.main]) : null;
+        if (main == null) { skipped++; continue; }
+        let pk = '__all__';
+        if (m.period >= 0) { const p = parsePeriod(r[m.period]); if (p) pk = p; }
+        const cat = (m.category >= 0 ? cleanText(r[m.category]) : '') || '전체';
+        const sub = m.sub >= 0 ? cleanText(r[m.sub]) : '';
+        const cost = single ? 0 : (toNum(r[m.secondary]) || 0);
+        const target = m.target >= 0 ? (toNum(r[m.target]) || 0) : 0;
+        const net = single ? main : main - cost;
+        rows.push({ idx: rows.length + 1, periodKey: pk, cat, sub, main, cost, net, target });
+      }
+      state.rows = rows;
+      state.skipped = skipped;
+      computePeriodLabels();
+    }
+
+    /* ───────────── aggregation ───────────── */
+    function addBucket(map, k, r) {
+      let b = map.get(k);
+      if (!b) { b = { key: k, main: 0, cost: 0, net: 0, target: 0, count: 0 }; map.set(k, b); }
+      b.main += r.main; b.cost += r.cost; b.net += r.net; b.target += r.target; b.count++;
+    }
+    function getFiltered() {
+      const f = state.filters;
+      if (!f.period && !f.cat && !f.sub) return state.rows;
+      return state.rows.filter(r =>
+        (!f.period || r.periodKey === f.period) &&
+        (!f.cat || r.cat === f.cat) &&
+        (!f.sub || (r.sub || r.cat) === f.sub)
+      );
+    }
+    // 같은 축의 필터만 빼고 거른 행 — 차트가 전체 맥락을 유지한 채 선택 항목만 강조하도록
+    function getFilteredSkip(skip) {
+      const f = state.filters;
+      return state.rows.filter(r =>
+        (skip === 'period' || !f.period || r.periodKey === f.period) &&
+        (skip === 'cat' || !f.cat || r.cat === f.cat) &&
+        (skip === 'sub' || !f.sub || (r.sub || r.cat) === f.sub)
+      );
+    }
+    function aggregate(rows) {
+      const agg = { count: rows.length, main: 0, cost: 0, net: 0, target: 0, byPeriod: new Map(), byCat: new Map(), bySub: new Map(), periods: [] };
+      for (const r of rows) {
+        agg.main += r.main; agg.cost += r.cost; agg.net += r.net; agg.target += r.target;
+        addBucket(agg.byPeriod, r.periodKey, r);
+        addBucket(agg.byCat, r.cat, r);
+        addBucket(agg.bySub, r.sub || r.cat, r);
+      }
+      agg.periods = Array.from(agg.byPeriod.keys()).sort((a, b) => periodSortKey(a).localeCompare(periodSortKey(b)));
+      return agg;
+    }
+    function rawTotals() {
+      let main = 0, cost = 0, target = 0;
+      for (const r of state.rows) { main += r.main; cost += r.cost; target += r.target; }
+      return { count: state.rows.length, main, cost, target };
+    }
+    function metricVal(b, key) {
+      if (key === 'main') return b.main;
+      if (key === 'cost') return hasCost() ? b.cost : (b.count ? b.main / b.count : 0);
+      if (key === 'net') return b.net;
+      if (key === 'target') return hasTargetCol() ? (b.target ? b.main / b.target * 100 : 0) : b.count;
+      return 0;
+    }
+    function kpiSeries(agg, key) { return agg.periods.map(k => metricVal(agg.byPeriod.get(k), key) || 0); }
+
+    /* ───────────── sparkline ───────────── */
+    function sparkline(vals) {
+      if (!vals.length) return '';
+      const w = 132, h = 38, pad = 5;
+      const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+      const span = (max - min) || 1;
+      const pts = vals.map((v, i) => {
+        const x = pad + (vals.length === 1 ? (w - 2 * pad) / 2 : i * (w - 2 * pad) / (vals.length - 1));
+        const y = h - pad - ((v - min) / span) * (h - 2 * pad);
+        return [x, y];
+      });
+      const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+      const area = line + ' L' + pts[pts.length - 1][0].toFixed(1) + ',' + (h - pad) + ' L' + pts[0][0].toFixed(1) + ',' + (h - pad) + ' Z';
+      const last = pts[pts.length - 1];
+      return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + area + '" class="spark-area"/><path d="' + line + '" class="spark-line"/><circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="2.6" class="spark-dot"/></svg>';
+    }
+
+    /* ───────────── render: badges & mapping UI ───────────── */
+    function renderBadges() {
+      const b = $('#dataBadge');
+      if (state.source === 'sample') {
+        b.className = 'pill pill-sample';
+        b.textContent = '가상 데이터 · 샘플 ' + fmtNum(state.rows.length) + '행';
+      } else {
+        b.className = 'pill pill-upload';
+        b.textContent = '업로드 데이터 · ' + state.fileName + ' · ' + fmtNum(state.rows.length) + '행';
+      }
+      $('#fileName').textContent = state.source === 'sample'
+        ? '아직 올린 파일 없음 — 지금은 샘플(가상) 데이터로 보고 있어요'
+        : ('올린 파일: ' + state.fileName + ' · 이 브라우저 안에서만 읽었어요');
+    }
+    function populateSheetSelect() {
+      const wrap = $('#sheetWrap'), sel = $('#sheetSelect');
+      if (state.sheets.length > 1) {
+        wrap.hidden = false;
+        sel.innerHTML = state.sheets.map((s, i) => '<option value="' + i + '">' + esc(s.name) + '</option>').join('');
+        sel.value = String(state.sheetIndex);
+      } else {
+        wrap.hidden = true;
+        sel.innerHTML = '';
+      }
+    }
+    function populateMappingUI() {
+      const h = state.headers || [];
+      const fill = (sel, val) => {
+        sel.innerHTML = '<option value="-1">— 없음 —</option>' + h.map((name, i) => '<option value="' + i + '">' + esc(name) + '</option>').join('');
+        sel.value = String(val);
+      };
+      fill($('#mapPeriod'), state.mapping.period);
+      fill($('#mapCategory'), state.mapping.category);
+      fill($('#mapSub'), state.mapping.sub);
+      fill($('#mapMain'), state.mapping.main);
+      fill($('#mapSecondary'), state.mapping.secondary);
+      fill($('#mapTarget'), state.mapping.target);
+      $('#autoNetToggle').checked = state.autoNet;
+      $('#mapSecondary').disabled = !state.autoNet;
+    }
+    function showUploadMsg(text, isErr) {
+      const el = $('#uploadMsg');
+      if (!text) { el.hidden = true; el.textContent = ''; return; }
+      el.hidden = false; el.textContent = text;
+      el.className = 'upload-msg' + (isErr ? ' is-err' : '');
+    }
+    function resetFiltersAndTable() {
+      state.filters = { period: null, cat: null, sub: null };
+      state.search = ''; state.page = 1; state.sort = null; state.kpiFocus = null;
+      const s = $('#tableSearch'); if (s) s.value = '';
+      state.printing = false;
+    }
+
+    /* ───────────── render: KPI cards & drawer ───────────── */
+    function kpiDefs(agg) {
+      const single = !hasCost(), hasT = hasTargetCol();
+      const pct = agg.target > 0 ? agg.main / agg.target * 100 : null;
+      return [
+        { key: 'main', icon: '💰', label: '총 매출', value: fmtCompact(agg.main), unit: '원', sub: fmtNum(agg.count) + '건 합계', series: kpiSeries(agg, 'main') },
+        { key: 'cost', icon: single ? '🧾' : '💸', label: single ? '평균 금액' : '총 비용', value: single ? fmtCompact(agg.count ? agg.main / agg.count : 0) : fmtCompact(agg.cost), unit: '원', sub: single ? '단일 값 모드' : ('매출의 ' + fmtPct(agg.main ? agg.cost / agg.main * 100 : 0)), series: kpiSeries(agg, 'cost') },
+        { key: 'net', icon: '📈', label: '순이익', value: fmtCompact(agg.net), unit: '원', sub: '이익률 ' + fmtPct(agg.main ? agg.net / agg.main * 100 : 0), series: kpiSeries(agg, 'net') },
+        hasT
+          ? { key: 'target', icon: '🎯', label: '목표 달성률', value: pct == null ? '—' : fmtPct(pct), unit: '', sub: '목표 ' + fmtCompact(agg.target) + '원', series: kpiSeries(agg, 'target') }
+          : { key: 'target', icon: '🎯', label: '건수', value: fmtNum(agg.count), unit: '건', sub: '목표액 열 없음', series: kpiSeries(agg, 'target') }
+      ];
+    }
+    function renderKpis(agg) {
+      const defs = kpiDefs(agg);
+      $('#kpiGrid').innerHTML = defs.map(d => {
+        const active = state.kpiFocus === d.key;
+        return '<button type="button" class="kpi-card' + (active ? ' is-active' : '') + '" id="kpi-' + d.key + '" data-kpi="' + d.key + '" aria-pressed="' + active + '">' +
+          '<span class="kpi-top"><span class="kpi-ico" aria-hidden="true">' + d.icon + '</span><span class="kpi-label">' + esc(d.label) + '</span><span class="kpi-open" aria-hidden="true">' + (active ? '−' : '↗') + '</span></span>' +
+          '<span class="kpi-value"><span class="kpi-num">' + esc(d.value) + '</span><span class="kpi-unit">' + esc(d.unit) + '</span></span>' +
+          '<span class="kpi-sub">' + esc(d.sub) + '</span>' +
+          '<span class="kpi-spark">' + sparkline(d.series) + '</span>' +
+          '<span class="kpi-hint">' + (active ? '눌러서 접기' : '눌러서 기간별 추이 보기') + '</span>' +
+          '</button>';
+      }).join('');
+    }
+    function shortMetric(v, key) {
+      if (v == null || !isFinite(v)) return '—';
+      if (key === 'target') return hasTargetCol() ? v.toFixed(0) + '%' : fmtNum(v);
+      return fmtCompact(v);
+    }
+    function axisShort(v) {
+      const a = Math.abs(v), sign = v < 0 ? '-' : '';
+      if (a >= 1e8) return sign + (a / 1e8).toFixed(1) + '억';
+      if (a >= 1e4) return sign + Math.round(a / 1e4) + '만';
+      return sign + Math.round(a);
+    }
+    function isNarrow() { return (window.innerWidth || 1280) <= 640; }
+    function drawerChart(keys, vals, key, fmtV) {
+      const narrow = isNarrow();
+      const W = narrow ? 392 : 760, H = narrow ? 228 : 220, padL = narrow ? 46 : 62, padR = narrow ? 10 : 18, padT = narrow ? 22 : 24, padB = narrow ? 28 : 30;
+      const iw = W - padL - padR, ih = H - padT - padB;
+      const nums = vals.map(v => (v == null || !isFinite(v)) ? 0 : v);
+      let maxV = Math.max.apply(null, nums); let minV = Math.min(0, Math.min.apply(null, nums));
+      if (maxV === minV) maxV = minV + 1;
+      const n = keys.length, step = iw / n, bw = Math.max(6, Math.min(48, step * 0.56));
+      const y = v => padT + ih - ((v - minV) / (maxV - minV)) * ih;
+      const baseY = y(0);
+      const axisFmt = v => (narrow && key !== 'target') ? axisShort(v) : shortMetric(v, key);
+      let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="기간별 상세 막대 그래프">';
+      for (let g = 0; g <= 3; g++) {
+        const v = minV + (maxV - minV) * g / 3; const yy = y(v);
+        s += '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yy.toFixed(1) + '" class="grid-line"/>';
+        s += '<text x="' + (padL - 6) + '" y="' + (yy + 4).toFixed(1) + '" class="axis-text" text-anchor="end">' + esc(axisFmt(v)) + '</text>';
+      }
+      const labelStep = Math.ceil(n / (narrow ? 8 : 13));
+      const showVal = narrow ? (n <= 6) : (n <= 13);
+      keys.forEach((k, i) => {
+        const v = nums[i]; const x = padL + step * i + (step - bw) / 2; const top = y(v);
+        const h = Math.max(1, Math.abs(top - baseY)); const yy = v >= 0 ? top : baseY;
+        s += '<g class="bar-g" data-period="' + esc(k) + '" role="button" tabindex="0"><rect class="bar-vis" x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="5"/><title>' + esc(periodLabel(k)) + ' · ' + esc(fmtV(vals[i])) + '</title></g>';
+        if (showVal) s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + Math.max(12, top - 6).toFixed(1) + '" class="bar-val" text-anchor="middle">' + esc(shortMetric(vals[i], key)) + '</text>';
+        if (i % labelStep === 0 || i === n - 1) s += '<text x="' + (padL + step * i + step / 2).toFixed(1) + '" y="' + (H - 9) + '" class="axis-text" text-anchor="middle">' + esc(periodLabel(k)) + '</text>';
+      });
+      s += '</svg>';
+      return s;
+    }
+    function renderDrawer(agg) {
+      const host = $('#kpiDrawer'); const key = state.kpiFocus;
+      if (!key) { host.hidden = true; host.innerHTML = ''; return; }
+      const defs = kpiDefs(agg); const d = defs.find(x => x.key === key);
+      if (!d) { host.hidden = true; host.innerHTML = ''; return; }
+      const hasT = hasTargetCol();
+      const isPct = key === 'target' && hasT;
+      const isCount = key === 'target' && !hasT;
+      const fmtV = v => (v == null || !isFinite(v)) ? '—' : isPct ? fmtPct(v) : isCount ? (fmtNum(v) + '건') : (fmtCompact(v) + '원');
+      const keys = agg.periods;
+      const vals = keys.map(k => metricVal(agg.byPeriod.get(k), key));
+      let maxI = -1, minI = -1;
+      vals.forEach((v, i) => {
+        if (v == null || !isFinite(v)) return;
+        if (maxI < 0 || v > vals[maxI]) maxI = i;
+        if (minI < 0 || v < vals[minI]) minI = i;
+      });
+      const valid = vals.filter(v => v != null && isFinite(v));
+      const avg = valid.length ? valid.reduce((s, v) => s + v, 0) / valid.length : null;
+      let mom = null;
+      if (vals.length >= 2) { const a = vals[vals.length - 2], b = vals[vals.length - 1]; if (a != null && b != null && a !== 0) mom = (b - a) / Math.abs(a) * 100; }
+      const chart = keys.length ? drawerChart(keys, vals, key, fmtV) : emptyBox('표시할 기간 데이터가 없어요');
+      let rowsHtml = '';
+      keys.forEach((k, i) => {
+        const prev = i > 0 ? vals[i - 1] : null; const v = vals[i];
+        let chg = '—', cls = '';
+        if (i > 0 && prev != null && v != null && prev !== 0) { const c = (v - prev) / Math.abs(prev) * 100; chg = (c >= 0 ? '+' : '') + c.toFixed(1) + '%'; cls = c >= 0 ? 'up' : 'down'; }
+        rowsHtml += '<tr><td>' + esc(periodLabel(k)) + '</td><td class="num">' + esc(fmtV(v)) + '</td><td class="num ' + cls + '">' + chg + '</td></tr>';
+      });
+      host.hidden = false;
+      host.innerHTML =
+        '<div class="drawer-head">' +
+          '<div><span class="drawer-eyebrow">' + d.icon + ' ' + esc(d.label) + ' · 기간별 상세</span><h3 id="kpiDrawerTitle">' + esc(d.label) + ' 상세</h3></div>' +
+          '<button type="button" class="btn tiny" id="kpiDrawerClose">닫기 ✕</button>' +
+        '</div>' +
+        '<div class="drawer-big"><span class="drawer-num">' + esc(d.value) + '</span><span class="drawer-unit">' + esc(d.unit) + '</span><span class="drawer-sub">' + esc(d.sub) + '</span></div>' +
+        '<div class="drawer-stats">' +
+          '<div class="dstat"><span>최고 기간</span><b>' + (maxI >= 0 ? esc(periodLabel(keys[maxI])) + ' · ' + esc(fmtV(vals[maxI])) : '—') + '</b></div>' +
+          '<div class="dstat"><span>최저 기간</span><b>' + (minI >= 0 ? esc(periodLabel(keys[minI])) + ' · ' + esc(fmtV(vals[minI])) : '—') + '</b></div>' +
+          '<div class="dstat"><span>기간 평균</span><b>' + (avg != null ? esc(fmtV(avg)) : '—') + '</b></div>' +
+          '<div class="dstat"><span>최근 전기 대비</span><b>' + (mom != null ? (mom >= 0 ? '+' : '') + mom.toFixed(1) + '%' : '—') + '</b></div>' +
+        '</div>' +
+        '<div class="drawer-chart" id="drawerChart">' + chart + '</div>' +
+        '<div class="drawer-table-wrap"><table class="drawer-table"><thead><tr><th>기간</th><th class="num">값</th><th class="num">전기 대비</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+    }
+
+    /* ───────────── render: trend chart ───────────── */
+    function renderTrend(agg) {
+      const host = $('#trendChart');
+      const keys = agg.periods;
+      if (!keys.length) { host.innerHTML = emptyBox('표시할 기간 데이터가 없어요'); return; }
+      const narrow = isNarrow();
+      const W = narrow ? 392 : 760, H = narrow ? 268 : 310, padL = narrow ? 46 : 58, padR = narrow ? 38 : 54, padT = narrow ? 14 : 16, padB = narrow ? 30 : 38;
+      const iw = W - padL - padR, ih = H - padT - padB;
+      const buckets = keys.map(k => agg.byPeriod.get(k));
+      const n = keys.length;
+      const maxMain = Math.max.apply(null, buckets.map(b => b.main).concat([1]));
+      const netVals = buckets.map(b => b.net);
+      let netMin = Math.min.apply(null, [0].concat(netVals));
+      let netMax = Math.max.apply(null, [0].concat(netVals));
+      if (netMax === netMin) netMax = netMin + 1;
+      const step = iw / n, bw = Math.max(5, Math.min(44, step * 0.58));
+      const yMain = v => padT + ih - (v / maxMain) * ih;
+      const yNet = v => padT + ih - ((v - netMin) / (netMax - netMin)) * ih;
+      const axisFmt = v => narrow ? axisShort(v) : fmtCompact(v);
+      let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="기간별 매출 막대와 순이익 선 그래프">';
+      for (let g = 0; g <= 4; g++) {
+        const v = maxMain * g / 4; const y = yMain(v);
+        s += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" class="grid-line"/>';
+        s += '<text x="' + (padL - (narrow ? 5 : 8)) + '" y="' + (y + 4).toFixed(1) + '" class="axis-text" text-anchor="end">' + esc(axisFmt(v)) + '</text>';
+      }
+      [0, netMax].forEach(v => {
+        const y = yNet(v);
+        s += '<text x="' + (W - padR + (narrow ? 5 : 8)) + '" y="' + (y + 4).toFixed(1) + '" class="axis-text" text-anchor="start">' + esc(axisFmt(v)) + '</text>';
+      });
+      const activeP = state.filters.period;
+      const labelStep = Math.ceil(n / (narrow ? 12 : 14));
+      buckets.forEach((b, i) => {
+        const k = keys[i];
+        const x = padL + step * i + (step - bw) / 2;
+        const y = yMain(b.main);
+        const h = Math.max(1, padT + ih - y);
+        const isA = activeP === k, dimmed = activeP && !isA;
+        s += '<g class="bar-g' + (isA ? ' is-active' : '') + (dimmed ? ' is-dim' : '') + '" data-period="' + esc(k) + '" role="button" tabindex="0" aria-label="' + esc(periodLabel(k)) + ' 매출 ' + fmtCompact(b.main) + '원 — 눌러서 이 기간으로 필터">';
+        s += '<rect class="bar-hit" x="' + (padL + step * i).toFixed(1) + '" y="' + padT + '" width="' + step.toFixed(1) + '" height="' + ih + '" fill="transparent"/>';
+        s += '<rect class="bar-vis" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="5"/>';
+        s += '<title>' + esc(periodLabel(k)) + ' · 매출 ' + fmtWon(b.main) + ' · 순이익 ' + fmtWon(b.net) + '</title></g>';
+        if (i % labelStep === 0 || i === n - 1) {
+          s += '<text x="' + (padL + step * i + step / 2).toFixed(1) + '" y="' + (H - 14) + '" class="axis-text" text-anchor="middle">' + esc(periodLabel(k)) + '</text>';
+        }
+      });
+      const pts = buckets.map((b, i) => [padL + step * i + step / 2, yNet(b.net)]);
+      if (n > 1) {
+        const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+        s += '<path d="' + d + '" class="trend-line"/>';
+      }
+      pts.forEach((p, i) => {
+        const k = keys[i];
+        s += '<circle class="trend-dot' + (activeP === k ? ' is-active' : '') + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" data-period="' + esc(k) + '"/>';
+      });
+      s += '</svg>';
+      host.innerHTML = s;
+    }
+
+    /* ───────────── render: donut ───────────── */
+    function polar(cx, cy, r, deg) {
+      const a = (deg - 90) * Math.PI / 180;
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    }
+    function donutSlicePath(cx, cy, rO, rI, a0, a1) {
+      const large = (a1 - a0) > 180 ? 1 : 0;
+      const p0 = polar(cx, cy, rO, a0), p1 = polar(cx, cy, rO, a1), p2 = polar(cx, cy, rI, a1), p3 = polar(cx, cy, rI, a0);
+      return 'M' + p0[0].toFixed(2) + ',' + p0[1].toFixed(2) +
+        ' A' + rO + ',' + rO + ' 0 ' + large + ' 1 ' + p1[0].toFixed(2) + ',' + p1[1].toFixed(2) +
+        ' L' + p2[0].toFixed(2) + ',' + p2[1].toFixed(2) +
+        ' A' + rI + ',' + rI + ' 0 ' + large + ' 0 ' + p3[0].toFixed(2) + ',' + p3[1].toFixed(2) + ' Z';
+    }
+    function ringPath(cx, cy, rO, rI) {
+      return 'M' + cx + ',' + (cy - rO) + ' A' + rO + ',' + rO + ' 0 1 1 ' + cx + ',' + (cy + rO) + ' A' + rO + ',' + rO + ' 0 1 1 ' + cx + ',' + (cy - rO) + ' Z ' +
+        'M' + cx + ',' + (cy - rI) + ' A' + rI + ',' + rI + ' 0 1 0 ' + cx + ',' + (cy + rI) + ' A' + rI + ',' + rI + ' 0 1 0 ' + cx + ',' + (cy - rI) + ' Z';
+    }
+    function renderDonut(agg) {
+      const host = $('#donutChart'), leg = $('#donutLegend');
+      const items = Array.from(agg.byCat.values()).sort((a, b) => b.main - a.main);
+      const total = items.reduce((s, b) => s + b.main, 0);
+      if (!items.length || total <= 0) { host.innerHTML = emptyBox('분류 데이터가 없어요'); leg.innerHTML = ''; return; }
+      const pal = makePalette(items.length);
+      const cx = 110, cy = 110, rO = 96, rI = 64;
+      const active = state.filters.cat;
+      let angle = 0;
+      let s = '<svg viewBox="0 0 220 220" role="img" aria-label="분류별 매출 비중 도넛 차트">';
+      items.forEach((it, i) => {
+        const frac = it.main / total, a0 = angle, a1 = angle + frac * 360; angle = a1;
+        const isA = active === it.key, dimmed = active && !isA;
+        const d = frac >= 0.9999 ? ringPath(cx, cy, rO, rI) : donutSlicePath(cx, cy, rO, rI, a0, a1);
+        s += '<path d="' + d + '" class="donut-slice' + (isA ? ' is-active' : '') + (dimmed ? ' is-dim' : '') + '" fill="' + pal[i] + '" data-cat="' + esc(it.key) + '" role="button" tabindex="0" fill-rule="evenodd"><title>' + esc(it.key) + ' · ' + fmtWon(it.main) + ' (' + (frac * 100).toFixed(1) + '%) — 눌러서 필터</title></path>';
+      });
+      const activeItem = active ? items.find(i => i.key === active) : null;
+      let centerLabel = activeItem ? activeItem.key : '총 매출';
+      if (centerLabel.length > 7) centerLabel = centerLabel.slice(0, 6) + '…';
+      const centerVal = fmtCompact(activeItem ? activeItem.main : total) + '원';
+      const centerSub = activeItem ? ((total ? (activeItem.main / total * 100).toFixed(1) : '0') + '% 비중') : (items.length + '개 분류');
+      s += '<text x="110" y="100" text-anchor="middle" class="donut-cap">' + esc(centerLabel) + '</text>';
+      s += '<text x="110" y="124" text-anchor="middle" class="donut-total">' + esc(centerVal) + '</text>';
+      s += '<text x="110" y="142" text-anchor="middle" class="donut-sub">' + esc(centerSub) + '</text>';
+      s += '</svg>';
+      host.innerHTML = s;
+      leg.innerHTML = items.map((it, i) => {
+        const share = total ? it.main / total * 100 : 0;
+        return '<button type="button" class="dl-item' + (active === it.key ? ' is-active' : '') + '" data-cat="' + esc(it.key) + '"><i class="dot-c" style="background:' + pal[i] + '"></i><span class="dl-name">' + esc(it.key) + '</span><span class="dl-val">' + share.toFixed(1) + '% · ' + fmtCompact(it.main) + '원</span></button>';
+      }).join('');
+    }
+
+    /* ───────────── render: gauge ───────────── */
+    function renderGauge(agg) {
+      const host = $('#goalGauge');
+      const hint = $('#gaugeHint');
+      if (!hasTargetCol()) {
+        hint.textContent = '';
+        host.innerHTML = emptyBox('목표액 열을 매핑하면 달성률 게이지가 표시됩니다.');
+        return;
+      }
+      const pct = agg.target > 0 ? agg.main / agg.target * 100 : 0;
+      const frac = clamp(pct / 100, 0, 1);
+      const len = Math.PI * 88;
+      const ok = pct >= 100;
+      hint.textContent = ok ? '목표 초과 달성' : '';
+      host.innerHTML =
+        '<div class="gauge-svg"><svg viewBox="0 0 220 136" role="img" aria-label="목표 달성률 ' + pct.toFixed(1) + '%">' +
+          '<path d="M 22 112 A 88 88 0 0 1 198 112" class="gauge-track"/>' +
+          '<path d="M 22 112 A 88 88 0 0 1 198 112" class="gauge-fill' + (ok ? ' is-ok' : '') + '" style="stroke-dasharray:' + (frac * len).toFixed(1) + ' ' + len.toFixed(1) + '"/>' +
+          '<text x="110" y="96" text-anchor="middle" class="gauge-num">' + (agg.target > 0 ? pct.toFixed(1) + '%' : '—') + '</text>' +
+          '<text x="110" y="118" text-anchor="middle" class="gauge-cap">' + (ok ? '목표 달성 🎉' : '목표 달성률') + '</text>' +
+        '</svg></div>' +
+        '<div class="gauge-meta"><span>목표 <b>' + fmtWon(agg.target) + '</b></span><span>달성 <b>' + fmtWon(agg.main) + '</b></span></div>' +
+        '<div class="gauge-gap">' + (agg.target > 0 ? (agg.main - agg.target >= 0 ? '목표보다 ' + fmtWon(agg.main - agg.target) + ' 더 팔았어요' : '목표까지 ' + fmtWon(agg.target - agg.main) + ' 남았어요') : '') + '</div>';
+    }
+
+    /* ───────────── render: ranking ───────────── */
+    function renderRank(agg) {
+      const host = $('#rankList');
+      const useSub = state.mapping.sub >= 0;
+      const dim = useSub ? 'sub' : 'cat';
+      const items = Array.from((useSub ? agg.bySub : agg.byCat).values()).sort((a, b) => b.main - a.main);
+      if (!items.length) { host.innerHTML = emptyBox('표시할 분류 데이터가 없어요'); return; }
+      const max = Math.max.apply(null, items.map(i => i.main).concat([1]));
+      const active = state.filters[dim];
+      host.innerHTML = items.slice(0, 8).map((it, i) => {
+        const w = Math.max(2, it.main / max * 100);
+        const share = agg.main ? it.main / agg.main * 100 : 0;
+        return '<button type="button" class="rank-item' + (active === it.key ? ' is-active' : '') + '" data-rank-dim="' + dim + '" data-rank-val="' + esc(it.key) + '">' +
+          '<span class="rank-top"><span class="rank-name"><i>' + (i + 1) + '</i>' + esc(it.key) + '</span><span class="rank-val">' + fmtCompact(it.main) + '원 <em>' + share.toFixed(1) + '%</em></span></span>' +
+          '<span class="rank-track"><span class="rank-bar" style="width:' + w.toFixed(1) + '%"></span></span>' +
+          '</button>';
+      }).join('');
+    }
+
+    /* ───────────── render: verification panel ───────────── */
+    function filterDesc() {
+      const f = state.filters, parts = [];
+      if (f.period) parts.push('기간 ' + periodLabel(f.period));
+      if (f.cat) parts.push('분류 ' + f.cat);
+      if (f.sub) parts.push('세부 분류 ' + f.sub);
+      return parts.join(' · ');
+    }
+    function setDiffCell(id, diff, isCount) {
+      const el = $('#' + id);
+      el.classList.remove('zero', 'bad');
+      if (Math.abs(diff) < 0.5) { el.textContent = '0'; el.classList.add('zero'); return; }
+      el.textContent = isCount ? ((diff > 0 ? '+' : '') + fmtNum(diff)) : fmtSignedWon(diff);
+      const f = state.filters;
+      if (f.period || f.cat || f.sub) el.classList.add('bad');
+    }
+    function renderVerify(agg) {
+      const raw = rawTotals();
+      const single = !hasCost(), hasT = hasTargetCol();
+      let dMain = 0, dCost = 0, dTarget = 0, dCount = 0;
+      for (const k of agg.periods) {
+        const b = agg.byPeriod.get(k);
+        dMain += b.main; dCost += b.cost; dTarget += b.target; dCount += b.count;
+      }
+      $('#vRawCount').textContent = fmtNum(raw.count);
+      $('#vDashCount').textContent = fmtNum(dCount);
+      $('#vRawMain').textContent = fmtWon(raw.main);
+      $('#vDashMain').textContent = fmtWon(dMain);
+      const dMainDiff = dMain - raw.main, dCountDiff = dCount - raw.count;
+      setDiffCell('vDiffCount', dCountDiff, true);
+      setDiffCell('vDiffMain', dMainDiff, false);
+      $('#vCostRow').hidden = single;
+      if (!single) {
+        $('#vRawCost').textContent = fmtWon(raw.cost);
+        $('#vDashCost').textContent = fmtWon(dCost);
+        setDiffCell('vDiffCost', dCost - raw.cost, false);
+      }
+      $('#vTargetRow').hidden = !hasT;
+      if (hasT) {
+        $('#vRawTarget').textContent = fmtWon(raw.target);
+        $('#vDashTarget').textContent = fmtWon(dTarget);
+        setDiffCell('vDiffTarget', dTarget - raw.target, false);
+      }
+      const badge = $('#verifyBadge');
+      const anyFilter = !!(state.filters.period || state.filters.cat || state.filters.sub);
+      const sumsEqual = Math.abs(dMainDiff) < 0.5 && dCountDiff === 0 && (single || Math.abs(dCost - raw.cost) < 0.5) && (!hasT || Math.abs(dTarget - raw.target) < 0.5);
+      const skippedNote = state.skipped ? (' · 숫자가 아니어서 제외한 행 ' + fmtNum(state.skipped) + '개') : '';
+      if (!state.rows.length) {
+        badge.className = 'badge warn'; badge.textContent = '데이터 없음';
+        $('#verifyNote').textContent = '집계할 행이 없습니다. 메인 값(매출) 열을 숫자가 있는 열로 골라 주세요.' + skippedNote;
+        return;
+      }
+      if (sumsEqual) {
+        badge.className = 'badge ok'; badge.textContent = '일치 ✓';
+        $('#verifyNote').textContent = '원본 ' + fmtNum(raw.count) + '행의 합계와 대시보드 집계가 정확히 같습니다.' + (anyFilter ? ' (현재 필터가 모든 행을 포함)' : '') + skippedNote;
+      } else if (anyFilter) {
+        badge.className = 'badge warn'; badge.textContent = '필터 적용 중 (차이 안내)';
+        const removed = raw.count - dCount;
+        $('#verifyNote').textContent = '현재 필터(' + filterDesc() + ')로 ' + fmtNum(removed) + '행이 빠져 대시보드 합계가 원본과 다릅니다 — 원본 대비 매출 ' + fmtSignedWon(dMainDiff) + '. [필터 초기화]를 누르면 원본 합계와 다시 맞춰집니다.' + skippedNote;
+      } else {
+        badge.className = 'badge bad'; badge.textContent = '불일치 ✗';
+        $('#verifyNote').textContent = '합계가 원본과 다릅니다 — 매출 차이 ' + fmtSignedWon(dMainDiff) + ', 행 수 차이 ' + fmtNum(dCountDiff) + '.' + skippedNote;
+      }
+    }
+
+    /* ───────────── render: table ───────────── */
+    function tableCols() {
+      const cols = [{ key: 'period', label: '기간' }, { key: 'cat', label: '분류' }];
+      if (state.mapping.sub >= 0) cols.push({ key: 'sub', label: '세부 분류' });
+      cols.push({ key: 'main', label: '매출', num: true });
+      if (hasCost()) cols.push({ key: 'cost', label: '비용', num: true });
+      cols.push({ key: 'net', label: '순이익', num: true });
+      if (hasTargetCol()) cols.push({ key: 'target', label: '목표액', num: true });
+      return cols;
+    }
+    function sortVal(r, k) {
+      switch (k) {
+        case 'period': return periodSortKey(r.periodKey);
+        case 'cat': return r.cat;
+        case 'sub': return r.sub || '';
+        case 'main': return r.main;
+        case 'cost': return r.cost;
+        case 'net': return r.net;
+        case 'target': return r.target;
+      }
+      return 0;
+    }
+    function rowSearchText(r) {
+      return [r.cat, r.sub, periodLabel(r.periodKey), fmtNum(r.main), fmtNum(r.cost), fmtNum(r.net), fmtNum(r.target), String(r.main), String(r.net)].join(' ').toLowerCase();
+    }
+    function tableData() {
+      let rows = getFiltered();
+      const q = state.search.trim().toLowerCase();
+      if (q) {
+        const parts = q.split(/\s+/).filter(Boolean);
+        rows = rows.filter(r => { const hay = rowSearchText(r); return parts.every(p => hay.indexOf(p) >= 0); });
+      }
+      if (state.sort) {
+        const sort = state.sort;
+        rows = rows.slice().sort((a, b) => {
+          const va = sortVal(a, sort.key), vb = sortVal(b, sort.key);
+          const c = (typeof va === 'string' || typeof vb === 'string') ? String(va).localeCompare(String(vb), 'ko') : (va - vb);
+          return sort.dir === 'desc' ? -c : c;
+        });
+      }
+      return rows;
+    }
+    function cellValue(r, key) {
+      switch (key) {
+        case 'period': return periodLabel(r.periodKey);
+        case 'cat': return r.cat;
+        case 'sub': return r.sub || '—';
+        case 'main': return fmtNum(r.main);
+        case 'cost': return fmtNum(r.cost);
+        case 'net': return fmtNum(r.net);
+        case 'target': return r.target ? fmtNum(r.target) : '—';
+      }
+      return '';
+    }
+    function renderTable() {
+      const cols = tableCols();
+      const all = tableData();
+      const total = all.length, size = state.pageSize;
+      const pages = Math.max(1, Math.ceil(total / size));
+      if (state.page > pages) state.page = pages;
+      if (state.page < 1) state.page = 1;
+      const start = state.printing ? 0 : (state.page - 1) * size;
+      const end = state.printing ? total : Math.min(total, start + size);
+      const slice = all.slice(start, end);
+      const sort = state.sort;
+      let head = '<thead><tr>' + cols.map(c => {
+        const ind = sort && sort.key === c.key ? (sort.dir === 'asc' ? '▲' : '▼') : '↕';
+        const aria = sort && sort.key === c.key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none';
+        return '<th class="' + (c.num ? 'num' : '') + '" aria-sort="' + aria + '"><button type="button" class="th-sort" data-sortkey="' + c.key + '">' + esc(c.label) + ' <span class="ind">' + ind + '</span></button></th>';
+      }).join('') + '</tr></thead>';
+      let body = '<tbody>';
+      if (!slice.length) body += '<tr><td colspan="' + cols.length + '" class="empty-cell">조건에 맞는 행이 없습니다.</td></tr>';
+      else body += slice.map(r => '<tr>' + cols.map(c => {
+        const v = cellValue(r, c.key);
+        return c.num ? '<td class="num">' + esc(v) + '</td>' : '<td>' + esc(v) + '</td>';
+      }).join('') + '</tr>').join('');
+      body += '</tbody>';
+      $('#dataTable').innerHTML = head + body;
+      $('#tableCount').textContent = total ? (fmtNum(total) + '행 중 ' + fmtNum(start + 1) + '–' + fmtNum(end) + ' 표시 · 원본 ' + fmtNum(state.rows.length) + '행') : ('0행 · 원본 ' + fmtNum(state.rows.length) + '행');
+      $('#pageInfo').textContent = state.page + ' / ' + pages;
+      $('#pagePrev').disabled = state.page <= 1;
+      $('#pageNext').disabled = state.page >= pages;
+      $('#pageSize').value = String(size);
+    }
+    function renderFilterUI() {
+      const f = state.filters, chips = [];
+      if (f.period) chips.push({ dim: 'period', label: '기간: ' + periodLabel(f.period) });
+      if (f.cat) chips.push({ dim: 'cat', label: '분류: ' + f.cat });
+      if (f.sub) chips.push({ dim: 'sub', label: '세부 분류: ' + f.sub });
+      const host = $('#filterChips');
+      if (!chips.length) host.innerHTML = '<span class="chips-empty">필터 없음 — 모든 행을 집계하고 있어요</span>';
+      else host.innerHTML = chips.map(c => '<button type="button" class="filter-chip" data-remove="' + c.dim + '" aria-label="' + esc(c.label) + ' 필터 해제">' + esc(c.label) + ' <span aria-hidden="true">✕</span></button>').join('');
+      $('#btnResetFilters').disabled = !chips.length;
+    }
+
+    /* ───────────── render all ───────────── */
+    function renderAll() {
+      const rows = getFiltered();
+      const agg = aggregate(rows);
+      const trendAgg = state.filters.period ? aggregate(getFilteredSkip('period')) : agg;
+      const donutAgg = state.filters.cat ? aggregate(getFilteredSkip('cat')) : agg;
+      const rankDim = state.mapping.sub >= 0 ? 'sub' : 'cat';
+      const rankAgg = state.filters[rankDim] ? aggregate(getFilteredSkip(rankDim)) : agg;
+      renderBadges();
+      renderFilterUI();
+      renderKpis(agg);
+      renderDrawer(agg);
+      renderTrend(trendAgg);
+      renderDonut(donutAgg);
+      renderGauge(agg);
+      renderRank(rankAgg);
+      renderVerify(agg);
+      renderTable();
+    }
+
+    /* ───────────── filters / actions ───────────── */
+    function toggleFilter(dim, val) {
+      if (dim === 'period') state.filters.period = state.filters.period === val ? null : val;
+      else if (dim === 'cat') state.filters.cat = state.filters.cat === val ? null : val;
+      else if (dim === 'sub') state.filters.sub = state.filters.sub === val ? null : val;
+      state.page = 1;
+      renderAll();
+    }
+    function resetFilters() { state.filters = { period: null, cat: null, sub: null }; state.page = 1; renderAll(); }
+    function openKpi(key) {
+      state.kpiFocus = state.kpiFocus === key ? null : key;
+      renderAll();
+      if (state.kpiFocus) {
+        const d = $('#kpiDrawer');
+        if (d && d.scrollIntoView) d.scrollIntoView({ behavior: settings.motion ? 'smooth' : 'auto', block: 'nearest' });
+      }
+    }
+
+    /* ───────────── data loading ───────────── */
+    function applySheet(idx) {
+      state.sheetIndex = idx;
+      const sh = state.sheets[idx];
+      if (!sh || !sh.aoa || !sh.aoa.length) { showUploadMsg('선택한 시트가 비어 있어요.', true); return; }
+      const info = detectHeader(sh.aoa);
+      state.aoa = sh.aoa;
+      state.headers = info.headers;
+      state.headerRow = info.headerRow;
+      state.mapping = autoMap(info.headers, sh.aoa, info.headerRow);
+      state.autoNet = true;
+      resetFiltersAndTable();
+      buildRows();
+      populateMappingUI();
+      renderAll();
+      if (state.mapping.main < 0) showUploadMsg('숫자 금액 열을 찾지 못했어요. 아래 "메인 값"에서 금액 열을 직접 골라 주세요.', true);
+      else showUploadMsg('', false);
+    }
+    function loadSample() {
+      state.sheets = [{ name: '매출상세', aoa: getSampleAoa() }];
+      state.source = 'sample'; state.fileName = '';
+      state.sheetIndex = 0;
+      populateSheetSelect();
+      applySheet(0);
+      $('#btnSampleReset').hidden = true;
+      showUploadMsg('', false);
+    }
+    async function handleFile(file) {
+      showUploadMsg('', false);
+      const name = file.name || '업로드 파일';
+      const ext = (name.split('.').pop() || '').toLowerCase();
+      if (['xlsx', 'xls', 'csv', 'tsv', 'txt'].indexOf(ext) < 0) {
+        showUploadMsg('지원하지 않는 형식이에요. .xlsx, .xls, .csv 파일을 올려 주세요.', true);
+        return;
+      }
+      try {
+        const buf = await file.arrayBuffer();
+        let sheets = [];
+        if (ext === 'csv' || ext === 'tsv' || ext === 'txt') {
+          const text = decodeText(buf);
+          const aoa = parseCSVText(text);
+          if (!aoa.length) throw new Error('파일에서 표 데이터를 읽지 못했어요.');
+          sheets = [{ name: 'CSV', aoa: aoa }];
+        } else {
+          if (typeof XLSX === 'undefined') throw new Error('엑셀 해석 모듈을 불러오지 못했어요. 페이지를 새로고침 해 주세요.');
+          const wb = XLSX.read(new Uint8Array(buf), { type: 'array', cellDates: true });
+          if (!wb.SheetNames || !wb.SheetNames.length) throw new Error('시트를 찾지 못했어요.');
+          for (const sn of wb.SheetNames) {
+            const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, raw: true, defval: null, blankrows: false });
+            sheets.push({ name: sn, aoa: aoa });
+          }
+        }
+        state.sheets = sheets;
+        state.source = 'upload';
+        state.fileName = name;
+        let idx = 0;
+        for (let i = 0; i < sheets.length; i++) {
+          if (sheets[i].aoa && sheets[i].aoa.length > 1) { idx = i; break; }
+        }
+        state.sheetIndex = idx;
+        populateSheetSelect();
+        applySheet(idx);
+        $('#btnSampleReset').hidden = false;
+      } catch (err) {
+        const msg = (err && err.message) ? err.message : String(err);
+        showUploadMsg('파일을 읽지 못했어요: ' + msg, true);
+      }
+    }
+
+    /* ───────────── downloads ───────────── */
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+    function aoaToCsv(aoa) {
+      return '\uFEFF' + aoa.map(r => r.map(c => {
+        const s = c == null ? '' : String(c);
+        return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(',')).join('\r\n');
+    }
+    function buildSampleXlsx() {
+      const aoa = getSampleAoa();
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), '매출상세');
+      const map = new Map();
+      for (let i = 1; i < aoa.length; i++) {
+        const r = aoa[i]; const k = r[1];
+        let o = map.get(k); if (!o) { o = { rev: 0, cost: 0, tgt: 0 }; map.set(k, o); }
+        o.rev += r[3]; o.cost += r[4]; o.tgt += r[5];
+      }
+      const sum = [['부서', '매출', '비용', '순이익', '목표액']];
+      for (const [k, o] of map) sum.push([k, o.rev, o.cost, o.rev - o.cost, o.tgt]);
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sum), '부서별 요약');
+      return XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+    }
+    function exportTableCsv() {
+      const cols = tableCols();
+      const rows = tableData();
+      const out = [cols.map(c => c.label)];
+      for (const r of rows) out.push(cols.map(c => c.num ? String(Math.round(sortVal(r, c.key))) : cellValue(r, c.key)));
+      downloadBlob(new Blob([aoaToCsv(out)], { type: 'text/csv;charset=utf-8' }), '딸깍-대시보드-내보내기.csv');
+    }
+
+    /* ───────────── theme / style ───────────── */
+    function applyTheme(theme, persist) {
+      theme = theme === 'dark' ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      const dark = theme === 'dark';
+      const ic = $('#themeIcon'), lb = $('#themeLabel'), tb = $('#themeToggle');
+      if (ic) ic.textContent = dark ? '☀️' : '🌙';
+      if (lb) lb.textContent = dark ? '라이트' : '다크';
+      if (tb) tb.setAttribute('aria-label', dark ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
+      const sl = $('#setLight'), sd = $('#setDark');
+      if (sl && sd) { sl.classList.toggle('is-active', !dark); sd.classList.toggle('is-active', dark); }
+      if (persist) { try { localStorage.setItem(LS_THEME, theme); } catch (e) {} }
+    }
+    function applyBrand(hex, opts) {
+      const rgb = hexToRgb(hex);
+      if (!rgb) return false;
+      hex = '#' + rgb.map(v => v.toString(16).padStart(2, '0')).join('');
+      settings.brand = hex; saveSettings();
+      root.style.setProperty('--brand', hex);
+      root.style.setProperty('--brand-dk', mixHex(hex, '#000000', 0.22));
+      root.style.setProperty('--brand-lt', mixHex(hex, '#ffffff', 0.36));
+      root.style.setProperty('--on-brand', relLum(hex) > 0.55 ? '#101828' : '#ffffff');
+      syncSettingsUI();
+      if (!(opts && opts.noRender)) renderAll();
+      return true;
+    }
+    function applyFont(font) {
+      if (['system', 'pretendard', 'noto', 'mono'].indexOf(font) < 0) font = 'system';
+      settings.font = font;
+      root.setAttribute('data-font', font);
+      saveSettings();
+    }
+    function applyMotion(on) {
+      settings.motion = !!on;
+      root.classList.toggle('motion-off', !settings.motion);
+      saveSettings();
+    }
+    function syncSettingsUI() {
+      const b = String(settings.brand || '').toLowerCase();
+      $$('#colorPresets .preset').forEach(el => el.classList.toggle('is-active', el.dataset.hex === b));
+      const pk = $('#brandPicker'), hx = $('#brandHex');
+      if (pk && /^#[0-9a-f]{6}$/.test(b)) pk.value = b;
+      if (hx && document.activeElement !== hx) hx.value = b;
+      if ($('#fontSelect')) $('#fontSelect').value = settings.font;
+      if ($('#motionToggle')) $('#motionToggle').checked = settings.motion;
+    }
+    function buildPresets() {
+      const host = $('#colorPresets');
+      host.innerHTML = PRESETS.map(p => '<button type="button" class="preset" data-hex="' + p.hex + '" title="' + esc(p.name) + '"><i style="background:' + p.hex + '"></i>' + esc(p.name) + '</button>').join('');
+    }
+    function setSettingsOpen(open) {
+      $('#settingsPanel').hidden = !open;
+      $('#settingsBackdrop').hidden = !open;
+      if (open) syncSettingsUI();
+    }
+
+    /* ───────────── print ───────────── */
+    function preparePrint() {
+      const d = new Date();
+      $('#printMeta').textContent = '출력일 ' + d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) +
+        ' · ' + (state.source === 'sample' ? '샘플(가상) 데이터' : ('업로드 데이터 ' + state.fileName));
+    }
+    function doPrint() { preparePrint(); window.print(); }
+    function onBeforePrint() { state.printing = true; preparePrint(); renderTable(); }
+    function onAfterPrint() { state.printing = false; renderTable(); }
+
+    /* ───────────── events ───────────── */
+    function bind() {
+      // theme
+      $('#themeToggle').addEventListener('click', () => applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true));
+      $('#setLight').addEventListener('click', () => applyTheme('light', true));
+      $('#setDark').addEventListener('click', () => applyTheme('dark', true));
+
+      // settings panel
+      $('#btnSettings').addEventListener('click', () => setSettingsOpen(true));
+      $('#btnSettingsClose').addEventListener('click', () => setSettingsOpen(false));
+      $('#settingsBackdrop').addEventListener('click', () => setSettingsOpen(false));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          if (!$('#settingsPanel').hidden) setSettingsOpen(false);
+          else if (state.kpiFocus) { state.kpiFocus = null; renderAll(); }
+        }
+      });
+      const presetHost = $('#colorPresets');
+      presetHost.addEventListener('click', e => { const b = e.target.closest('.preset'); if (b) applyBrand(b.dataset.hex); });
+      $('#brandPicker').addEventListener('input', e => { applyBrand(e.target.value); });
+      $('#brandHex').addEventListener('change', e => {
+        let v = e.target.value.trim(); if (v && v[0] !== '#') v = '#' + v;
+        if (!applyBrand(v)) e.target.value = settings.brand;
+      });
+      $('#fontSelect').addEventListener('change', e => applyFont(e.target.value));
+      $('#motionToggle').addEventListener('change', e => applyMotion(e.target.checked));
+      $('#btnResetTitle').addEventListener('click', () => {
+        settings.title = DEFAULT_TITLE; settings.subtitle = DEFAULT_SUBTITLE; saveSettings();
+        $('#titleEl').textContent = DEFAULT_TITLE; $('#subtitleEl').textContent = DEFAULT_SUBTITLE;
+      });
+      $('#btnResetStyle').addEventListener('click', () => {
+        applyMotion(true); applyFont('system');
+        settings.title = DEFAULT_TITLE; settings.subtitle = DEFAULT_SUBTITLE; saveSettings();
+        $('#titleEl').textContent = DEFAULT_TITLE; $('#subtitleEl').textContent = DEFAULT_SUBTITLE;
+        applyBrand(PRESETS[0].hex);
+      });
+      $('#btnPrint').addEventListener('click', doPrint);
+      $('#btnPrint2').addEventListener('click', doPrint);
+      window.addEventListener('beforeprint', onBeforePrint);
+      window.addEventListener('afterprint', onAfterPrint);
+      // re-render charts in the right density when the viewport crosses the mobile breakpoint
+      let rsTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(rsTimer);
+        rsTimer = setTimeout(() => {
+          const agg = aggregate(getFiltered());
+          renderTrend(state.filters.period ? aggregate(getFilteredSkip('period')) : agg);
+          renderDrawer(agg);
+        }, 180);
+      });
+
+      // editable title/subtitle
+      [['#titleEl', 'title'], ['#subtitleEl', 'subtitle']].forEach(pair => {
+        const el = $(pair[0]), key = pair[1];
+        el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } });
+        el.addEventListener('paste', e => {
+          e.preventDefault();
+          const t = ((e.clipboardData || window.clipboardData).getData('text/plain') || '').replace(/\s+/g, ' ');
+          if (document.execCommand) document.execCommand('insertText', false, t);
+        });
+        el.addEventListener('input', () => { settings[key] = el.textContent.replace(/\s+/g, ' ').trim(); saveSettingsDebounced(); });
+        el.addEventListener('blur', () => {
+          const cur = el.textContent.replace(/\s+/g, ' ').trim();
+          if (key === 'title' && !cur) { el.textContent = DEFAULT_TITLE; settings.title = DEFAULT_TITLE; saveSettings(); }
+        });
+      });
+
+      // upload
+      const dz = $('#dropzone'), fi = $('#fileInput');
+      dz.addEventListener('click', () => fi.click());
+      dz.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fi.click(); } });
+      ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('is-over'); }));
+      ['dragleave', 'dragend', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('is-over'); }));
+      dz.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f) handleFile(f); });
+      fi.addEventListener('change', () => { const f = fi.files && fi.files[0]; if (f) handleFile(f); fi.value = ''; });
+      window.addEventListener('dragover', e => e.preventDefault());
+      window.addEventListener('drop', e => e.preventDefault());
+      $('#btnSampleReset').addEventListener('click', loadSample);
+      $('#sheetSelect').addEventListener('change', e => applySheet(parseInt(e.target.value, 10)));
+      $('#btnSampleCsv').addEventListener('click', () => {
+        downloadBlob(new Blob([aoaToCsv(getSampleAoa())], { type: 'text/csv;charset=utf-8' }), '딸깍-샘플-매출데이터.csv');
+      });
+      $('#btnSampleXlsx').addEventListener('click', () => {
+        if (typeof XLSX === 'undefined') { showUploadMsg('엑셀 해석 모듈을 불러오지 못했어요. 페이지를 새로고침 해 주세요.', true); return; }
+        const out = buildSampleXlsx();
+        downloadBlob(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), '딸깍-샘플-매출데이터.xlsx');
+      });
+
+      // mapping selects
+      [['#mapPeriod', 'period'], ['#mapCategory', 'category'], ['#mapSub', 'sub'], ['#mapMain', 'main'], ['#mapSecondary', 'secondary'], ['#mapTarget', 'target']].forEach(pair => {
+        $(pair[0]).addEventListener('change', e => {
+          state.mapping[pair[1]] = parseInt(e.target.value, 10);
+          resetFiltersAndTable();
+          buildRows();
+          populateMappingUI();
+          renderAll();
+        });
+      });
+      $('#autoNetToggle').addEventListener('change', e => {
+        state.autoNet = e.target.checked;
+        populateMappingUI();
+        resetFiltersAndTable();
+        buildRows();
+        renderAll();
+      });
+
+      // KPI
+      $('#kpiGrid').addEventListener('click', e => { const c = e.target.closest('.kpi-card'); if (c) openKpi(c.dataset.kpi); });
+      $('#kpiDrawer').addEventListener('click', e => {
+        if (e.target.closest('#kpiDrawerClose')) { state.kpiFocus = null; renderAll(); return; }
+        const t = e.target.closest('#drawerChart [data-period]');
+        if (t) toggleFilter('period', t.dataset.period);
+      });
+
+      // trend chart
+      const trendHost = $('#trendChart');
+      trendHost.addEventListener('click', e => { const t = e.target.closest('[data-period]'); if (t) toggleFilter('period', t.dataset.period); });
+      trendHost.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const t = e.target.closest('.bar-g[data-period]');
+          if (t) { e.preventDefault(); toggleFilter('period', t.dataset.period); }
+        }
+      });
+
+      // donut
+      const donutHost = $('#donutChart');
+      donutHost.addEventListener('click', e => { const t = e.target.closest('[data-cat]'); if (t) toggleFilter('cat', t.dataset.cat); });
+      donutHost.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const t = e.target.closest('.donut-slice[data-cat]');
+          if (t) { e.preventDefault(); toggleFilter('cat', t.dataset.cat); }
+        }
+      });
+      $('#donutLegend').addEventListener('click', e => { const t = e.target.closest('[data-cat]'); if (t) toggleFilter('cat', t.dataset.cat); });
+
+      // rank
+      $('#rankList').addEventListener('click', e => { const t = e.target.closest('[data-rank-dim]'); if (t) toggleFilter(t.dataset.rankDim, t.dataset.rankVal); });
+
+      // filter chips
+      $('#filterChips').addEventListener('click', e => {
+        const t = e.target.closest('[data-remove]');
+        if (!t) return;
+        state.filters[t.dataset.remove] = null; state.page = 1; renderAll();
+      });
+      $('#btnResetFilters').addEventListener('click', resetFilters);
+
+      // table
+      $('#dataTable').addEventListener('click', e => {
+        const b = e.target.closest('.th-sort'); if (!b) return;
+        const key = b.dataset.sortkey;
+        if (state.sort && state.sort.key === key) state.sort = { key: key, dir: state.sort.dir === 'asc' ? 'desc' : 'asc' };
+        else state.sort = { key: key, dir: 'asc' };
+        state.page = 1; renderTable();
+      });
+      $('#tableSearch').addEventListener('input', e => { state.search = e.target.value || ''; state.page = 1; renderTable(); });
+      $('#pageSize').addEventListener('change', e => { state.pageSize = parseInt(e.target.value, 10) || 10; state.page = 1; renderTable(); });
+      $('#pagePrev').addEventListener('click', () => { if (state.page > 1) { state.page--; renderTable(); } });
+      $('#pageNext').addEventListener('click', () => { state.page++; renderTable(); });
+      $('#btnExportCsv').addEventListener('click', exportTableCsv);
+    }
+
+    function currentTheme() { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+
+    /* ───────────── init ───────────── */
+    function init() {
+      // theme shared with the private hub
+      let savedTheme = null;
+      try { savedTheme = localStorage.getItem(LS_THEME); } catch (e) {}
+      if (savedTheme !== 'light' && savedTheme !== 'dark') {
+        savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      }
+      applyTheme(savedTheme, false);
+
+      buildPresets();
+      applyBrand(settings.brand, { noRender: true });
+      applyFont(settings.font);
+      applyMotion(settings.motion);
+      $('#titleEl').textContent = settings.title || DEFAULT_TITLE;
+      $('#subtitleEl').textContent = settings.subtitle || '';
+      syncSettingsUI();
+      bind();
+      loadSample();
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>
