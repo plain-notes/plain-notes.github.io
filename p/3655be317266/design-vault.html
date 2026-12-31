@@ -633,8 +633,11 @@
   }
 
   /* ============================================================
-     v2 · 미니 템플릿 미리보기 (컨테이너 쿼리 단위로 비율 유지)
-     모든 색·라운드·그림자는 --pv-* 변수만 바꾸면 즉시 반영됩니다.
+     v2.1 · 미니 템플릿 미리보기 (컨테이너 쿼리 단위로 비율 유지)
+     - 60·30·10 멀티 컬러 역할 분배:
+       bg/card/surface2 = 바탕 60% · accent = 주 포인트 30% · accent2 = 보조 포인트 10% · accent3 = 제3 포인트
+       soft = accent 틴트 · soft2 = accent2 틴트
+     - 모든 색·라운드·그림자는 --pv-* 변수만 바꾸면 즉시 반영됩니다.
      ============================================================ */
   .pv-box {
     position: relative; width: 100%; container-type: inline-size;
@@ -664,123 +667,249 @@
   .pv-row { display: flex; align-items: center; }
   .pv-between { justify-content: space-between; }
   .pv-hl { color: var(--pv-accent-dark, var(--pv-accent)); }
+
+  /* 배지: 보조 포인트(accent2) / 보조 틴트(soft2) 역할 */
   .pv-badge {
     display: inline-flex; align-items: center; justify-content: center;
     border-radius: 99em; font-weight: 800; line-height: 1.25; white-space: nowrap;
-    background: var(--pv-soft); color: var(--pv-accent-dark, var(--pv-accent));
+    background: var(--pv-soft2, var(--pv-soft)); color: var(--pv-accent2-text, var(--pv-accent-dark, var(--pv-accent)));
   }
-  .pv-badge-accent { background: var(--pv-accent); color: var(--pv-on-accent, #ffffff); }
+  .pv-badge-accent { background: var(--pv-accent2, var(--pv-accent)); color: var(--pv-on-accent2, var(--pv-on-accent, #ffffff)); }
   .pv-4-5 .pv-badge, .pv-1-1 .pv-badge { font-size: 1.5em; padding: 0.32em 0.85em; }
   .pv-16-9 .pv-badge, .pv-16-10 .pv-badge { font-size: 1.02em; padding: 0.3em 0.8em; }
   .pv-dotline { font-size: 1.45em; color: var(--pv-muted); font-weight: 700; white-space: nowrap; }
   .pv-16-9 .pv-dotline, .pv-16-10 .pv-dotline { font-size: 0.98em; }
   .pv-brandmark { font-size: 1.6em; font-weight: 800; letter-spacing: 0.01em; }
-  .pv-pagenum { font-size: 1.6em; font-weight: 800; color: var(--pv-muted); font-variant-numeric: tabular-nums; }
+  .pv-pagenum { font-size: 1.6em; font-weight: 800; color: var(--pv-accent2-text, var(--pv-muted)); font-variant-numeric: tabular-nums; }
   .pv-cover-rule { flex: 1; height: 0.08em; background: var(--pv-line); }
   .pv-card { background: var(--pv-card); border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); box-shadow: var(--pv-card-shadow, none); }
 
-  /* T1 · 썸네일 표지형 */
-  .pv-cover { padding: 4.2em 4em 3.6em; justify-content: space-between; }
-  .pv-cover-shape { position: absolute; right: -7em; top: -6em; width: 27em; height: 27em; border-radius: 50%; background: var(--pv-soft); opacity: 0.95; }
-  .pv-cover > .pv-row, .pv-cover-mid, .pv-cover-foot { position: relative; z-index: 1; }
-  .pv-cover-mid { margin-top: 2.2em; }
-  .pv-cover-kicker { font-size: 1.75em; font-weight: 800; color: var(--pv-accent-dark); letter-spacing: 0.05em; margin-bottom: 0.45em; }
-  .pv-cover-title { font-size: 6.05em; line-height: 1.12; letter-spacing: -0.045em; font-weight: var(--pv-w, 800); }
-  .pv-cover-sub { margin-top: 1.05em; font-size: 1.95em; line-height: 1.5; color: var(--pv-muted); max-width: 17em; }
-  .pv-cover-foot { display: flex; align-items: center; gap: 1.2em; }
-  .pv-cover-foot .pv-cover-rule { background: var(--pv-line); }
+  /* ============================================================
+     T1 · 썸네일 표지형 (4:5)
+     상단 메타바 → 가운데 시선집중 블록(킥커·제목·부제·포인트 칩) → 하단 푸터
+     ============================================================ */
+  .pv-cover { padding: 4em 3.8em 3.4em; }
+  .pv-cover-shape {
+    position: absolute; right: -9em; top: -7em; width: 30em; height: 30em; border-radius: 50%;
+    background: conic-gradient(from 210deg, var(--pv-accent3, var(--pv-accent2)), var(--pv-accent2, var(--pv-accent)));
+    opacity: 0.26;
+  }
+  .pv-cover-ring {
+    position: absolute; right: 4.2em; top: 9em; width: 4.6em; height: 4.6em; border-radius: 50%;
+    border: 0.9em solid var(--pv-accent2, var(--pv-accent)); opacity: 0.55;
+  }
+  .pv-cover-top { position: relative; z-index: 1; }
+  .pv-cover-mid { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 1.4em; }
+  .pv-cover-kicker {
+    display: inline-flex; align-items: center; gap: 0.55em;
+    font-size: 1.7em; font-weight: 800; color: var(--pv-accent2-text, var(--pv-accent-dark));
+    letter-spacing: 0.06em; margin-bottom: 0.75em;
+  }
+  .pv-cover-kicker i { display: inline-block; width: 1.6em; height: 0.32em; border-radius: 99em; background: var(--pv-accent2, var(--pv-accent)); }
+  .pv-cover-title { font-size: 6.5em; line-height: 1.08; letter-spacing: -0.045em; font-weight: var(--pv-w, 800); }
+  .pv-cover-title .pv-hl { background: linear-gradient(transparent 74%, var(--pv-soft) 74%); padding: 0 0.06em; }
+  .pv-cover-sub { margin-top: 1.15em; font-size: 1.9em; line-height: 1.5; color: var(--pv-muted); max-width: 17em; }
+  .pv-cover-tags { display: flex; flex-wrap: wrap; gap: 0.5em; margin-top: 1.5em; }
+  .pv-tag { display: inline-flex; align-items: center; padding: 0.36em 0.9em; border-radius: 99em; font-size: 1.3em; font-weight: 800; line-height: 1.3; }
+  .pv-tag-a { background: var(--pv-soft); color: var(--pv-accent-dark, var(--pv-accent)); }
+  .pv-tag-b { background: var(--pv-soft2); color: var(--pv-accent2-text, var(--pv-accent2)); }
+  .pv-tag-c { background: var(--pv-surface-2); color: var(--pv-accent3-text, var(--pv-accent3)); border: 1px solid var(--pv-line); }
+  .pv-cover-foot { position: relative; z-index: 1; display: flex; align-items: center; gap: 1.2em; }
 
-  /* T2 · 핵심 숫자 강조형 */
-  .pv-numhero { padding: 4.2em 4em 3.6em; justify-content: space-between; }
-  .pv-numhero-body { margin-top: 1.4em; }
-  .pv-numhero-label { font-size: 2em; font-weight: 700; color: var(--pv-muted); }
-  .pv-numhero-num { font-size: 15em; font-weight: 900; line-height: 1.02; letter-spacing: -0.065em; color: var(--pv-accent-dark); margin-top: 0.06em; margin-left: -0.04em; }
+  /* ============================================================
+     T2 · 핵심 숫자 강조형 (4:5)
+     상단 메타바 → 가운데 라벨·초대형 숫자·설명·진행 막대 → 하단 출처/푸터
+     ============================================================ */
+  .pv-numhero { padding: 4em 3.8em 3.4em; }
+  .pv-numhero-orb { position: absolute; right: -5em; top: 30%; width: 15em; height: 15em; border-radius: 50%; background: var(--pv-accent3, var(--pv-accent2)); opacity: 0.13; }
+  .pv-numhero-top { position: relative; z-index: 1; }
+  .pv-numhero-body { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 1em; }
+  .pv-numhero-label { display: flex; align-items: center; gap: 0.5em; font-size: 1.95em; font-weight: 700; color: var(--pv-muted); }
+  .pv-numhero-label i { flex: none; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--pv-accent2, var(--pv-accent)); }
+  .pv-numhero-num { font-size: 15.5em; font-weight: 900; line-height: 1.0; letter-spacing: -0.065em; color: var(--pv-accent-dark, var(--pv-accent)); margin-top: 0.08em; margin-left: -0.04em; }
   .pv-numhero-unit { font-size: 0.4em; font-weight: 800; margin-left: 0.1em; letter-spacing: 0; }
-  .pv-numhero-desc { font-size: 1.95em; line-height: 1.55; margin-top: 1.15em; max-width: 17em; }
-  .pv-numhero-desc b { font-weight: 800; box-shadow: inset 0 -0.3em 0 var(--pv-soft); }
-  .pv-bar { display: block; height: 0.55em; border-radius: 99em; background: var(--pv-soft); overflow: hidden; margin-bottom: 1.1em; }
-  .pv-bar i { display: block; width: 62%; height: 100%; background: var(--pv-accent); border-radius: 99em; }
+  .pv-numhero-desc { font-size: 1.95em; line-height: 1.55; margin-top: 1.1em; max-width: 17em; }
+  .pv-numhero-desc b { font-weight: 800; box-shadow: inset 0 -0.34em 0 var(--pv-soft2); }
+  .pv-numhero-bar { margin-top: 1.7em; }
+  .pv-bar { display: block; height: 0.6em; border-radius: 99em; background: var(--pv-soft); overflow: hidden; margin-bottom: 0.55em; }
+  .pv-bar i { display: block; width: 62%; height: 100%; background: linear-gradient(90deg, var(--pv-accent), var(--pv-accent-dark, var(--pv-accent))); border-radius: 99em; }
+  .pv-bar-scale { display: flex; justify-content: space-between; font-size: 1.25em; font-weight: 800; color: var(--pv-muted); font-variant-numeric: tabular-nums; }
+  .pv-bar-scale .pv-bar-mid { color: var(--pv-accent2-text, var(--pv-accent2)); }
+  .pv-numhero-foot { position: relative; z-index: 1; }
 
-  /* T3 · 체크리스트형 */
-  .pv-check { padding: 4.2em 4em 3.6em; }
-  .pv-check-head { margin-bottom: 1.6em; }
-  .pv-check-title { font-size: 4.6em; line-height: 1.16; letter-spacing: -0.045em; margin-top: 0.34em; font-weight: var(--pv-w, 800); }
-  .pv-check-list { margin: 0; padding: 0; display: grid; gap: 0.85em; flex: 1; align-content: start; }
-  .pv-check-list li { display: flex; align-items: center; gap: 1em; padding: 1.1em 1.25em; border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); }
-  .pv-checkbox { flex: none; width: 2.5em; height: 2.5em; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--pv-accent); color: var(--pv-on-accent, #fff); font-size: 1.5em; font-weight: 900; line-height: 1; }
-  .pv-check-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.12em; }
-  .pv-check-txt b { font-size: 1.9em; font-weight: 800; line-height: 1.3; }
-  .pv-check-txt span { font-size: 1.6em; color: var(--pv-muted); line-height: 1.35; }
-  .pv-check-n { font-size: 1.5em; font-weight: 800; color: var(--pv-line); font-variant-numeric: tabular-nums; }
-  .pv-check .pv-cover-foot { margin-top: 1.4em; }
+  /* ============================================================
+     T3 · 체크리스트형 (4:5)
+     상단 여백 확보 → 배지·제목 → 4개 항목이 세로 공간을 균일하게 채움 → 푸터
+     ============================================================ */
+  .pv-check { padding: 4.4em 3.8em 3.4em; }
+  .pv-check-head { margin-bottom: 1.9em; }
+  .pv-check-title { font-size: 4.5em; line-height: 1.16; letter-spacing: -0.045em; margin-top: 0.5em; font-weight: var(--pv-w, 800); }
+  .pv-check-list { margin: 0; padding: 0; display: grid; gap: 0.9em; flex: 1; min-height: 0; grid-template-rows: repeat(4, minmax(0, 1fr)); }
+  .pv-check-list li {
+    display: flex; align-items: center; gap: 1em; padding: 1em 1.3em;
+    border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em);
+    background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); min-height: 0;
+  }
+  .pv-check-list li:nth-child(even) { background: var(--pv-surface-2); }
+  .pv-checkbox {
+    flex: none; width: 2.3em; height: 2.3em; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--pv-accent); color: var(--pv-on-accent, #fff);
+    font-size: 1.35em; font-weight: 900; line-height: 1;
+  }
+  .pv-check-list li:nth-child(2) .pv-checkbox { background: var(--pv-accent2, var(--pv-accent)); color: var(--pv-on-accent2, #fff); }
+  .pv-check-list li:nth-child(3) .pv-checkbox { background: var(--pv-accent3, var(--pv-accent)); color: var(--pv-on-accent3, #fff); }
+  .pv-check-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.14em; }
+  .pv-check-txt b { font-size: 2em; font-weight: 800; line-height: 1.3; }
+  .pv-check-txt span { font-size: 1.62em; color: var(--pv-muted); line-height: 1.35; }
+  .pv-check-n { font-size: 1.85em; font-weight: 900; color: var(--pv-accent2-text, var(--pv-muted)); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+  .pv-check .pv-cover-foot { margin-top: 1.6em; }
 
-  /* T4 · A vs B 비교형 */
-  .pv-compare { padding: 3.8em 3.8em 3.4em; }
-  .pv-compare-title { font-size: 4em; line-height: 1.17; letter-spacing: -0.04em; margin-bottom: 1.15em; font-weight: var(--pv-w, 800); }
-  .pv-compare-cols { display: flex; align-items: stretch; gap: 0.6em; flex: 1; min-height: 0; }
-  .pv-cmp { flex: 1; min-width: 0; padding: 1.3em 1.1em; border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); display: flex; flex-direction: column; }
-  .pv-cmp-tag { display: inline-flex; width: 2.2em; height: 2.2em; align-items: center; justify-content: center; border-radius: 50%; font-size: 1.25em; font-weight: 900; line-height: 1; margin-bottom: 0.5em; background: var(--pv-soft); color: var(--pv-accent-dark); }
-  .pv-cmp > b { font-size: 2.5em; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; margin-bottom: 0.45em; }
-  .pv-cmp ul { margin: 0; padding: 0; display: grid; gap: 0.55em; }
-  .pv-cmp li { position: relative; padding-left: 1.1em; font-size: 1.6em; line-height: 1.4; }
-  .pv-cmp li::before { content: ""; position: absolute; left: 0; top: 0.52em; width: 0.42em; height: 0.42em; border-radius: 50%; background: var(--pv-accent); }
-  .pv-cmp-b { border-color: var(--pv-accent); box-shadow: 0 0 0 0.14em var(--pv-accent); }
+  /* ============================================================
+     T4 · A vs B 비교형 (1:1)
+     A = 차분한 surface2/제3 포인트, B = 주 포인트 테두리 + 추천 배지
+     ============================================================ */
+  .pv-compare { padding: 3.6em 3.6em 3.2em; }
+  .pv-compare-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1em; }
+  .pv-compare-top .pv-dotline { font-size: 1.3em; }
+  .pv-compare-title { font-size: 3.8em; line-height: 1.17; letter-spacing: -0.04em; margin-bottom: 1.1em; font-weight: var(--pv-w, 800); }
+  .pv-compare-cols { display: flex; align-items: stretch; gap: 0.5em; flex: 1; min-height: 0; }
+  .pv-cmp {
+    flex: 1; min-width: 0; padding: 1.3em 1.15em 1.25em;
+    border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em);
+    background: var(--pv-card); box-shadow: var(--pv-card-shadow, none);
+    display: flex; flex-direction: column;
+  }
+  .pv-cmp-tag {
+    display: inline-flex; width: 2.2em; height: 2.2em; align-items: center; justify-content: center;
+    border-radius: 50%; font-size: 1.25em; font-weight: 900; line-height: 1; margin-bottom: 0.45em;
+    background: var(--pv-soft); color: var(--pv-accent-dark, var(--pv-accent));
+  }
+  .pv-cmp-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35em; margin-bottom: 0.55em; }
+  .pv-cmp-head b { font-size: 2.6em; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+  .pv-cmp-pick { font-size: 1.05em; font-weight: 800; padding: 0.2em 0.6em; border-radius: 99em; background: var(--pv-soft2); color: var(--pv-accent2-text, var(--pv-accent2)); white-space: nowrap; }
+  .pv-cmp ul { margin: 0; padding: 0; display: grid; gap: 0.72em; }
+  .pv-cmp li { position: relative; padding-left: 1.1em; font-size: 1.72em; line-height: 1.4; }
+  .pv-cmp li::before { content: ""; position: absolute; left: 0; top: 0.48em; width: 0.48em; height: 0.48em; border-radius: 50%; background: var(--pv-accent); }
+  .pv-cmp-foot { margin-top: auto; align-self: flex-start; font-size: 1.18em; font-weight: 800; padding: 0.34em 0.72em; border-radius: 0.55em; white-space: nowrap; }
+  /* A: 차분한 톤 + 제3 포인트 */
+  .pv-cmp-a { background: var(--pv-surface-2); box-shadow: none; }
+  .pv-cmp-a .pv-cmp-tag { background: var(--pv-card); border: 1px solid var(--pv-line); color: var(--pv-accent3-text, var(--pv-accent3)); }
+  .pv-cmp-a li::before { background: var(--pv-accent3, var(--pv-accent2)); }
+  .pv-cmp-a .pv-cmp-foot { background: var(--pv-card); border: 1px solid var(--pv-line); color: var(--pv-accent3-text, var(--pv-accent3)); }
+  /* B: 주 포인트 강조 */
+  .pv-cmp-b { background: var(--pv-card); border: 0.14em solid var(--pv-accent); box-shadow: 0 0 0 0.28em var(--pv-soft); }
   .pv-cmp-b .pv-cmp-tag { background: var(--pv-accent); color: var(--pv-on-accent, #fff); }
-  .pv-vs { align-self: center; flex: none; font-size: 1.45em; font-weight: 900; color: var(--pv-muted); letter-spacing: 0.02em; }
-  .pv-compare-foot { display: flex; align-items: center; gap: 0.8em; margin-top: 1.25em; padding-top: 1.15em; border-top: 0.09em solid var(--pv-line); }
-  .pv-compare-foot p { font-size: 1.75em; line-height: 1.4; }
-  .pv-compare-foot b { color: var(--pv-accent-dark); font-weight: 800; }
+  .pv-cmp-b li::before { background: var(--pv-accent); }
+  .pv-cmp-b .pv-cmp-foot { background: var(--pv-soft); color: var(--pv-accent-dark, var(--pv-accent)); }
+  .pv-vs {
+    align-self: center; flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 2.15em; height: 2.15em; border-radius: 50%; background: var(--pv-card); border: 1px solid var(--pv-line);
+    font-size: 1.12em; font-weight: 900; color: var(--pv-muted); letter-spacing: 0.01em;
+  }
+  .pv-compare-foot { display: flex; align-items: center; gap: 0.8em; margin-top: 1.25em; padding-top: 1.1em; border-top: 0.09em solid var(--pv-line); }
+  .pv-compare-foot p { font-size: 1.72em; line-height: 1.4; }
+  .pv-compare-foot b { color: var(--pv-accent-dark, var(--pv-accent)); font-weight: 800; }
 
-  /* T5 · 한 줄 핵심·인용형 */
-  .pv-quote { padding: 3.8em 3.8em 3.4em; justify-content: space-between; }
-  .pv-quote-mark { display: block; height: 0.6em; font-size: 14em; line-height: 0.72; letter-spacing: -0.05em; color: var(--pv-accent); font-weight: 900; }
-  .pv-quote-text { font-size: 4.05em; line-height: 1.32; letter-spacing: -0.04em; font-weight: var(--pv-w, 800); }
-  .pv-quote-foot { display: flex; align-items: center; gap: 1em; font-size: 1.55em; color: var(--pv-muted); font-weight: 600; }
+  /* ============================================================
+     T5 · 한 줄 핵심·인용형 (1:1)
+     ============================================================ */
+  .pv-quote { padding: 3.8em 3.8em 3.4em; }
+  .pv-quote-orb { position: absolute; right: -6em; bottom: -7em; width: 24em; height: 24em; border-radius: 50%; background: var(--pv-accent3, var(--pv-accent2)); opacity: 0.14; }
+  .pv-quote-top { position: relative; z-index: 1; }
+  .pv-quote-mid { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .pv-quote-mark { display: block; font-size: 11em; line-height: 0.62; height: 0.5em; letter-spacing: -0.05em; color: var(--pv-accent2, var(--pv-accent)); font-weight: 900; margin-left: -0.04em; }
+  .pv-quote-text { font-size: 3.9em; line-height: 1.3; letter-spacing: -0.04em; font-weight: var(--pv-w, 800); margin-top: 0.32em; }
+  .pv-quote-text .pv-hl { background: linear-gradient(transparent 74%, var(--pv-soft) 74%); padding: 0 0.05em; }
+  .pv-quote-foot { position: relative; z-index: 1; display: flex; align-items: center; gap: 1em; font-size: 1.5em; color: var(--pv-muted); font-weight: 600; }
   .pv-quote-line { flex: none; width: 3.4em; height: 0.1em; background: var(--pv-accent); }
 
   /* PPT 공통 */
   .pv-slide-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1em; margin-bottom: 1.4em; }
   .pv-slide-head h4 { font-size: 3.1em; line-height: 1.2; letter-spacing: -0.04em; font-weight: var(--pv-w, 800); }
   .pv-slide-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 1.4em; font-size: 1.02em; color: var(--pv-muted); font-weight: 600; }
+  .pv-title-bar { position: relative; padding-left: 0.5em; }
+  .pv-title-bar::before { content: ""; position: absolute; left: 0; top: 0.16em; bottom: 0.16em; width: 0.26em; border-radius: 99em; background: var(--pv-accent2, var(--pv-accent)); }
 
-  /* T6 · PPT 표지 */
+  /* ============================================================
+     T6 · PPT 표지 (16:9)
+     왼쪽 3색 포인트 패널(주 포인트 + 보조 포인트 블록 + 제3 포인트 링) → 오른쪽 제목 블록
+     ============================================================ */
   .pv-pptcover { justify-content: center; }
-  .pv-pptcover-panel { position: absolute; left: 0; top: 0; bottom: 0; width: 31%; background: var(--pv-accent); }
-  .pv-pptcover-panel::after { content: ""; position: absolute; left: 22%; bottom: 12%; width: 38%; aspect-ratio: 1; border-radius: 50%; background: var(--pv-on-accent, #fff); opacity: 0.16; }
-  .pv-pptcover-body { position: relative; margin-left: 31%; padding: 0 4.5em 0 4.5em; }
-  .pv-pptcover-title { font-size: 5em; line-height: 1.14; letter-spacing: -0.04em; margin: 0.4em 0 0.32em; font-weight: var(--pv-w, 800); }
+  .pv-pptcover-panel { position: absolute; left: 0; top: 0; bottom: 0; width: 33%; background: var(--pv-accent); overflow: hidden; }
+  .pv-pptcover-block { position: absolute; left: 0; right: 0; bottom: 0; height: 24%; background: var(--pv-accent2, var(--pv-accent)); }
+  .pv-pptcover-orb { position: absolute; left: 16%; top: 15%; width: 9em; height: 9em; border-radius: 50%; border: 1.5em solid var(--pv-accent3, var(--pv-accent2)); }
+  .pv-pptcover-orb2 { position: absolute; left: 58%; top: 58%; width: 3.2em; height: 3.2em; border-radius: 50%; background: var(--pv-accent3, var(--pv-accent2)); opacity: 0.85; }
+  .pv-pptcover-body { position: relative; margin-left: 33%; padding: 0 4.5em; }
+  .pv-pptcover-title { font-size: 5.2em; line-height: 1.12; letter-spacing: -0.04em; margin: 0.38em 0 0.3em; font-weight: var(--pv-w, 800); }
+  .pv-pptcover-bar { display: block; width: 3.2em; height: 0.3em; border-radius: 99em; background: var(--pv-accent3, var(--pv-accent2)); margin-bottom: 0.85em; }
   .pv-pptcover-sub { font-size: 1.5em; color: var(--pv-muted); line-height: 1.5; }
-  .pv-pptcover-foot { position: absolute; left: 31%; right: 4.5em; bottom: 2.4em; display: flex; justify-content: space-between; padding-left: 4.5em; font-size: 1.05em; color: var(--pv-muted); font-weight: 600; }
+  .pv-pptcover-foot { position: absolute; left: 33%; right: 4.5em; bottom: 2.4em; display: flex; justify-content: space-between; padding-left: 4.5em; font-size: 1.05em; color: var(--pv-muted); font-weight: 600; }
 
-  /* T7 · 3단 요약 카드 */
+  /* ============================================================
+     T7 · 3단 요약 카드 (16:9)
+     카드 1=주 포인트, 카드 2=주 포인트 면 반전, 카드 3=제3 포인트
+     ============================================================ */
   .pv-ppt3 { padding: 3.2em 4em 2.4em; }
   .pv-ppt3-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.3em; flex: 1; min-height: 0; }
-  .pv-ppt3-card { display: flex; flex-direction: column; padding: 1.7em 1.7em 1.5em; border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); min-width: 0; }
-  .pv-ppt3-num { font-size: 1.05em; font-weight: 800; letter-spacing: 0.08em; color: var(--pv-accent-dark); }
-  .pv-ppt3-card b { font-size: 1.45em; font-weight: 700; margin-top: 0.65em; }
-  .pv-ppt3-card strong { font-size: 3.4em; font-weight: 900; letter-spacing: -0.04em; line-height: 1.15; margin: 0.1em 0 0.22em; }
-  .pv-ppt3-card p { font-size: 1.12em; line-height: 1.45; color: var(--pv-muted); }
-  .pv-ppt3-hot { background: var(--pv-accent); color: var(--pv-on-accent, #fff); border-color: var(--pv-accent); }
-  .pv-ppt3-hot .pv-ppt3-num, .pv-ppt3-hot p { color: var(--pv-on-accent, #fff); opacity: 0.86; }
+  .pv-ppt3-card {
+    position: relative; display: flex; flex-direction: column; overflow: hidden;
+    padding: 1.9em 1.8em 1.7em; border: 1px solid var(--pv-line);
+    border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card);
+    box-shadow: var(--pv-card-shadow, none); min-width: 0;
+  }
+  .pv-ppt3-card::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 0.42em; background: var(--pv-accent); }
+  .pv-ppt3-card:nth-child(3)::before { background: var(--pv-accent3, var(--pv-accent2)); }
+  .pv-ppt3-num { font-size: 1.1em; font-weight: 800; letter-spacing: 0.08em; color: var(--pv-accent2-text, var(--pv-accent-dark)); }
+  .pv-ppt3-card:nth-child(3) .pv-ppt3-num { color: var(--pv-accent3-text, var(--pv-accent-dark)); }
+  .pv-ppt3-card b { font-size: 1.55em; font-weight: 700; margin-top: 0.6em; }
+  .pv-ppt3-card strong { font-size: 4.1em; font-weight: 900; letter-spacing: -0.04em; line-height: 1.12; margin: 0.12em 0 0.22em; color: var(--pv-accent-dark, var(--pv-accent)); }
+  .pv-ppt3-card:nth-child(3) strong { color: var(--pv-accent3-text, var(--pv-accent-dark)); }
+  .pv-ppt3-card p { font-size: 1.15em; line-height: 1.45; color: var(--pv-muted); margin-top: auto; }
+  .pv-ppt3-bar { display: block; height: 0.42em; border-radius: 99em; background: var(--pv-soft); overflow: hidden; margin-top: 0.8em; }
+  .pv-ppt3-bar i { display: block; height: 100%; border-radius: 99em; background: var(--pv-accent); }
+  .pv-ppt3-card:nth-child(3) .pv-ppt3-bar i { background: var(--pv-accent3, var(--pv-accent2)); }
+  .pv-ppt3-hot { background: var(--pv-accent); color: var(--pv-on-accent, #fff); border-color: transparent; }
+  .pv-ppt3-hot::before { background: var(--pv-accent2, var(--pv-on-accent)); }
+  .pv-ppt3-hot .pv-ppt3-num, .pv-ppt3-hot p { color: var(--pv-on-accent, #fff); opacity: 0.9; }
+  .pv-ppt3-hot strong { color: var(--pv-on-accent, #fff); }
+  .pv-ppt3-hot .pv-ppt3-bar { background: rgba(255, 255, 255, 0.24); }
+  .pv-ppt3-hot .pv-ppt3-bar i { background: var(--pv-on-accent, #fff); }
 
-  /* T8 · 비교 매트릭스 */
+  /* ============================================================
+     T8 · 비교 매트릭스 표 (16:9)
+     머리글 = 보조 톤 박스(surface2), 추천 열 = 주 포인트 머리글 + 보조 틴트(soft2) 셀
+     ============================================================ */
   .pv-pttmx { padding: 3.2em 4em 2.4em; }
   .pv-mx { width: 100%; flex: 1; border-collapse: collapse; font-size: 1.3em; }
-  .pv-mx th, .pv-mx td { padding: 0.72em 0.9em; text-align: center; border-bottom: 0.07em solid var(--pv-line); font-variant-numeric: tabular-nums; }
-  .pv-mx thead th { font-weight: 800; background: var(--pv-soft); color: var(--pv-accent-dark); }
+  .pv-mx th, .pv-mx td { padding: 0.78em 0.9em; text-align: center; border-bottom: 0.07em solid var(--pv-line); font-variant-numeric: tabular-nums; }
+  .pv-mx thead th { font-weight: 800; background: var(--pv-surface-2); color: var(--pv-accent-dark, var(--pv-accent)); border-bottom: 0.09em solid var(--pv-line); }
   .pv-mx th:first-child, .pv-mx td:first-child { text-align: left; font-weight: 700; color: var(--pv-muted); width: 26%; }
   .pv-mx thead th.pv-mx-hl { background: var(--pv-accent); color: var(--pv-on-accent, #fff); }
-  .pv-mx td.pv-mx-hl { background: var(--pv-soft); font-weight: 800; }
+  .pv-mx td.pv-mx-hl { background: var(--pv-soft2); color: var(--pv-accent2-text, var(--pv-accent2)); font-weight: 800; }
 
-  /* T9 · 타임라인 로드맵 */
+  /* ============================================================
+     T9 · 타임라인 로드맵 (16:9)
+     노드 4개: 주 포인트 → 보조 포인트 → 제3 포인트 → 주 포인트
+     ============================================================ */
   .pv-pptline { padding: 3.2em 4em 2.4em; }
   .pv-tl { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2em; flex: 0 0 auto; margin: auto 0; padding-top: 1.2em; }
   .pv-tl-line { position: absolute; left: 4%; right: 8%; top: 2.35em; height: 0.16em; background: var(--pv-line); }
-  .pv-tl-node { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding-top: 2.5em; min-width: 0; }
-  .pv-tl-dot { position: absolute; left: 0; top: 0.58em; width: 1.15em; height: 1.15em; border-radius: 50%; background: var(--pv-accent); box-shadow: 0 0 0 0.32em var(--pv-soft); }
-  .pv-tl-node b { font-size: 1.9em; font-weight: 800; color: var(--pv-accent-dark); line-height: 1.2; }
-  .pv-tl-node em { font-style: normal; font-size: 1.6em; font-weight: 800; margin-top: 0.12em; }
-  .pv-tl-node p { margin-top: 0.4em; font-size: 1.15em; color: var(--pv-muted); line-height: 1.45; }
+  .pv-tl-node { position: relative; display: flex; flex-direction: column; align-items: stretch; padding-top: 2.5em; min-width: 0; }
+  .pv-tl-dot { position: absolute; left: 0.2em; top: 0.56em; width: 1.25em; height: 1.25em; border-radius: 50%; background: var(--pv-accent); box-shadow: 0 0 0 0.34em var(--pv-soft); }
+  .pv-tl-node:nth-child(3) .pv-tl-dot { background: var(--pv-accent2, var(--pv-accent)); box-shadow: 0 0 0 0.34em var(--pv-soft2); }
+  .pv-tl-node:nth-child(4) .pv-tl-dot { background: var(--pv-accent3, var(--pv-accent2)); box-shadow: 0 0 0 0.34em var(--pv-soft); }
+  .pv-tl-node:nth-child(5) .pv-tl-dot { background: var(--pv-accent); box-shadow: 0 0 0 0.34em var(--pv-soft2); }
+  .pv-tl-card {
+    flex: 1; display: flex; flex-direction: column; padding: 1.2em 1.3em 1.3em; min-height: 10.5em;
+    border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em);
+    background: var(--pv-card); box-shadow: var(--pv-card-shadow, none);
+  }
+  .pv-tl-node b { display: block; font-size: 1.9em; font-weight: 800; color: var(--pv-accent-dark, var(--pv-accent)); line-height: 1.2; }
+  .pv-tl-node:nth-child(3) b { color: var(--pv-accent2-text, var(--pv-accent-dark)); }
+  .pv-tl-node:nth-child(4) b { color: var(--pv-accent3-text, var(--pv-accent-dark)); }
+  .pv-tl-node em { display: block; font-style: normal; font-size: 1.6em; font-weight: 800; margin-top: 0.14em; }
+  .pv-tl-node p { margin-top: 0.45em; font-size: 1.15em; color: var(--pv-muted); line-height: 1.45; }
 
   /* 대시보드 공통 */
   .pv-dash { padding: 2.6em 3em; gap: 1.25em; }
@@ -788,40 +917,60 @@
   .pv-dash-head h4 { font-size: 1.95em; letter-spacing: -0.03em; line-height: 1.25; margin-bottom: 0.15em; }
   .pv-dash-card { border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); }
 
-  /* T10 · KPI 4칸 + 추이 차트 */
+  /* ============================================================
+     T10 · KPI 4칸 + 추이 차트 (16:10)
+     KPI 4칸: 주 포인트·보조 포인트·제3 포인트·기본 글자로 숫자 색 분리
+     차트: 주 포인트 실선(올해) + 보조 포인트 점선(작년)
+     ============================================================ */
   .pv-kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1em; }
   .pv-kpi { display: flex; flex-direction: column; padding: 1.05em 1.1em; border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); min-width: 0; }
-  .pv-kpi span { font-size: 1em; color: var(--pv-muted); font-weight: 700; }
-  .pv-kpi strong { font-size: 2.1em; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; margin: 0.08em 0 0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pv-kpi span { display: flex; align-items: center; gap: 0.4em; font-size: 1em; color: var(--pv-muted); font-weight: 700; }
+  .pv-kpi span::before { content: ""; flex: none; width: 0.52em; height: 0.52em; border-radius: 50%; background: var(--pv-accent); }
+  .pv-kpi:nth-child(2) span::before { background: var(--pv-accent2, var(--pv-accent)); }
+  .pv-kpi:nth-child(3) span::before { background: var(--pv-accent3, var(--pv-accent2)); }
+  .pv-kpi:nth-child(4) span::before { background: var(--pv-muted); }
+  .pv-kpi strong { font-size: 2.1em; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; margin: 0.08em 0 0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--pv-accent-dark, var(--pv-accent)); }
+  .pv-kpi:nth-child(2) strong { color: var(--pv-accent2-text, var(--pv-accent-dark)); }
+  .pv-kpi:nth-child(3) strong { color: var(--pv-accent3-text, var(--pv-accent-dark)); }
+  .pv-kpi:nth-child(4) strong { color: var(--pv-ink); }
   .pv-kpi em { font-style: normal; font-size: 0.94em; font-weight: 800; }
-  .pv-up { color: var(--pv-accent-dark); }
+  .pv-up { color: var(--pv-accent-dark, var(--pv-accent)); }
   .pv-down { color: var(--pv-muted); }
   .pv-chart-card { flex: 1; display: flex; flex-direction: column; padding: 1.1em 1.3em 0.9em; border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); min-height: 0; }
   .pv-chart-title { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; margin-bottom: 0.5em; }
   .pv-chart-title b { font-size: 1.08em; font-weight: 800; }
-  .pv-chart-title span { font-size: 0.92em; color: var(--pv-muted); }
+  .pv-chart-legend { display: inline-flex; align-items: center; gap: 0.35em; font-size: 0.92em; color: var(--pv-muted); font-weight: 700; }
+  .pv-chart-legend i { width: 0.62em; height: 0.62em; border-radius: 50%; margin-left: 0.55em; }
+  .pv-chart-legend i:first-child { margin-left: 0; }
+  .pv-chart-legend .pv-lg-a { background: var(--pv-accent); }
+  .pv-chart-legend .pv-lg-b { background: var(--pv-accent2, var(--pv-accent)); }
   .pv-chart-card svg { flex: 1; width: 100%; height: 100%; min-height: 0; }
   .pv-gridline { stroke: var(--pv-line); stroke-width: 1.2; }
-  .pv-area { fill: var(--pv-accent); opacity: 0.16; }
+  .pv-area { fill: var(--pv-accent); opacity: 0.15; }
   .pv-line { fill: none; stroke: var(--pv-accent); stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; }
+  .pv-line2 { fill: none; stroke: var(--pv-accent2, var(--pv-accent)); stroke-width: 2.6; stroke-dasharray: 7 6; stroke-linejoin: round; stroke-linecap: round; opacity: 0.9; }
   .pv-pt { fill: var(--pv-accent); stroke: var(--pv-bg); stroke-width: 2; }
+  .pv-pt2 { fill: var(--pv-accent2, var(--pv-accent)); stroke: var(--pv-bg); stroke-width: 2; }
 
-  /* T11 · 요약 + 상세 테이블 */
+  /* ============================================================
+     T11 · 요약 + 상세 테이블 (16:10)
+     도넛·범례·상태 배지를 주 포인트/보조 포인트/제3 포인트로 분리
+     ============================================================ */
   .pv-sum-body { display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 1em; flex: 1; min-height: 0; }
-  .pv-sum-card { display: flex; flex-direction: column; padding: 1.1em 1.2em; border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); min-width: 0; }
-  .pv-donut { position: relative; width: 56%; margin: 0.5em auto 0.4em; }
+  .pv-sum-card { display: flex; flex-direction: column; justify-content: center; padding: 1.1em 1.2em; border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); min-width: 0; }
+  .pv-donut { position: relative; width: 60%; margin: 0.5em auto 0.4em; }
   .pv-donut svg { width: 100%; height: auto; transform: rotate(-90deg); }
   .pv-donut circle { fill: none; stroke-width: 5.2; }
   .pv-donut-bg { stroke: var(--pv-soft); }
   .pv-donut-val { stroke: var(--pv-accent); stroke-dasharray: 78 22; stroke-linecap: round; }
-  .pv-donut b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.7em; font-weight: 800; letter-spacing: -0.03em; }
+  .pv-donut b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.7em; font-weight: 800; letter-spacing: -0.03em; color: var(--pv-accent-dark, var(--pv-accent)); }
   .pv-legend { margin: 0.6em 0 0; padding: 0; display: grid; gap: 0.42em; }
   .pv-legend li { display: flex; align-items: center; gap: 0.5em; font-size: 1em; color: var(--pv-muted); font-weight: 600; }
   .pv-legend i { width: 0.62em; height: 0.62em; border-radius: 50%; flex: none; }
   .pv-legend b { margin-left: auto; color: var(--pv-ink); font-weight: 800; font-variant-numeric: tabular-nums; }
   .pv-lg-a { background: var(--pv-accent); }
   .pv-lg-b { background: var(--pv-accent2, var(--pv-accent)); }
-  .pv-lg-c { background: var(--pv-line); }
+  .pv-lg-c { background: var(--pv-accent3, var(--pv-line)); }
   .pv-tablecard { min-width: 0; padding: 1em 1.2em; border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); display: flex; flex-direction: column; justify-content: center; }
   .pv-tbl { width: 100%; border-collapse: collapse; font-size: 1.02em; }
   .pv-tbl th { text-align: right; font-size: 0.9em; color: var(--pv-muted); font-weight: 700; padding: 0.5em; border-bottom: 0.08em solid var(--pv-line); }
@@ -831,22 +980,37 @@
   .pv-tbl tr:last-child td { border-bottom: 0; }
   .pv-pill { display: inline-block; padding: 0.16em 0.62em; border-radius: 99em; font-size: 0.9em; font-weight: 800; }
   .pv-pill-ok { background: var(--pv-accent); color: var(--pv-on-accent, #fff); }
-  .pv-pill-mid { background: var(--pv-soft); color: var(--pv-accent-dark); }
+  .pv-pill-mid { background: var(--pv-soft2); color: var(--pv-accent2-text, var(--pv-accent-dark)); }
   .pv-pill-low { border: 0.07em solid var(--pv-line); color: var(--pv-muted); }
 
-  /* T12 · 진행률 게이지 */
+  /* ============================================================
+     T12 · 진행률 게이지 (16:10)
+     게이지·막대 4개를 주 포인트→보조 포인트→제3 포인트→주 포인트 순환
+     ============================================================ */
   .pv-gauge-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1em; }
+  .pv-dashgauge .pv-gauge { padding: 1.1em 1em 0.95em; }
+  .pv-dashgauge .pv-bars { flex: 1; align-content: center; gap: 1.05em; padding: 1.1em 1.4em; }
   .pv-gauge { padding: 0.9em 1em 0.8em; border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); text-align: center; min-width: 0; }
   .pv-gauge svg { width: 100%; height: auto; }
   .pv-g-bg { fill: none; stroke: var(--pv-soft); stroke-width: 9; stroke-linecap: round; }
   .pv-g-val { fill: none; stroke: var(--pv-accent); stroke-width: 9; stroke-linecap: round; }
-  .pv-gauge strong { display: block; margin-top: -1.35em; font-size: 1.6em; font-weight: 800; letter-spacing: -0.03em; }
+  .pv-gauge:nth-child(2) .pv-g-bg { stroke: var(--pv-soft2); }
+  .pv-gauge:nth-child(2) .pv-g-val { stroke: var(--pv-accent2, var(--pv-accent)); }
+  .pv-gauge:nth-child(3) .pv-g-val { stroke: var(--pv-accent3, var(--pv-accent2)); }
+  .pv-gauge:nth-child(4) .pv-g-bg { stroke: var(--pv-soft2); }
+  .pv-gauge strong { display: block; margin-top: -1.35em; font-size: 1.6em; font-weight: 800; letter-spacing: -0.03em; color: var(--pv-accent-dark, var(--pv-accent)); }
+  .pv-gauge:nth-child(2) strong { color: var(--pv-accent2-text, var(--pv-accent-dark)); }
+  .pv-gauge:nth-child(3) strong { color: var(--pv-accent3-text, var(--pv-accent-dark)); }
   .pv-gauge span { display: block; margin-top: 0.3em; font-size: 0.95em; color: var(--pv-muted); font-weight: 700; }
   .pv-bars { display: grid; gap: 0.62em; padding: 1em 1.2em; border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); }
   .pv-barrow { display: flex; align-items: center; gap: 0.8em; font-size: 1em; }
   .pv-barrow span { flex: 0 0 4.6em; color: var(--pv-muted); font-weight: 700; }
   .pv-barrow i { flex: 1; height: 0.62em; border-radius: 99em; background: var(--pv-soft); overflow: hidden; }
   .pv-barrow b { display: block; height: 100%; border-radius: 99em; background: var(--pv-accent); }
+  .pv-barrow:nth-child(2) i { background: var(--pv-soft2); }
+  .pv-barrow:nth-child(2) b { background: var(--pv-accent2, var(--pv-accent)); }
+  .pv-barrow:nth-child(3) b { background: var(--pv-accent3, var(--pv-accent2)); }
+  .pv-barrow:nth-child(4) i { background: var(--pv-soft2); }
   .pv-barrow em { flex: 0 0 3.4em; text-align: right; font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; }
 
   /* 웹 공통 */
@@ -860,50 +1024,66 @@
   .pv-logo + .pv-nav-cta { margin-left: auto; }
   .pv-nav-ghost { background: transparent; color: var(--pv-muted); border: 0.07em solid var(--pv-line); }
 
-  /* T13 · 서비스 히어로 + CTA */
+  /* ============================================================
+     T13 · 서비스 히어로 + CTA (16:10)
+     ============================================================ */
   .pv-webhero-body { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2em; align-items: center; flex: 1; padding: 1.5em 2.6em 1.9em; min-height: 0; }
   .pv-webhero-copy h4 { font-size: 3.2em; line-height: 1.16; letter-spacing: -0.045em; margin: 0.36em 0 0.4em; font-weight: var(--pv-w, 800); }
+  .pv-webhero-copy h4 .pv-hl { background: linear-gradient(transparent 74%, var(--pv-soft) 74%); padding: 0 0.05em; }
   .pv-webhero-copy p { font-size: 1.1em; line-height: 1.6; color: var(--pv-muted); }
   .pv-webhero-btns { display: flex; gap: 0.6em; margin-top: 1.05em; }
   .pv-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.58em 1.1em; border-radius: 0.55em; border: 0.08em solid var(--pv-line); font-weight: 800; font-size: 1.02em; white-space: nowrap; }
   .pv-btn-accent { background: var(--pv-accent); border-color: var(--pv-accent); color: var(--pv-on-accent, #fff); }
   .pv-webhero-mock { display: flex; align-items: center; justify-content: center; min-width: 0; }
-  .pv-mock-window { width: 100%; aspect-ratio: 4 / 3; border-radius: 0.9em; background: var(--pv-soft); border: 0.08em solid var(--pv-line); padding: 1em; display: flex; flex-direction: column; gap: 0.7em; }
-  .pv-mock-dots { display: flex; gap: 0.32em; }
-  .pv-mock-dots i { width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--pv-line); }
+  .pv-mock-window { width: 100%; aspect-ratio: 4 / 3; border-radius: 0.9em; background: var(--pv-soft2); border: 0.08em solid var(--pv-line); padding: 1em; display: flex; flex-direction: column; gap: 0.7em; }
+  .pv-mock-dots { display: flex; gap: 0.34em; }
+  .pv-mock-dots i { width: 0.52em; height: 0.52em; border-radius: 50%; background: var(--pv-line); }
+  .pv-mock-dots i:nth-child(1) { background: var(--pv-accent); }
+  .pv-mock-dots i:nth-child(2) { background: var(--pv-accent2, var(--pv-accent)); }
+  .pv-mock-dots i:nth-child(3) { background: var(--pv-accent3, var(--pv-accent2)); }
   .pv-mock-card { flex: 1; background: var(--pv-card); border-radius: 0.6em; box-shadow: var(--pv-card-shadow, none); border: 0.06em solid var(--pv-line); padding: 0.85em 0.95em; display: flex; flex-direction: column; gap: 0.45em; }
   .pv-mock-card span { font-size: 0.9em; color: var(--pv-muted); font-weight: 700; }
-  .pv-mock-card strong { font-size: 1.75em; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; white-space: nowrap; }
-  .pv-mock-card i { display: block; height: 0.45em; border-radius: 99em; background: var(--pv-accent); opacity: 0.32; }
+  .pv-mock-card strong { font-size: 1.75em; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; white-space: nowrap; color: var(--pv-accent-dark, var(--pv-accent)); }
+  .pv-mock-card i { display: block; height: 0.45em; border-radius: 99em; background: var(--pv-accent); opacity: 0.9; }
+  .pv-mock-card i:nth-of-type(2) { background: var(--pv-accent3, var(--pv-accent2)); opacity: 0.75; }
 
-  /* T14 · 계산기·입력 툴 카드 */
+  /* ============================================================
+     T14 · 계산기·입력 툴 카드 (16:10)
+     ============================================================ */
   .pv-webtool-body { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.6em; padding: 1.6em 2.6em 1.9em; flex: 1; min-height: 0; }
   .pv-webtool-form { display: grid; gap: 0.8em; align-content: start; }
   .pv-webtool-form label { display: flex; flex-direction: column; gap: 0.28em; font-size: 0.95em; font-weight: 700; color: var(--pv-muted); }
   .pv-webtool-form label span { display: flex; align-items: center; gap: 0.4em; }
-  .pv-webtool-form em { font-style: normal; font-size: 0.82em; font-weight: 600; padding: 0.05em 0.5em; border-radius: 99em; background: var(--pv-soft); color: var(--pv-accent-dark); }
+  .pv-webtool-form em { font-style: normal; font-size: 0.82em; font-weight: 600; padding: 0.05em 0.5em; border-radius: 99em; background: var(--pv-soft2); color: var(--pv-accent2-text, var(--pv-accent-dark)); }
   .pv-input { display: flex; align-items: center; height: 2.6em; padding: 0 0.9em; border-radius: 0.55em; border: 0.08em solid var(--pv-line); background: var(--pv-card); color: var(--pv-ink); font-size: 1.25em; font-weight: 700; font-variant-numeric: tabular-nums; }
-  .pv-input-on { border-color: var(--pv-accent); box-shadow: 0 0 0 0.12em var(--pv-accent); }
-  .pv-webtool-result { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.3em; padding: 1.3em 1.4em; border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-soft); border: 0.08em solid var(--pv-line); min-width: 0; }
-  .pv-webtool-result strong { font-size: 2.75em; font-weight: 900; letter-spacing: -0.04em; line-height: 1.15; color: var(--pv-accent-dark); white-space: nowrap; }
+  .pv-input-on { border-color: var(--pv-accent); box-shadow: 0 0 0 0.16em var(--pv-soft); }
+  .pv-webtool-result { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.3em; padding: 1.3em 1.4em; border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-soft); border: 0.08em solid var(--pv-line); border-top: 0.32em solid var(--pv-accent2, var(--pv-accent)); min-width: 0; }
+  .pv-webtool-result strong { font-size: 2.75em; font-weight: 900; letter-spacing: -0.04em; line-height: 1.15; color: var(--pv-accent-dark, var(--pv-accent)); white-space: nowrap; }
   .pv-webtool-result strong em { font-style: normal; font-size: 0.45em; font-weight: 800; margin-left: 0.2em; }
   .pv-webtool-result p { margin-bottom: 0.6em; font-size: 0.95em; color: var(--pv-muted); font-weight: 600; }
+  .pv-res-dot { display: inline-block; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--pv-accent2, var(--pv-accent)); margin-right: 0.4em; }
 
-  /* T15 · FAQ·유의사항 가이드 */
+  /* ============================================================
+     T15 · FAQ·유의사항 가이드 (16:10)
+     Q 아이콘 3개: 주 포인트 → 보조 포인트 → 제3 포인트, 유의사항은 보조 포인트 틴트
+     ============================================================ */
   .pv-webfaq-body { padding: 1.5em 2.6em 1.7em; flex: 1; display: flex; flex-direction: column; min-height: 0; }
-  .pv-webfaq-body h4 { font-size: 2em; letter-spacing: -0.03em; margin-bottom: 0.65em; font-weight: var(--pv-w, 800); }
-  .pv-faq-list { display: grid; gap: 0.55em; flex: 0 0 auto; align-content: start; }
-  .pv-faq-item { display: flex; align-items: center; gap: 0.8em; padding: 0.9em 1.05em; border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); font-size: 1.02em; }
-  .pv-faq-open { align-items: flex-start; border-color: var(--pv-accent); }
-  .pv-faq-item b { font-size: 1.05em; font-weight: 800; flex: 1; min-width: 0; line-height: 1.4; }
+  .pv-webfaq-body h4 { position: relative; padding-left: 0.55em; font-size: 2em; letter-spacing: -0.03em; margin-bottom: 0.65em; font-weight: var(--pv-w, 800); }
+  .pv-webfaq-body h4::before { content: ""; position: absolute; left: 0; top: 0.12em; bottom: 0.12em; width: 0.24em; border-radius: 99em; background: var(--pv-accent2, var(--pv-accent)); }
+  .pv-faq-list { display: grid; gap: 0.75em; flex: 1; min-height: 0; align-content: center; }
+  .pv-faq-item { display: flex; align-items: center; gap: 0.8em; padding: 1em 1.15em; border: 1px solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); font-size: 1.06em; }
+  .pv-faq-open { align-items: flex-start; border-color: var(--pv-accent); box-shadow: 0 0 0 0.14em var(--pv-soft); }
+  .pv-faq-item b { font-size: 1.12em; font-weight: 800; flex: 1; min-width: 0; line-height: 1.4; }
   .pv-faq-open > div b { display: block; }
-  .pv-faq-open > div p { margin-top: 0.3em; font-size: 0.93em; color: var(--pv-muted); line-height: 1.55; }
-  .pv-q { flex: none; width: 1.9em; height: 1.9em; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--pv-accent); color: var(--pv-on-accent, #fff); font-weight: 900; font-size: 0.95em; line-height: 1; }
+  .pv-faq-open > div p { margin-top: 0.32em; font-size: 0.98em; color: var(--pv-muted); line-height: 1.55; }
+  .pv-q { flex: none; width: 1.9em; height: 1.9em; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--pv-accent); color: var(--pv-on-accent, #fff); font-weight: 900; font-size: 0.98em; line-height: 1; }
+  .pv-faq-item:nth-child(2) .pv-q { background: var(--pv-accent2, var(--pv-accent)); color: var(--pv-on-accent2, #fff); }
+  .pv-faq-item:nth-child(3) .pv-q { background: var(--pv-accent3, var(--pv-accent2)); color: var(--pv-on-accent3, #fff); }
   .pv-plus { color: var(--pv-muted); font-weight: 700; font-size: 1.1em; }
-  .pv-warn { display: flex; gap: 0.75em; align-items: flex-start; margin-top: auto; padding: 0.85em 1.05em; border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-soft); border-left: 0.28em solid var(--pv-accent); }
-  .pv-warn-ic { flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--pv-accent); color: var(--pv-on-accent, #fff); display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.95em; }
-  .pv-warn b { font-size: 1.02em; font-weight: 800; display: block; }
-  .pv-warn p { margin-top: 0.08em; font-size: 0.93em; color: var(--pv-muted); line-height: 1.5; }
+  .pv-warn { display: flex; gap: 0.75em; align-items: flex-start; margin-top: auto; padding: 0.9em 1.1em; border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-soft2); border-left: 0.28em solid var(--pv-accent2, var(--pv-accent)); }
+  .pv-warn-ic { flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--pv-accent2, var(--pv-accent)); color: var(--pv-on-accent2, #fff); display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.98em; }
+  .pv-warn b { font-size: 1.06em; font-weight: 800; display: block; }
+  .pv-warn p { margin-top: 0.08em; font-size: 0.96em; color: var(--pv-muted); line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -918,8 +1098,8 @@
           </button>
         </div>
       </div>
-      <h1>디자인 레퍼런스 보관함 <span class="ver-pill">v2 실전형</span></h1>
-      <p class="lead">나중에 레퍼런스가 생각나지 않을 때 바로 열어 눈으로 고르고 꺼내 쓰는 템플릿·레퍼런스 창고입니다. <b>템플릿 15종</b>에 <b>컬러·무드 21종</b>을 실시간으로 입혀 보고, 크게 보기로 구조를 확인한 뒤 AI 프롬프트나 HTML 뼈대로 바로 복사하세요.</p>
+      <h1>디자인 레퍼런스 보관함 <span class="ver-pill">v2.1 멀티컬러</span></h1>
+      <p class="lead">나중에 레퍼런스가 생각나지 않을 때 바로 열어 눈으로 고르고 꺼내 쓰는 템플릿·레퍼런스 창고입니다. <b>템플릿 15종</b>에 <b>컬러·무드 31종</b>(배경 60 · 주 포인트 30 · 보조 포인트 10 · 제3 포인트 멀티 컬러)을 실시간으로 입혀 보고, 크게 보기로 구조를 확인한 뒤 AI 프롬프트나 HTML 뼈대로 바로 복사하세요.</p>
     </header>
 
     <div class="legend" aria-label="출처 배지와 주소 안내">
@@ -951,7 +1131,7 @@
           <span class="mood-current" id="moodCurrent">—</span>
         </div>
         <div class="mood-chips" id="moodChips"></div>
-        <p class="mood-hint">무드 칩을 누르면 갤러리의 모든 미리보기 카드에 색·배경·포인트·라운드·그림자가 즉시 바뀝니다. (대표 무드 10종 + 더보기로 전체 21종)</p>
+        <p class="mood-hint">무드 칩을 누르면 갤러리의 모든 미리보기 카드에 배경·주 포인트·보조 포인트·제3 포인트 색과 라운드·그림자가 즉시 바뀝니다. (대표 멀티컬러 무드 10종 + 더보기로 전체 31종)</p>
       </div>
 
       <div class="tpl-meta-row">
@@ -977,7 +1157,7 @@
           <span class="badge badge-self">자체 제작</span>
           <h2>컬러·무드 프리셋 <span class="tab-count" id="styleTotal"></span></h2>
         </div>
-        <p>외부 자료를 복제한 것이 아니라, 널리 알려진 디자인 분위기를 바탕으로 <b>이 페이지에서 직접 작성한 프리셋</b>입니다. 로고·상표는 넣지 않고 색상(Hex) · 타이포 분위기 · 여백 · 라운드 · 그림자 원칙만 담았습니다. <b>[갤러리에 적용]</b>을 누르면 이 무드가 템플릿 갤러리 전체 미리보기에 즉시 입혀집니다. 색상 칩을 누르면 Hex가 복사됩니다.</p>
+        <p>외부 자료를 복제한 것이 아니라, 널리 알려진 디자인 분위기를 바탕으로 <b>이 페이지에서 직접 작성한 프리셋</b>입니다. 로고·상표는 넣지 않고 색상(Hex) · 타이포 분위기 · 여백 · 라운드 · 그림자 원칙만 담았습니다. 모든 프리셋은 <b>배경 60% · 주 포인트 30% · 보조 포인트 10% · 제3 포인트</b>의 멀티 컬러 역할 토큰을 가져 한 색으로만 칠하지 않습니다. <b>[갤러리에 적용]</b>을 누르면 이 무드가 템플릿 갤러리 전체 미리보기에 즉시 입혀집니다. 색상 칩을 누르면 Hex가 복사됩니다.</p>
       </div>
 
       <div class="toolbar" aria-label="컬러·무드 프리셋 필터">
@@ -1155,7 +1335,7 @@
 
     <footer>
       <div class="foot-row">
-        <span>디자인 레퍼런스 보관함 v2 · 검색 노출 없음 · 외부 추적 스크립트 없음 · 검색엔진 숨김 주소(비밀번호 잠금 아님)</span>
+        <span>디자인 레퍼런스 보관함 v2.1 · 검색 노출 없음 · 외부 추적 스크립트 없음 · 검색엔진 숨김 주소(비밀번호 잠금 아님)</span>
         <span>마지막 정리 2027.01.01</span>
       </div>
     </footer>
@@ -1518,11 +1698,207 @@
           })
         ];
 
+        /* ================================================================
+           v2.1 · 60·30·10 멀티 컬러 토큰 (기존 21종 + 신규 대표 10종 = 31종)
+           - bg(60%) / card / surface2 : 바탕·표면·보조 톤 박스
+           - accent(30%)  : 핵심 숫자·주요 버튼·핵심 도형
+           - accent2(10%) : 배지·태그·보조 강조 (주 포인트와 다른 색상환)
+           - accent3      : 보조 차트·타임라인·A/B 비교·장식 도형
+           - soft / soft2 : 옅은 틴트 2종 (soft=accent 계열, soft2=accent2 계열)
+           ================================================================ */
+        var MOOD_MULTI = {
+          'minimal-fintech-blue': { bg: '#F9FAFB', card: '#FFFFFF', surface2: '#EEF2F7', ink: '#191F28', muted: '#4E5968', line: '#E5E8EB', accent: '#3182F6', accentDark: '#1B64DA', accent2: '#0D9488', accent3: '#F59E0B', soft: '#E8F3FF', soft2: '#D8F1EE' },
+          'warm-orange-community': { bg: '#FFFDF9', card: '#FFFFFF', surface2: '#FBF1E6', ink: '#212124', muted: '#4D5159', line: '#EAEBEE', accent: '#FF6F0F', accentDark: '#B44503', accent2: '#2F9E6E', accent3: '#3B5BDB', soft: '#FFF0E4', soft2: '#DFF3E9' },
+          'clean-white': { bg: '#F5F5F7', card: '#FFFFFF', surface2: '#ECEDF1', ink: '#1D1D1F', muted: '#5E5E63', line: '#D2D2D7', accent: '#0071E3', accentDark: '#0057B3', accent2: '#FF7A45', accent3: '#34A853', soft: '#E6F2FF', soft2: '#FFEDE4' },
+          'clean-black-dark': { bg: '#000000', card: '#1C1C1E', surface2: '#28282B', ink: '#F5F5F7', muted: '#A1A1A6', line: '#38383A', accent: '#0A84FF', accentDark: '#409CFF', accent2: '#FF9F0A', accent3: '#30D158', soft: '#10263D', soft2: '#3A2A0C' },
+          'doc-workspace': { bg: '#FFFFFF', card: '#FFFFFF', surface2: '#F7F6F3', ink: '#37352F', muted: '#5F5E5B', line: '#E9E9E7', accent: '#2383E2', accentDark: '#1B6CBB', accent2: '#D9730D', accent3: '#6940A5', soft: '#E7F3FC', soft2: '#FBEFE3' },
+          'gradient-indigo-fintech': { bg: '#F6F9FC', card: '#FFFFFF', surface2: '#EEF3F8', ink: '#0A2540', muted: '#425466', line: '#E3E8EE', accent: '#635BFF', accentDark: '#3E38C9', accent2: '#00B8D9', accent3: '#FF7A59', soft: '#EBEAFE', soft2: '#DDF7FC' },
+          'gradient-indigo-dark': { bg: '#0A2540', card: '#0F3057', surface2: '#163A63', ink: '#FFFFFF', muted: '#ADBDCC', line: '#1E4266', accent: '#7A73FF', accentDark: '#A29CFF', accent2: '#22D3EE', accent3: '#FBBF24', soft: '#1B2E5E', soft2: '#123F4E' },
+          'precise-dark-devtool': { bg: '#0D0E11', card: '#16171B', surface2: '#1C1D22', ink: '#F7F8F8', muted: '#9CA0AA', line: '#26282F', accent: '#5E6AD2', accentDark: '#8B93FF', accent2: '#2DD4BF', accent3: '#F472B6', soft: '#1D2142', soft2: '#103432' },
+          'natural-beige': { bg: '#F4F1EA', card: '#FBF9F4', surface2: '#EDE8DC', ink: '#3B362F', muted: '#635C52', line: '#DED8CC', accent: '#7A5C3E', accentDark: '#59412A', accent2: '#3F7C85', accent3: '#D9A441', soft: '#E7E0D2', soft2: '#DCEBE9' },
+          'navy-slate-report': { bg: '#F3F5F9', card: '#FFFFFF', surface2: '#E9EDF3', ink: '#0F1B2D', muted: '#44546A', line: '#D9E0EA', accent: '#1F3A5F', accentDark: '#1F3A5F', accent2: '#D99B26', accent3: '#2E9E8F', soft: '#E8EEF5', soft2: '#FBF0DA' },
+          'public-trust-blue': { bg: '#F5F8FC', card: '#FFFFFF', surface2: '#EAF0F8', ink: '#1A2330', muted: '#4A5568', line: '#D6DFEA', accent: '#0B57D0', accentDark: '#084298', accent2: '#0E9384', accent3: '#E39A0B', soft: '#E8F0FE', soft2: '#DDF3F0' },
+          'editorial-magazine': { bg: '#FAF7F2', card: '#FFFFFF', surface2: '#F2ECE2', ink: '#141414', muted: '#4A4A4A', line: '#1A1A1A', accent: '#C8372D', accentDark: '#141414', accent2: '#2F5D62', accent3: '#D9A441', soft: '#F1E7DC', soft2: '#E2EDEA' },
+          'swiss-grid-type': { bg: '#FFFFFF', card: '#F2F2F2', surface2: '#F2F2F2', ink: '#111111', muted: '#555555', line: '#111111', accent: '#E63946', accentDark: '#111111', accent2: '#2563EB', accent3: '#F59E0B', soft: '#FFE8EA', soft2: '#E3ECFF' },
+          'neo-brutal-pop': { bg: '#FFF4D6', card: '#FFFFFF', surface2: '#FFEDAC', ink: '#111111', muted: '#333333', line: '#111111', accent: '#FF5CA8', accentDark: '#B81B68', accent2: '#4D7CFE', accent3: '#22A06B', soft: '#FFD9EA', soft2: '#DCE6FF' },
+          'glass-deep-indigo': { bg: '#12152B', card: '#232847', surface2: '#1A1F3D', ink: '#F4F6FF', muted: '#B8C1E0', line: '#343A64', accent: '#7C5CFF', accentDark: '#A99BFF', accent2: '#37D0D6', accent3: '#F472B6', soft: '#2B2F63', soft2: '#123B47' },
+          'soft-lavender-pastel': { bg: '#F7F5FF', card: '#FFFFFF', surface2: '#EFECFA', ink: '#2A2540', muted: '#5F5880', line: '#E6E1F5', accent: '#7B61FF', accentDark: '#5B43D6', accent2: '#FF9EC4', accent3: '#EAB308', soft: '#EFEAFF', soft2: '#FFE6F0' },
+          'forest-green-natural': { bg: '#F4F7F2', card: '#FFFFFF', surface2: '#E9F0E7', ink: '#1B2A22', muted: '#465B50', line: '#D8E3DA', accent: '#1E6B56', accentDark: '#14503F', accent2: '#A3C96B', accent3: '#D97706', soft: '#E8F2EE', soft2: '#F1F6E4' },
+          'monochrome-gray': { bg: '#F5F5F5', card: '#FFFFFF', surface2: '#EDEDED', ink: '#111111', muted: '#555555', line: '#E0E0E0', accent: '#111111', accentDark: '#111111', accent2: '#FFE45E', accent3: '#6B7280', soft: '#FFF3B0', soft2: '#EFEFEF' },
+          'retro-terminal-green': { bg: '#0B0F0C', card: '#101712', surface2: '#131B15', ink: '#C8F7C5', muted: '#7FBF86', line: '#1E3A24', accent: '#3CE06A', accentDark: '#7CF59B', accent2: '#FFB000', accent3: '#38BDF8', soft: '#14301C', soft2: '#33280A' },
+          'ocean-teal-clean': { bg: '#F0FAFB', card: '#FFFFFF', surface2: '#E6F4F6', ink: '#0E2A32', muted: '#42616B', line: '#D3EAEE', accent: '#00A3A3', accentDark: '#006B70', accent2: '#F97316', accent3: '#6366F1', soft: '#E0F5F7', soft2: '#FFEDE3' },
+          'creamy-yellow-point': { bg: '#FFFDF5', card: '#FFFFFF', surface2: '#FBF5E4', ink: '#1F1B0F', muted: '#5C5340', line: '#EFE7C8', accent: '#F5B301', accentDark: '#8A6100', accent2: '#2A9D8F', accent3: '#E76F51', soft: '#FFF6D6', soft2: '#DFF3EE' }
+        };
+
+        /* v2.1 대표 퀵 무드 10종 — 색상·온도·분위기가 서로 겹치지 않는 멀티 컬러 팔레트 */
+        var NEW_MULTI_PRESETS = [
+          P({
+            id: 'editorial-terracotta', name: '에디토리얼 테라코타', hint: '크림·테라코타 매거진 무드', color: 'orange', theme: 'light',
+            tags: ['에디토리얼', '테라코타', '크림', '매거진'],
+            mc: { bg: '#FAF6F0', card: '#FFFFFF', surface2: '#F3EBE0', ink: '#221814', muted: '#63544A', line: '#E5D8C7', accent: '#C85A32', accentDark: '#9A3D1B', accent2: '#3B5249', accent3: '#D9A441', soft: '#F8E1D4', soft2: '#E1EAE4' },
+            spec: { font: '세리프 제목 · Pretendard 본문', space: '여백 24~32px · 라운드 4~8px', shadow: '그림자 없음 · 1px 괘선' },
+            vibe: '크림빛 종이 위 테라코타·딥올리브·머스타드 3색이 어우러진 따뜻한 에디토리얼 매거진 UI',
+            accentUse: '주 포인트 테라코타(#C85A32)는 제목 강조·핵심 숫자·주요 버튼(30%), 보조 포인트 딥올리브(#3B5249)는 배지·태그·보조 강조(10%), 제3 포인트 머스타드(#D9A441)는 보조 차트·장식 도형에 쓴다',
+            font: '제목은 세리프(Georgia, "Nanum Myeongjo", serif)로 굵게, 본문·숫자는 Pretendard. 제목과 본문의 크기 대비를 크게',
+            radius: '모서리 4~8px',
+            spacing: '바깥 여백 24~32px, 블록 간 16~24px. 넉넉하되 빈 공간이 붕 뜨지 않게 균형 있게',
+            shadow: '그림자 없음. 1px 크림빛 괘선(#E5D8C7)과 보조 톤 박스(#F3EBE0)로 구분',
+            layout: '상단 메타 바 → 가운데 제목·부제·포인트 칩 → 하단 푸터. 잡지 지면처럼 좌측 정렬과 여백 리듬',
+            avoid: '강한 그림자, 형광색, 파랑 일색, 과한 라운드'
+          }),
+          P({
+            id: 'modern-blue-coral', name: '모던 블루 & 코랄', hint: '블루·코랄·틸 3색 모던 무드', color: 'blue', theme: 'light',
+            tags: ['모던', '블루', '코랄', '멀티컬러'],
+            mc: { bg: '#F6F8FB', card: '#FFFFFF', surface2: '#EDF2F9', ink: '#13213B', muted: '#4F5E76', line: '#DBE3EF', accent: '#2563EB', accentDark: '#1D4ED8', accent2: '#F06449', accent3: '#0D9488', soft: '#E3ECFD', soft2: '#FDE5DF' },
+            spec: { font: 'Pretendard · 제목 800 · 숫자 900', space: '여백 24~28px · 라운드 12~16px', shadow: '옅은 블루그레이 그림자 · 1px 선' },
+            vibe: '오프화이트 바탕에 블루·코랄·틸이 또렷하게 나뉘는 모던 멀티컬러 UI',
+            accentUse: '주 포인트 블루(#2563EB)는 핵심 숫자·주요 버튼(30%), 보조 포인트 코랄(#F06449)은 배지·태그·보조 강조(10%), 제3 포인트 틸(#0D9488)은 보조 차트·타임라인·A/B 구분에 쓴다',
+            font: 'Pretendard. 제목 800, 숫자 900(tabular-nums), 본문 400',
+            radius: '모서리 12~16px',
+            spacing: '바깥 여백 24~28px, 카드 안쪽 20~24px, 간격 12·16px',
+            shadow: '옅은 블루그레이 그림자(0 8px 24px rgba(19,33,59,.08))와 1px 선',
+            layout: '결론 숫자 → 3색 배지·태그 → 보조 차트 순서로 색 역할이 한눈에 보이는 그리드',
+            avoid: '한 가지 파랑만 쓰기, 채도 높은 색 남발, 두꺼운 검정 테두리'
+          }),
+          P({
+            id: 'forest-butter', name: '포레스트 & 버터', hint: '세이지·포레스트·버터 자연 무드', color: 'green', theme: 'light',
+            tags: ['포레스트', '버터', '자연', '차분함'],
+            mc: { bg: '#F4F7F2', card: '#FFFFFF', surface2: '#E7EEE4', ink: '#15261F', muted: '#4E6157', line: '#D5E0D7', accent: '#1F5F4A', accentDark: '#154535', accent2: '#E5B23A', accent3: '#C2593F', soft: '#E2EFE9', soft2: '#FCF1D6' },
+            spec: { font: 'Pretendard · 제목 800 · 행간 1.55', space: '여백 24~28px · 라운드 14~18px', shadow: '옅은 초록빛 그림자' },
+            vibe: '세이지크림 위에 포레스트·버터옐로·브릭이 따뜻하게 놓인 자연주의 UI',
+            accentUse: '주 포인트 포레스트(#1F5F4A)는 핵심 숫자·주요 버튼(30%), 보조 포인트 버터(#E5B23A)는 배지·태그(10%), 제3 포인트 브릭(#C2593F)은 보조 차트·강조 표시에 쓴다',
+            font: 'Pretendard. 제목 800, 본문 400, 숫자는 굵고 크게(tabular-nums)',
+            radius: '모서리 14~18px',
+            spacing: '바깥 여백 24~28px, 카드 안쪽 20~24px',
+            shadow: '옅은 초록빛 그림자(0 8px 22px rgba(21,38,31,.07))',
+            layout: '숲색 제목 → 버터 배지 → 브릭 포인트 차트 순서의 차분한 카드 그리드',
+            avoid: '형광 그린, 파랑 일색, 무거운 검정'
+          }),
+          P({
+            id: 'midnight-amber', name: '미드나잇 다크 & 앰버', hint: '딥차콜·앰버·민트 다크 무드', color: 'black', theme: 'dark',
+            tags: ['다크', '앰버', '민트', '프리미엄'],
+            mc: { bg: '#111318', card: '#1B1F27', surface2: '#232833', ink: '#F4F5F7', muted: '#A7AEBB', line: '#2E3440', accent: '#F59E0B', accentDark: '#FBBF24', accent2: '#34D399', accent3: '#60A5FA', soft: '#3A2C0C', soft2: '#12332A' },
+            spec: { font: 'Pretendard · 제목 800 · 숫자 900', space: '여백 24~28px · 라운드 16~20px', shadow: '어두운 확산 그림자 · 옅은 선' },
+            vibe: '딥차콜 바탕에 앰버골드·민트·슬레이트블루가 빛나는 프리미엄 다크 UI',
+            accentUse: '주 포인트 앰버(#F59E0B)는 핵심 숫자·주요 버튼(30%), 보조 포인트 민트(#34D399)는 배지·성장 표시(10%), 제3 포인트 슬레이트블루(#60A5FA)는 보조 차트·A/B 구분에 쓴다',
+            font: 'Pretendard. 제목 800, 본문 400, 숫자 900(tabular-nums). 얇은 글씨 금지',
+            radius: '모서리 16~20px',
+            spacing: '바깥 여백 24~28px, 카드 안쪽 20~24px',
+            shadow: '어두운 확산 그림자(0 12px 32px rgba(0,0,0,.5))와 옅은 1px 선',
+            layout: '큰 숫자 → 앰버 진행 막대 → 민트·블루 보조 지표 순서의 다크 대시보드',
+            avoid: '눈부신 순백 큰 면적, 저대비 회색 글씨, 단색 몰빵'
+          }),
+          P({
+            id: 'plum-peach', name: '플럼 & 피치', hint: '라벤더화이트·플럼·피치 무드', color: 'purple', theme: 'light',
+            tags: ['플럼', '피치', '보라', '부드러움'],
+            mc: { bg: '#FBF7FC', card: '#FFFFFF', surface2: '#F3EAF6', ink: '#241B2F', muted: '#5E5269', line: '#E6DBEB', accent: '#6D28D9', accentDark: '#551EAF', accent2: '#FB7185', accent3: '#EAB308', soft: '#EDE4FB', soft2: '#FEE2E7' },
+            spec: { font: 'Pretendard · 제목 800 · 자간 -0.02em', space: '여백 24~28px · 라운드 16~20px', shadow: '보랏빛 옅은 그림자' },
+            vibe: '라벤더화이트 바탕에 플럼·피치코랄·골드가 부드럽게 대비되는 감성 UI',
+            accentUse: '주 포인트 플럼(#6D28D9)은 제목 강조·핵심 숫자(30%), 보조 포인트 피치(#FB7185)는 배지·태그(10%), 제3 포인트 골드(#EAB308)는 보조 차트·장식에 쓴다',
+            font: 'Pretendard. 제목 800, 본문 400, 숫자 900(tabular-nums)',
+            radius: '모서리 16~20px',
+            spacing: '바깥 여백 24~28px, 카드 안쪽 20~24px',
+            shadow: '보랏빛 옅은 그림자(0 8px 24px rgba(109,40,217,.12))',
+            layout: '둥근 카드 위 플럼 숫자 → 피치 배지 → 골드 포인트 보조 정보',
+            avoid: '검정에 가까운 진한 테두리, 원색 남발, 각진 모서리'
+          }),
+          P({
+            id: 'navy-gold-report', name: '네이비 & 골드 리포트', hint: '화이트·네이비·골드 보고서 무드', color: 'blue', theme: 'light',
+            tags: ['보고서', '네이비', '골드', '포멀'],
+            mc: { bg: '#FFFFFF', card: '#FFFFFF', surface2: '#F1F4F9', ink: '#0F1B2D', muted: '#44546A', line: '#D9E0EA', accent: '#14213D', accentDark: '#14213D', accent2: '#D99B26', accent3: '#2A7B88', soft: '#E7EBF2', soft2: '#FBF0DA' },
+            spec: { font: 'Pretendard · 제목 700 · 본문 13~14px', space: '여백 20~24px · 라운드 4~6px', shadow: '그림자 없음 · 1px 선' },
+            vibe: '화이트 지면에 네이비·골드·스틸틸이 단정하게 놓인 포멀 리포트 UI',
+            accentUse: '주 포인트 네이비(#14213D)는 제목·표 머리·핵심 수치(30%), 보조 포인트 골드(#D99B26)는 배지·강조 셀(10%), 제3 포인트 스틸틸(#2A7B88)은 보조 차트·타임라인에 쓴다',
+            font: 'Pretendard. 제목 700, 본문 400·13~14px, 숫자는 tabular-nums 우측 정렬',
+            radius: '모서리 4~6px',
+            spacing: '바깥 여백 20~24px, 카드 안쪽 16~20px, 표 행 높이 40px 안팎',
+            shadow: '그림자 없음. 1px 선(#D9E0EA)과 보조 톤 박스(#F1F4F9)로 구분',
+            layout: '상단 요약 → KPI → 표·차트 → 각주. 격자 정렬을 엄격하게, 모든 표에 단위 표기',
+            avoid: '과한 라운드, 파스텔 남발, 장식 요소'
+          }),
+          P({
+            id: 'clean-black-lime', name: '클린 블랙 & 라임', hint: '매트블랙·라임·시안 다크 무드', color: 'black', theme: 'dark',
+            tags: ['다크', '라임', '시안', '스포티'],
+            mc: { bg: '#0D0E10', card: '#16181C', surface2: '#1E2128', ink: '#F4F4F5', muted: '#A1A1AA', line: '#2B2E36', accent: '#A3E635', accentDark: '#BEF264', accent2: '#38BDF8', accent3: '#F4F4F5', soft: '#26310F', soft2: '#0F2A38' },
+            spec: { font: 'Pretendard · 제목 900 · 숫자 900', space: '여백 24~28px · 라운드 10~14px', shadow: '옅은 검정 확산 그림자 · 1px 선' },
+            vibe: '매트블랙 위 일렉트릭 라임·아이스시안이 날카롭게 빛나는 다크 UI',
+            accentUse: '주 포인트 라임(#A3E635)은 핵심 숫자·진행 막대(30%), 보조 포인트 시안(#38BDF8)은 배지·태그(10%), 제3 포인트 웜화이트(#F4F4F5)는 보조 차트·구분에 쓴다',
+            font: 'Pretendard. 제목 900, 숫자 900(tabular-nums), 본문 500',
+            radius: '모서리 10~14px',
+            spacing: '바깥 여백 24~28px, 카드 안쪽 20~24px',
+            shadow: '옅은 검정 확산 그림자와 1px 선(#2B2E36)',
+            layout: '라임 핵심 숫자 → 시안 배지 → 화이트 보조 차트의 고대비 다크 레이아웃',
+            avoid: '저대비 회색 글씨, 파스텔, 과한 라운드'
+          }),
+          P({
+            id: 'sunset-orange-teal', name: '선셋 오렌지 & 틸', hint: '웜아이보리·오렌지·틸 무드', color: 'orange', theme: 'light',
+            tags: ['선셋', '오렌지', '틸', '활기'],
+            mc: { bg: '#FFF8F1', card: '#FFFFFF', surface2: '#FBF0E3', ink: '#26180F', muted: '#665345', line: '#EEDFCB', accent: '#EA580C', accentDark: '#A93C08', accent2: '#0F766E', accent3: '#BE185D', soft: '#FDE4D2', soft2: '#D9F0EB' },
+            spec: { font: 'Pretendard · 제목 800 · 숫자 900', space: '여백 24~28px · 라운드 14~18px', shadow: '따뜻한 옅은 그림자' },
+            vibe: '웜아이보리 바탕에 선셋 오렌지·틸·베리가 생기 있게 어우러진 UI',
+            accentUse: '주 포인트 오렌지(#EA580C)는 핵심 숫자·주요 버튼(30%), 보조 포인트 틸(#0F766E)은 배지·태그(10%), 제3 포인트 베리(#BE185D)는 보조 차트·강조에 쓴다',
+            font: 'Pretendard. 제목 800, 본문 400, 숫자 900(tabular-nums)',
+            radius: '모서리 14~18px',
+            spacing: '바깥 여백 24~28px, 카드 안쪽 20~24px',
+            shadow: '따뜻한 옅은 그림자(0 8px 22px rgba(120,60,10,.08))',
+            layout: '오렌지 제목 → 틸 배지 → 베리 보조 포인트의 활기찬 카드 그리드',
+            avoid: '차가운 회색 일색, 한 색 몰빵, 과한 그림자'
+          }),
+          P({
+            id: 'burgundy-sage', name: '버건디 & 세이지', hint: '파피루스·버건디·세이지 무드', color: 'red', theme: 'light',
+            tags: ['버건디', '세이지', '클래식', '차분함'],
+            mc: { bg: '#F8F4EE', card: '#FFFFFF', surface2: '#F0E9DF', ink: '#241C1A', muted: '#5F534D', line: '#E3D9CA', accent: '#7F1D32', accentDark: '#611424', accent2: '#4D6B5D', accent3: '#C99A5B', soft: '#F2E0E4', soft2: '#E2EAE3' },
+            spec: { font: 'Pretendard · 제목 700 · 행간 1.6', space: '여백 24~28px · 라운드 6~10px', shadow: '그림자 없음 · 1px 선' },
+            vibe: '파피루스 지면 위 버건디·세이지·샌드가 고급스럽게 놓인 클래식 UI',
+            accentUse: '주 포인트 버건디(#7F1D32)는 제목·핵심 숫자(30%), 보조 포인트 세이지(#4D6B5D)는 배지·태그(10%), 제3 포인트 샌드(#C99A5B)는 보조 차트·장식에 쓴다',
+            font: 'Pretendard. 제목 700, 본문 400, 숫자 800(tabular-nums)',
+            radius: '모서리 6~10px',
+            spacing: '바깥 여백 24~28px, 카드 안쪽 20~24px',
+            shadow: '그림자 없음. 1px 선(#E3D9CA)과 보조 톤 박스로 구분',
+            layout: '클래식한 제목 → 버건디 숫자 → 세이지·샌드 보조 정보',
+            avoid: '형광색, 파랑 일색, 과한 라운드'
+          }),
+          P({
+            id: 'charcoal-coralpop', name: '차콜 & 코랄팝', hint: '쿨그레이·차콜·코랄 무드', color: 'black', theme: 'light',
+            tags: ['차콜', '코랄', '시안', '대비'],
+            mc: { bg: '#F2F3F5', card: '#FFFFFF', surface2: '#E6E9EE', ink: '#1F2937', muted: '#566173', line: '#D6DCE5', accent: '#1F2937', accentDark: '#111827', accent2: '#E11D48', accent3: '#0284C7', soft: '#E2E5EA', soft2: '#FCE0E6' },
+            spec: { font: 'Pretendard · 제목 900 · 숫자 900', space: '여백 24~28px · 라운드 12~16px', shadow: '옅은 쿨그레이 그림자' },
+            vibe: '쿨그레이 바탕에 차콜·코랄핑크·시안이 또렷하게 튀는 모던 대비 UI',
+            accentUse: '주 포인트 차콜(#1F2937)은 제목·핵심 숫자·주요 버튼(30%), 보조 포인트 코랄(#E11D48)은 배지·태그(10%), 제3 포인트 시안(#0284C7)은 보조 차트·강조에 쓴다',
+            font: 'Pretendard. 제목 900, 본문 400, 숫자 900(tabular-nums)',
+            radius: '모서리 12~16px',
+            spacing: '바깥 여백 24~28px, 카드 안쪽 20~24px',
+            shadow: '옅은 쿨그레이 그림자(0 8px 22px rgba(31,41,55,.08))',
+            layout: '차콜 타이틀 → 코랄 배지 → 시안 보조 차트의 명료한 대비 레이아웃',
+            avoid: '흐릿한 회색 글씨, 파스텔 몰빵, 과한 그림자'
+          })
+        ];
+        NEW_MULTI_PRESETS.forEach(function (p) { PRESETS.push(P(p)); });
+
+        function applyMultiTokens(p, mc) {
+          p.mc = mc;
+          p.palette = [
+            { n: '배경 60%', h: mc.bg }, { n: '카드', h: mc.card }, { n: '보조 톤 박스', h: mc.surface2 },
+            { n: '기본 글자', h: mc.ink }, { n: '보조 글자', h: mc.muted }, { n: '구분선', h: mc.line },
+            { n: '주 포인트 30%', h: mc.accent }, { n: '진한 포인트', h: mc.accentDark },
+            { n: '보조 포인트 10%', h: mc.accent2 }, { n: '제3 포인트', h: mc.accent3 },
+            { n: '연한 틴트', h: mc.soft }, { n: '보조 틴트', h: mc.soft2 }
+          ];
+        }
+        PRESETS.forEach(function (p) {
+          var mc = MOOD_MULTI[p.id] || p.mc;
+          if (mc) applyMultiTokens(p, mc);
+        });
+
         function buildPresetPrompt(p) {
-          var paletteLine = p.palette.map(function (c) { return c.n + ' ' + c.h; }).join(' / ');
+          var mc = p.mc;
           return [
             '[스타일: ' + p.name + '] ' + p.vibe,
-            '- 색상: ' + paletteLine,
+            '- 60·30·10 멀티 컬러 토큰:',
+            '  · 배경 60% ' + mc.bg + ' / 카드 ' + mc.card + ' / 보조 톤 박스 ' + mc.surface2 + ' / 기본 글자 ' + mc.ink + ' / 보조 글자 ' + mc.muted + ' / 구분선 ' + mc.line,
+            '  · 주 포인트 30% ' + mc.accent + ' (핵심 숫자·주요 버튼·핵심 도형) / 보조 포인트 10% ' + mc.accent2 + ' (배지·태그·보조 강조) / 제3 포인트 ' + mc.accent3 + ' (보조 차트·타임라인·A/B 구분)',
+            '  · 옅은 틴트 ' + mc.soft + ' / ' + mc.soft2 + ' (보조 포인트의 옅은 배경은 ' + mc.soft2 + ')',
+            '- 색 역할 분배: 배지는 보조 포인트와 보조 틴트, 핵심 숫자·주요 CTA·핵심 막대는 주 포인트, 보조 차트·타임라인 노드·비교 A/B·장식 도형은 제3 포인트로 나눠 쓴다. 한 색으로 모든 요소를 칠하지 않는다.',
             '- 포인트 컬러 사용: ' + p.accentUse,
             '- 타이포그래피: ' + p.font,
             '- 라운드·여백: ' + p.radius + ', ' + p.spacing,
@@ -1624,6 +2000,8 @@
            - preview(): CSS/SVG로 직접 그린 미니 레이아웃 (색은 --pv-* 변수)
            - structure/space/typo/keyPoint: 프롬프트·가이드에 쓰는 스펙
            - skelCss/skelHtml: 복사용 HTML 뼈대 조각 (.page 안에 들어감, em 단위 = 미리보기와 같은 비율)
+           - v2.1: 60·30·10 멀티 컬러 역할(주 포인트=--accent, 보조=--accent-2, 제3=--accent-3)과
+             균형 잡힌 수직 리듬(gap·flex 배분)으로 정리한 자체 설계
            ================================================================ */
         var TPL_CATS = [
           { id: 'all', label: '전체' },
@@ -1639,56 +2017,68 @@
             id: 'card-cover', cat: 'blog', name: '썸네일 표지형', ratio: '4:5', ratioCss: '4 / 5', ratioClass: 'pv-4-5',
             size: '1080 × 1350 px', modalW: 340, maxW: 1080,
             situation: '정책·세금 정보 요약, 인스타 카드뉴스 첫 장',
-            specs: ['4:5', '제목 900 굵게', '여백 72px', '포인트 면 1곳'],
+            specs: ['4:5', '제목 900 굵게', '여백 72px', '포인트 칩 3개'],
             structure: [
-              '상단: 왼쪽 카테고리 배지 + 오른쪽 날짜·호수',
-              '가운데: 작은 킥커 문구 → 2줄 큰 제목(핵심 단어 1개만 포인트 컬러) → 한 줄 부제',
+              '상단: 왼쪽 카테고리 배지(보조 포인트) + 오른쪽 날짜·호수',
+              '가운데: 작은 킥커(작은 색 막대 포함) → 2줄 큰 제목(핵심 단어 1개만 주 포인트 컬러 + 형광 밑줄) → 한 줄 부제 → 핵심 포인트 칩 3개',
               '하단: 브랜드명 ─ 가는 선 ─ 페이지 번호',
-              '배경: 오른쪽 위 모서리에 은은한 포인트 컬러 원(면) 1개로 시선 고정'
+              '배경: 오른쪽 위 모서리에 제3 포인트·보조 포인트 그라데이션 원 1개와 작은 링 1개로 시선 고정'
             ],
-            space: '바깥 여백 72px, 블록 사이 36~48px',
-            typo: '제목 96~104px / 900, 부제 30px / 500, 배지·날짜 24px / 800',
-            keyPoint: '한 장에 메시지 하나. 제목의 핵심 단어에만 포인트 컬러를 쓴다',
+            space: '바깥 여백 64px, 상단 메타와 가운데 블록 사이 여유, 블록 안 간격 16~24px',
+            typo: '제목 104px / 900, 부제 30px / 500, 배지·날짜 24px / 800',
+            keyPoint: '한 장에 메시지 하나. 제목의 핵심 단어에만 주 포인트 컬러를, 배지·킥커·칩은 보조 포인트로 나눠 쓴다',
             guide: {
               title: '메인 제목 12~18자(2줄), 부제 18~28자',
-              body: '본문 없음 — 제목·부제·브랜드만',
-              tips: ['제목은 2줄을 넘기지 말고 둘째 줄 핵심 단어에 포인트 컬러를 넣는다', '배지·날짜·브랜드는 제목의 1/4 크기로 작게 둬 위계를 지킨다', '배경 장식 원은 한 모서리에만 둔다'],
+              body: '본문 없음 — 제목·부제·포인트 칩 3개·브랜드만',
+              tips: ['제목은 2줄을 넘기지 말고 둘째 줄 핵심 단어에 주 포인트 컬러와 형광 밑줄을 넣는다', '배지·킥커·칩은 보조 포인트/제3 포인트로 나눠 세 가지 색이 한눈에 보이게 한다', '배경 장식 원은 한 모서리에만 두고 가운데 블록은 세로 가운데 정렬한다'],
               ideas: ['시리즈 1화 표지로 쓰고 오른쪽 아래 번호만 01 → 02로 바꾼다', '사진을 넣을 땐 아래 1/3만 사진으로 채우고 제목을 위로 올린다']
             },
             preview: function () {
               return '' +
               '<div class="pv-inner pv-cover">' +
                 '<span class="pv-cover-shape"></span>' +
-                '<div class="pv-row pv-between"><span class="pv-badge pv-badge-accent">세금 가이드</span><span class="pv-dotline">2027 · 01</span></div>' +
+                '<span class="pv-cover-ring"></span>' +
+                '<div class="pv-row pv-between pv-cover-top"><span class="pv-badge pv-badge-accent">세금 가이드</span><span class="pv-dotline">2027 · 01</span></div>' +
                 '<div class="pv-cover-mid">' +
-                  '<p class="pv-cover-kicker">한눈에 정리</p>' +
+                  '<p class="pv-cover-kicker"><i></i>한눈에 정리</p>' +
                   '<h4 class="pv-cover-title">연말정산<br><span class="pv-hl">꼭 챙길 3가지</span></h4>' +
                   '<p class="pv-cover-sub">놓치면 손해 보는 공제 항목을 순서대로 정리했어요</p>' +
+                  '<div class="pv-cover-tags"><span class="pv-tag pv-tag-a">공제 항목</span><span class="pv-tag pv-tag-b">미리 챙기기</span><span class="pv-tag pv-tag-c">1월 마감</span></div>' +
                 '</div>' +
                 '<div class="pv-cover-foot"><span class="pv-brandmark">담백한 노트</span><span class="pv-cover-rule"></span><span class="pv-pagenum">01</span></div>' +
               '</div>';
             },
             skelCss: [
-              '.page{padding:4.2em 4em 3.6em;justify-content:space-between}',
-              '.shape{position:absolute;right:-7em;top:-6em;width:27em;height:27em;border-radius:50%;background:var(--soft)}',
-              '.top,.foot{position:relative;display:flex;align-items:center;justify-content:space-between}',
-              '.badge{display:inline-block;padding:.32em .85em;border-radius:99em;background:var(--accent);color:var(--accent-on);font-weight:800;font-size:1.5em}',
+              '.page{padding:4em 3.8em 3.4em}',
+              '.shape{position:absolute;right:-9em;top:-7em;width:30em;height:30em;border-radius:50%;background:conic-gradient(from 210deg,var(--accent-3),var(--accent-2));opacity:.26}',
+              '.ring{position:absolute;right:4.2em;top:9em;width:4.6em;height:4.6em;border-radius:50%;border:.9em solid var(--accent-2);opacity:.55}',
+              '.top,.mid,.foot{position:relative}',
+              '.top{display:flex;align-items:center;justify-content:space-between}',
+              '.badge{display:inline-block;padding:.32em .85em;border-radius:99em;background:var(--accent-2);color:var(--accent-2-on);font-weight:800;font-size:1.5em}',
               '.date{color:var(--muted);font-weight:700;font-size:1.45em}',
-              '.mid{position:relative;margin-top:2.2em}',
-              '.kicker{color:var(--accent-dark);font-weight:800;letter-spacing:.05em;font-size:1.75em;margin-bottom:.45em}',
-              'h1{font-size:6.05em;line-height:1.12;letter-spacing:-.045em}',
-              '.hl{color:var(--accent-dark)}',
-              '.sub{margin-top:1.05em;color:var(--muted);font-size:1.95em;line-height:1.5;max-width:17em}',
-              '.foot{gap:1.2em;font-size:1.6em}',
-              '.foot i{flex:1;height:.08em;min-height:1px;background:var(--line)}'
+              '.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:1.4em}',
+              '.kicker{display:inline-flex;align-items:center;gap:.55em;color:var(--accent-2-text);font-weight:800;letter-spacing:.06em;font-size:1.7em;margin-bottom:.75em}',
+              '.kicker i{display:inline-block;width:1.6em;height:.32em;border-radius:99em;background:var(--accent-2)}',
+              'h1{font-size:6.5em;line-height:1.08;letter-spacing:-.045em}',
+              '.hl{color:var(--accent-dark);background:linear-gradient(transparent 74%,var(--soft) 74%);padding:0 .06em}',
+              '.sub{margin-top:1.15em;color:var(--muted);font-size:1.9em;line-height:1.5;max-width:17em}',
+              '.tags{display:flex;flex-wrap:wrap;gap:.5em;margin-top:1.5em}',
+              '.tags span{padding:.36em .9em;border-radius:99em;font-size:1.3em;font-weight:800;line-height:1.3}',
+              '.t1{background:var(--soft);color:var(--accent-dark)}',
+              '.t2{background:var(--soft-2);color:var(--accent-2-text)}',
+              '.t3{background:var(--surface-2);color:var(--accent-3-text);border:1px solid var(--line)}',
+              '.foot{display:flex;align-items:center;gap:1.2em;font-size:1.6em}',
+              '.foot i{flex:1;height:.08em;min-height:1px;background:var(--line)}',
+              '.foot span{color:var(--accent-2-text);font-weight:800}'
             ].join('\n'),
             skelHtml: '' +
-              '<span class="shape"></span>' +
+              '<span class="shape"></span><span class="ring"></span>' +
               '<div class="top"><span class="badge">세금 가이드</span><span class="date">2027 · 01</span></div>' +
               '<div class="mid">' +
-                '<p class="kicker">한눈에 정리</p>' +
+                '<p class="kicker"><i></i>한눈에 정리</p>' +
                 '<h1>연말정산<br><span class="hl">꼭 챙길 3가지</span></h1>' +
                 '<p class="sub">놓치면 손해 보는 공제 항목을 순서대로 정리했어요</p>' +
+                '<div class="tags"><span class="t1">공제 항목</span><span class="t2">미리 챙기기</span><span class="t3">1월 마감</span></div>' +
               '</div>' +
               '<div class="foot"><b>담백한 노트</b><i></i><span>01</span></div>'
           }),
@@ -1698,79 +2088,89 @@
             situation: '통계·증감률을 한 장으로 각인시킬 때, 인스타 2~3장',
             specs: ['4:5', '숫자 화면의 40%', '설명 2줄', '진행 막대 1개'],
             structure: [
-              '상단: 포인트 배지 + 기준 시점',
-              '가운데: 작은 라벨 → 초대형 숫자 하나(단위는 작게) → 2줄 설명(핵심 금액은 강조)',
-              '하단: 가는 진행 막대(전체 대비 비율) + 출처·페이지 번호'
+              '상단: 보조 포인트 배지 + 기준 시점',
+              '가운데(상·하 균형 배치): 작은 라벨(보조 포인트 점) → 초대형 숫자 하나(주 포인트, 단위는 작게) → 2줄 설명(핵심 금액은 보조 틴트 형광) → 진행 막대와 눈금(0·62%·100)',
+              '하단: 출처·페이지 번호 한 줄',
+              '배경: 오른쪽 가운데에 제3 포인트 은은한 원 1개'
             ],
-            space: '바깥 여백 72px, 숫자 위아래 20px 이상 숨 쉴 공간',
-            typo: '숫자 240px / 900(자간 좁게), 라벨 32px / 700, 설명 30px / 500',
+            space: '바깥 여백 64px, 숫자 위아래 숨 쉴 공간, 막대와 눈금 사이 10px',
+            typo: '숫자 248px / 900(자간 좁게), 라벨 31px / 700, 설명 31px / 500',
             keyPoint: '숫자는 하나만, 화면의 40% 크기로. 나머지는 숫자를 설명하는 데만 쓴다',
             guide: {
               title: '라벨 8~14자, 설명 2줄(줄당 18~22자)',
               body: '숫자 1개(두 자리~세 자리 또는 금액) + 단위',
-              tips: ['숫자를 먼저 정하고, 그 숫자가 무엇을 뜻하는지 한 문장으로 줄인다', '숫자는 포인트 컬러, 단위(%)는 숫자의 1/2.5 크기로 작게', '아래 진행 막대로 비율을 시각적으로 한 번 더 보여 준다'],
+              tips: ['숫자를 먼저 정하고, 그 숫자가 무엇을 뜻하는지 한 문장으로 줄인다', '숫자는 주 포인트 컬러, 단위(%)는 숫자의 1/2.5 크기로 작게', '아래 진행 막대와 눈금(%)으로 비율을 한 번 더 보여 준다'],
               ideas: ['같은 카드의 숫자와 막대 길이만 바꿔 시리즈 4장을 만든다', '금액 카드로 바꿀 땐 숫자 뒤 단위를 "원"으로, 설명에 기간을 꼭 넣는다']
             },
             preview: function () {
               return '' +
               '<div class="pv-inner pv-numhero">' +
-                '<div class="pv-row pv-between"><span class="pv-badge pv-badge-accent">핵심 수치</span><span class="pv-dotline">2026 결산</span></div>' +
+                '<span class="pv-numhero-orb"></span>' +
+                '<div class="pv-row pv-between pv-numhero-top"><span class="pv-badge pv-badge-accent">핵심 수치</span><span class="pv-dotline">2026 결산</span></div>' +
                 '<div class="pv-numhero-body">' +
-                  '<p class="pv-numhero-label">올해 늘어난 전기요금</p>' +
+                  '<p class="pv-numhero-label"><i></i>올해 늘어난 전기요금</p>' +
                   '<div class="pv-numhero-num">37<span class="pv-numhero-unit">%</span></div>' +
                   '<p class="pv-numhero-desc">1인 가구 평균 전기요금이<br>지난해보다 <b>월 1만 2천 원</b> 늘었어요</p>' +
+                  '<div class="pv-numhero-bar">' +
+                    '<span class="pv-bar"><i></i></span>' +
+                    '<div class="pv-bar-scale"><span>0</span><span class="pv-bar-mid">62%</span><span>100</span></div>' +
+                  '</div>' +
                 '</div>' +
-                '<div class="pv-numhero-foot">' +
-                  '<span class="pv-bar"><i></i></span>' +
-                  '<div class="pv-row pv-between"><span class="pv-dotline">자료 · 한국전력 2026</span><span class="pv-dotline">02</span></div>' +
-                '</div>' +
+                '<div class="pv-row pv-between pv-numhero-foot"><span class="pv-dotline">자료 · 한국전력 2026</span><span class="pv-pagenum">02</span></div>' +
               '</div>';
             },
             skelCss: [
-              '.page{padding:4.2em 4em 3.6em;justify-content:space-between}',
+              '.page{padding:4em 3.8em 3.4em}',
+              '.orb{position:absolute;right:-5em;top:30%;width:15em;height:15em;border-radius:50%;background:var(--accent-3);opacity:.13}',
+              '.top,.body,.foot-row{position:relative}',
               '.top,.foot-row{display:flex;align-items:center;justify-content:space-between}',
-              '.badge{display:inline-block;padding:.32em .85em;border-radius:99em;background:var(--accent);color:var(--accent-on);font-weight:800;font-size:1.5em}',
+              '.badge{display:inline-block;padding:.32em .85em;border-radius:99em;background:var(--accent-2);color:var(--accent-2-on);font-weight:800;font-size:1.5em}',
               '.date{color:var(--muted);font-weight:700;font-size:1.45em}',
-              '.label{color:var(--muted);font-weight:700;font-size:2em}',
-              '.num{color:var(--accent-dark);font-size:15em;font-weight:900;line-height:1.02;letter-spacing:-.065em;margin:.06em 0 0 -.04em}',
+              '.body{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:1em}',
+              '.label{display:flex;align-items:center;gap:.5em;color:var(--muted);font-weight:700;font-size:1.95em}',
+              '.label i{flex:none;width:.6em;height:.6em;border-radius:50%;background:var(--accent-2)}',
+              '.num{color:var(--accent-dark);font-size:15.5em;font-weight:900;line-height:1;letter-spacing:-.065em;margin:.08em 0 0 -.04em}',
               '.unit{font-size:.4em;font-weight:800;margin-left:.1em;letter-spacing:0}',
-              '.desc{margin-top:1.15em;font-size:1.95em;line-height:1.55;max-width:17em}',
-              '.desc b{font-weight:800;box-shadow:inset 0 -.3em 0 var(--soft)}',
-              '.bar{display:block;height:.55em;border-radius:99em;background:var(--soft);overflow:hidden;margin-bottom:1.1em}',
-              '.bar i{display:block;width:62%;height:100%;background:var(--accent);border-radius:99em}',
-              '.foot-row{font-size:1.45em;color:var(--muted);font-weight:700}'
+              '.desc{margin-top:1.1em;font-size:1.95em;line-height:1.55;max-width:17em}',
+              '.desc b{font-weight:800;box-shadow:inset 0 -.34em 0 var(--soft-2)}',
+              '.barwrap{margin-top:1.7em}',
+              '.bar{display:block;height:.6em;border-radius:99em;background:var(--soft);overflow:hidden;margin-bottom:.55em}',
+              '.bar i{display:block;width:62%;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-dark));border-radius:99em}',
+              '.scale{display:flex;justify-content:space-between;font-size:1.25em;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}',
+              '.scale .mid{color:var(--accent-2-text)}',
+              '.foot-row{font-size:1.45em;color:var(--muted);font-weight:700}',
+              '.foot-row span:last-child{color:var(--accent-2-text);font-weight:800}'
             ].join('\n'),
             skelHtml: '' +
+              '<span class="orb"></span>' +
               '<div class="top"><span class="badge">핵심 수치</span><span class="date">2026 결산</span></div>' +
-              '<div>' +
-                '<p class="label">올해 늘어난 전기요금</p>' +
+              '<div class="body">' +
+                '<p class="label"><i></i>올해 늘어난 전기요금</p>' +
                 '<div class="num">37<span class="unit">%</span></div>' +
                 '<p class="desc">1인 가구 평균 전기요금이<br>지난해보다 <b>월 1만 2천 원</b> 늘었어요</p>' +
+                '<div class="barwrap"><span class="bar"><i></i></span><div class="scale"><span>0</span><span class="mid">62%</span><span>100</span></div></div>' +
               '</div>' +
-              '<div>' +
-                '<span class="bar"><i></i></span>' +
-                '<div class="foot-row"><span>자료 · 한국전력 2026</span><span>02</span></div>' +
-              '</div>'
+              '<div class="foot-row"><span>자료 · 한국전력 2026</span><span>02</span></div>'
           }),
           T({
             id: 'card-checklist', cat: 'blog', name: '체크리스트형', ratio: '4:5', ratioCss: '4 / 5', ratioClass: 'pv-4-5',
             size: '1080 × 1350 px', modalW: 340, maxW: 1080,
             situation: '신청 전 준비물·절차 안내, 저장해 두는 체크 카드',
-            specs: ['4:5', '4단계 체크', '번호 1~4', '한 줄 설명'],
+            specs: ['4:5', '4단계 체크', '번호 01~04', '한 줄 설명'],
             structure: [
-              '상단: CHECK LIST 배지 + 2줄 제목',
-              '본문: 둥근 카드 3~4장을 세로로 쌓기. 각 카드 = 체크 아이콘 + 항목명(굵게) + 한 줄 설명 + 오른쪽 번호',
-              '하단: 브랜드명 ─ 가는 선 ─ 페이지 번호',
-              '체크 아이콘은 포인트 컬러 원형, 카드에는 얇은 선과 옅은 그림자'
+              '상단: CHECK LIST 배지 + 2줄 제목 (위쪽 여백 넉넉히, 배지와 제목 사이 간격 확보)',
+              '본문: 둥근 카드 4장이 남는 세로 공간을 균등하게 채움. 각 카드 = 체크 아이콘(주 포인트→보조→제3 포인트 순환) + 항목명(굵게) + 한 줄 설명 + 오른쪽 번호 01~04(보조 포인트)',
+              '짝수 카드는 보조 톤 박스(surface-2)로 은은하게 구분',
+              '하단: 브랜드명 ─ 가는 선 ─ 페이지 번호'
             ],
-            space: '바깥 여백 68px, 카드 사이 16px, 카드 안쪽 22px',
-            typo: '제목 72px / 800, 항목명 30px / 800, 설명 26px / 500',
+            space: '바깥 여백 64px, 카드 사이 14px, 카드 안쪽 좌우 20px, 카드 4장은 같은 높이로 꽉 차게',
+            typo: '제목 72px / 800, 항목명 32px / 800, 설명 26px / 500, 번호 30px / 900',
             keyPoint: '항목은 4개 이하로. 항목명은 6~10자, 설명은 한 줄(16~22자)로 끊는다',
             guide: {
               title: '제목 10~16자(2줄), 항목명 6~10자',
               body: '항목 설명 각 1줄(16~22자) · 3~4개',
-              tips: ['가장 중요한 항목을 맨 위에 둔다', '체크 표시는 전부 같은 포인트 컬러 원형으로 통일한다', '번호(1~4)는 옅은 색으로 작게 둬 순서만 알려 준다'],
-              ideas: ['항목을 "신청 기간·서류·방법·문의처" 순으로 바꾸면 신청 안내 카드가 된다', '마지막 카드만 포인트 컬러 면으로 반전해 "여기서 끝"을 강조한다']
+              tips: ['가장 중요한 항목을 맨 위에 둔다', '체크 표시는 주 포인트·보조 포인트·제3 포인트를 01→04 순서대로 돌려 쓴다', '오른쪽 번호(01~04)는 보조 포인트 컬러의 굵은 숫자로 시인성을 살린다'],
+              ideas: ['항목을 "신청 기간·서류·방법·문의처" 순으로 바꾸면 신청 안내 카드가 된다', '마지막 카드만 주 포인트 면으로 반전해 "여기서 끝"을 강조한다']
             },
             preview: function () {
               return '' +
@@ -1780,35 +2180,39 @@
                   '<h4 class="pv-check-title">신청 전<br>꼭 확인하세요</h4>' +
                 '</div>' +
                 '<ul class="pv-check-list">' +
-                  '<li><span class="pv-checkbox">✓</span><div class="pv-check-txt"><b>신청 기간</b><span>1월 2일 ~ 1월 31일</span></div><span class="pv-check-n">1</span></li>' +
-                  '<li><span class="pv-checkbox">✓</span><div class="pv-check-txt"><b>필요 서류</b><span>신분증 · 소득 증빙 사본</span></div><span class="pv-check-n">2</span></li>' +
-                  '<li><span class="pv-checkbox">✓</span><div class="pv-check-txt"><b>제출 방법</b><span>홈페이지 온라인 접수</span></div><span class="pv-check-n">3</span></li>' +
-                  '<li><span class="pv-checkbox">✓</span><div class="pv-check-txt"><b>문의처</b><span>대표전화 · 평일 9~18시</span></div><span class="pv-check-n">4</span></li>' +
+                  '<li><span class="pv-checkbox">✓</span><div class="pv-check-txt"><b>신청 기간</b><span>1월 2일 ~ 1월 31일</span></div><span class="pv-check-n">01</span></li>' +
+                  '<li><span class="pv-checkbox">✓</span><div class="pv-check-txt"><b>필요 서류</b><span>신분증 · 소득 증빙 사본</span></div><span class="pv-check-n">02</span></li>' +
+                  '<li><span class="pv-checkbox">✓</span><div class="pv-check-txt"><b>제출 방법</b><span>홈페이지 온라인 접수</span></div><span class="pv-check-n">03</span></li>' +
+                  '<li><span class="pv-checkbox">✓</span><div class="pv-check-txt"><b>문의처</b><span>대표전화 · 평일 9~18시</span></div><span class="pv-check-n">04</span></li>' +
                 '</ul>' +
                 '<div class="pv-cover-foot"><span class="pv-brandmark">담백한 노트</span><span class="pv-cover-rule"></span><span class="pv-pagenum">03</span></div>' +
               '</div>';
             },
             skelCss: [
-              '.page{padding:4.2em 4em 3.6em}',
-              '.badge{display:inline-block;padding:.32em .85em;border-radius:99em;background:var(--accent);color:var(--accent-on);font-weight:800;font-size:1.5em}',
-              'h1{font-size:4.6em;line-height:1.16;letter-spacing:-.045em;margin-top:.34em}',
-              'ul{display:grid;gap:.85em;flex:1;align-content:start;margin-top:1.6em}',
-              'li{display:flex;align-items:center;gap:1em;padding:1.1em 1.25em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface);box-shadow:0 2px 10px rgba(15,23,42,.06)}',
-              '.chk{flex:none;width:2.5em;height:2.5em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--accent-on);font-weight:900;font-size:1.5em;line-height:1}',
+              '.page{padding:4.4em 3.8em 3.4em}',
+              '.badge{display:inline-block;padding:.32em .85em;border-radius:99em;background:var(--accent-2);color:var(--accent-2-on);font-weight:800;font-size:1.5em}',
+              'h1{font-size:4.5em;line-height:1.16;letter-spacing:-.045em;margin-top:.5em}',
+              'ul{display:grid;gap:.9em;flex:1;min-height:0;grid-template-rows:repeat(4,minmax(0,1fr));margin-top:1.9em}',
+              'li{display:flex;align-items:center;gap:1em;padding:1em 1.3em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface);box-shadow:0 2px 10px rgba(15,23,42,.06);min-height:0}',
+              'li:nth-child(even){background:var(--surface-2)}',
+              '.chk{flex:none;width:2.3em;height:2.3em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--accent-on);font-weight:900;font-size:1.35em;line-height:1}',
+              'li:nth-child(2) .chk{background:var(--accent-2);color:var(--accent-2-on)}',
+              'li:nth-child(3) .chk{background:var(--accent-3);color:var(--accent-3-on)}',
               '.txt{flex:1;min-width:0}',
-              '.txt b{display:block;font-size:1.9em;font-weight:800;line-height:1.3}',
-              '.txt span{display:block;font-size:1.6em;color:var(--muted);line-height:1.35}',
-              '.n{font-size:1.5em;font-weight:800;color:var(--line)}',
-              '.foot{display:flex;align-items:center;gap:1.2em;margin-top:1.4em;font-size:1.6em}',
-              '.foot i{flex:1;height:.08em;min-height:1px;background:var(--line)}'
+              '.txt b{display:block;font-size:2em;font-weight:800;line-height:1.3}',
+              '.txt span{display:block;font-size:1.62em;color:var(--muted);line-height:1.35}',
+              '.n{font-size:1.85em;font-weight:900;color:var(--accent-2-text);font-variant-numeric:tabular-nums;letter-spacing:.02em}',
+              '.foot{display:flex;align-items:center;gap:1.2em;margin-top:1.6em;font-size:1.6em}',
+              '.foot i{flex:1;height:.08em;min-height:1px;background:var(--line)}',
+              '.foot span{color:var(--accent-2-text);font-weight:800}'
             ].join('\n'),
             skelHtml: '' +
               '<div><span class="badge">CHECK LIST</span><h1>신청 전<br>꼭 확인하세요</h1></div>' +
               '<ul>' +
-                '<li><span class="chk">✓</span><div class="txt"><b>신청 기간</b><span>1월 2일 ~ 1월 31일</span></div><span class="n">1</span></li>' +
-                '<li><span class="chk">✓</span><div class="txt"><b>필요 서류</b><span>신분증 · 소득 증빙 사본</span></div><span class="n">2</span></li>' +
-                '<li><span class="chk">✓</span><div class="txt"><b>제출 방법</b><span>홈페이지 온라인 접수</span></div><span class="n">3</span></li>' +
-                '<li><span class="chk">✓</span><div class="txt"><b>문의처</b><span>대표전화 · 평일 9~18시</span></div><span class="n">4</span></li>' +
+                '<li><span class="chk">✓</span><div class="txt"><b>신청 기간</b><span>1월 2일 ~ 1월 31일</span></div><span class="n">01</span></li>' +
+                '<li><span class="chk">✓</span><div class="txt"><b>필요 서류</b><span>신분증 · 소득 증빙 사본</span></div><span class="n">02</span></li>' +
+                '<li><span class="chk">✓</span><div class="txt"><b>제출 방법</b><span>홈페이지 온라인 접수</span></div><span class="n">03</span></li>' +
+                '<li><span class="chk">✓</span><div class="txt"><b>문의처</b><span>대표전화 · 평일 9~18시</span></div><span class="n">04</span></li>' +
               '</ul>' +
               '<div class="foot"><b>담백한 노트</b><i></i><span>03</span></div>'
           }),
@@ -1816,62 +2220,79 @@
             id: 'card-compare', cat: 'blog', name: 'A vs B 비교형', ratio: '1:1', ratioCss: '1 / 1', ratioClass: 'pv-1-1',
             size: '1080 × 1080 px', modalW: 360, maxW: 1080,
             situation: '두 선택지 장단점 비교, "월세 vs 전세" 같은 저장용 카드',
-            specs: ['1:1', '2열 비교', 'VS 배지', '결론 한 줄'],
+            specs: ['1:1', '2열 비교', '추천 배지', '결론 한 줄'],
             structure: [
-              '상단: 질문형 제목 2줄',
-              '가운데: A 카드와 B 카드 2열, 사이에 VS. 각 카드 = A/B 동그라미 + 이름 + 장점·단점 3줄',
-              'B(추천안) 카드는 포인트 컬러 테두리와 강조 배지로 구분',
+              '상단: 보조 포인트 배지(A vs B) + 질문형 제목 2줄',
+              '가운데: A 카드(보조 톤 박스 + 제3 포인트 글머리)와 B 카드(주 포인트 테두리 + 추천 배지 + 주 포인트 글머리) 2열, 사이에 VS 원',
+              '각 카드 = A/B 동그라미 + 이름 + 장점·단점 3줄',
               '하단: [결론] 배지 + 한 줄 결론(추천 대상 조건 포함)'
             ],
-            space: '바깥 여백 60px, 카드 안쪽 20px, 항목 줄 간격 10px',
-            typo: '제목 64px / 800, 카드 이름 40px / 800, 항목 26px / 500',
+            space: '바깥 여백 56px, 카드 안쪽 20px, 항목 줄 간격 10px',
+            typo: '제목 60px / 800, 카드 이름 40px / 800, 항목 25px / 500',
             keyPoint: '양쪽 항목 수를 똑같이 맞추고, 마지막에 "누구에게 유리한지" 결론을 반드시 붙인다',
             guide: {
               title: '제목 12~18자(질문형 2줄)',
               body: '각 카드 항목 3개 · 항목당 8~14자, 결론 20~28자',
-              tips: ['A/B 양쪽 항목 수와 글자 길이를 비슷하게 맞춰 눈이 나란히 읽히게 한다', '추천하는 쪽(B)에만 포인트 컬러 테두리와 배지를 준다', '결론은 "누구에게 유리한지" 조건까지 쓴다'],
+              tips: ['A/B 양쪽 항목 수와 글자 길이를 비슷하게 맞춰 눈이 나란히 읽히게 한다', '추천하는 쪽(B)에만 주 포인트 테두리·추천 배지·주 포인트 글머리를 준다', '결론은 "누구에게 유리한지" 조건까지 쓴다'],
               ideas: ['제품 A vs B, 이전 vs 이후, 잘못된 방법 vs 올바른 방법으로 응용', '아래 결론에 체크 아이콘을 붙여 저장용 카드로 마무리']
             },
             preview: function () {
               return '' +
               '<div class="pv-inner pv-compare">' +
+                '<div class="pv-compare-top"><span class="pv-badge">A vs B</span><span class="pv-dotline">저장용 비교 카드</span></div>' +
                 '<h4 class="pv-compare-title">월세 vs 전세,<br>뭐가 유리할까?</h4>' +
                 '<div class="pv-compare-cols">' +
                   '<div class="pv-cmp pv-cmp-a">' +
-                    '<span class="pv-cmp-tag">A</span><b>월세</b>' +
+                    '<span class="pv-cmp-tag">A</span>' +
+                    '<div class="pv-cmp-head"><b>월세</b></div>' +
                     '<ul><li>매달 고정 지출</li><li>목돈 부담 적음</li><li>이사가 쉬움</li></ul>' +
+                    '<span class="pv-cmp-foot">매달 부담이 적은 쪽</span>' +
                   '</div>' +
                   '<span class="pv-vs">VS</span>' +
                   '<div class="pv-cmp pv-cmp-b">' +
-                    '<span class="pv-cmp-tag">B</span><b>전세</b>' +
+                    '<span class="pv-cmp-tag">B</span>' +
+                    '<div class="pv-cmp-head"><b>전세</b><span class="pv-cmp-pick">추천</span></div>' +
                     '<ul><li>목돈이 필요</li><li>보증금 회수 주의</li><li>거주가 안정적</li></ul>' +
+                    '<span class="pv-cmp-foot">오래 살 집을 찾는 분</span>' +
                   '</div>' +
                 '</div>' +
                 '<div class="pv-compare-foot"><span class="pv-badge">결론</span><p>2년 이상 살 거라면 <b>전세</b>가 유리해요</p></div>' +
               '</div>';
             },
             skelCss: [
-              '.page{padding:3.8em 3.8em 3.4em}',
-              'h1{font-size:4em;line-height:1.17;letter-spacing:-.04em;margin-bottom:1.15em}',
-              '.cols{display:flex;align-items:stretch;gap:.6em;flex:1;min-height:0}',
-              '.cmp{flex:1;min-width:0;padding:1.3em 1.1em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface);display:flex;flex-direction:column}',
-              '.cmp.win{border-color:var(--accent);box-shadow:0 0 0 .14em var(--accent)}',
-              '.tag{width:2.2em;height:2.2em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--soft);color:var(--accent-dark);font-weight:900;font-size:1.25em;margin-bottom:.5em}',
-              '.win .tag{background:var(--accent);color:var(--accent-on)}',
-              '.cmp b{font-size:2.5em;font-weight:800;margin-bottom:.45em}',
-              '.cmp li{position:relative;padding-left:1.1em;font-size:1.6em;line-height:1.4;margin-top:.55em}',
-              '.cmp li::before{content:"";position:absolute;left:0;top:.52em;width:.42em;height:.42em;border-radius:50%;background:var(--accent)}',
-              '.vs{align-self:center;font-weight:900;color:var(--muted);font-size:1.45em}',
-              '.foot{display:flex;align-items:center;gap:.8em;margin-top:1.25em;padding-top:1.15em;border-top:.09em solid var(--line);font-size:1.75em}',
-              '.foot .badge{display:inline-block;padding:.32em .85em;border-radius:99em;background:var(--soft);color:var(--accent-dark);font-weight:800;font-size:1em}',
+              '.page{padding:3.6em 3.6em 3.2em}',
+              '.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1em}',
+              '.badge{display:inline-block;padding:.32em .85em;border-radius:99em;background:var(--soft-2);color:var(--accent-2-text);font-weight:800;font-size:1.5em}',
+              '.date{color:var(--muted);font-weight:700;font-size:1.3em}',
+              'h1{font-size:3.8em;line-height:1.17;letter-spacing:-.04em;margin-bottom:1.1em}',
+              '.cols{display:flex;align-items:stretch;gap:.5em;flex:1;min-height:0}',
+              '.cmp{flex:1;min-width:0;padding:1.3em 1.15em 1.25em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface);display:flex;flex-direction:column}',
+              '.cmp-a{background:var(--surface-2);box-shadow:none}',
+              '.cmp-b{border:.14em solid var(--accent);box-shadow:0 0 0 .28em var(--soft)}',
+              '.tag{width:2.2em;height:2.2em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--soft);color:var(--accent-dark);font-weight:900;font-size:1.25em;margin-bottom:.45em}',
+              '.cmp-a .tag{background:var(--surface);border:1px solid var(--line);color:var(--accent-3-text)}',
+              '.cmp-b .tag{background:var(--accent);color:var(--accent-on)}',
+              '.head{display:flex;align-items:center;flex-wrap:wrap;gap:.35em;margin-bottom:.55em}',
+              '.head b{font-size:2.6em;font-weight:800;line-height:1.25}',
+              '.pick{font-size:1.05em;font-weight:800;padding:.2em .6em;border-radius:99em;background:var(--soft-2);color:var(--accent-2-text);white-space:nowrap}',
+              '.cmp li{position:relative;padding-left:1.1em;font-size:1.72em;line-height:1.4;margin-top:.72em}',
+              '.cmp li::before{content:"";position:absolute;left:0;top:.48em;width:.48em;height:.48em;border-radius:50%;background:var(--accent-3)}',
+              '.cmp-b li::before{background:var(--accent)}',
+              '.cfoot{margin-top:auto;align-self:flex-start;font-size:1.18em;font-weight:800;padding:.34em .72em;border-radius:.55em;white-space:nowrap}',
+              '.cmp-a .cfoot{background:var(--surface);border:1px solid var(--line);color:var(--accent-3-text)}',
+              '.cmp-b .cfoot{background:var(--soft);color:var(--accent-dark)}',
+              '.vs{align-self:center;flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.15em;height:2.15em;border-radius:50%;background:var(--surface);border:1px solid var(--line);font-weight:900;color:var(--muted);font-size:1.12em}',
+              '.foot{display:flex;align-items:center;gap:.8em;margin-top:1.25em;padding-top:1.1em;border-top:.09em solid var(--line);font-size:1.72em}',
+              '.foot .badge{font-size:.88em;background:var(--soft-2);color:var(--accent-2-text)}',
               '.foot b{color:var(--accent-dark)}'
             ].join('\n'),
             skelHtml: '' +
+              '<div class="top"><span class="badge">A vs B</span><span class="date">저장용 비교 카드</span></div>' +
               '<h1>월세 vs 전세,<br>뭐가 유리할까?</h1>' +
               '<div class="cols">' +
-                '<div class="cmp"><span class="tag">A</span><b>월세</b><ul><li>매달 고정 지출</li><li>목돈 부담 적음</li><li>이사가 쉬움</li></ul></div>' +
+                '<div class="cmp cmp-a"><span class="tag">A</span><div class="head"><b>월세</b></div><ul><li>매달 고정 지출</li><li>목돈 부담 적음</li><li>이사가 쉬움</li></ul><span class="cfoot">매달 부담이 적은 쪽</span></div>' +
                 '<span class="vs">VS</span>' +
-                '<div class="cmp win"><span class="tag">B</span><b>전세</b><ul><li>목돈이 필요</li><li>보증금 회수 주의</li><li>거주가 안정적</li></ul></div>' +
+                '<div class="cmp cmp-b"><span class="tag">B</span><div class="head"><b>전세</b><span class="pick">추천</span></div><ul><li>목돈이 필요</li><li>보증금 회수 주의</li><li>거주가 안정적</li></ul><span class="cfoot">오래 살 집을 찾는 분</span></div>' +
               '</div>' +
               '<div class="foot"><span class="badge">결론</span><p>2년 이상 살 거라면 <b>전세</b>가 유리해요</p></div>'
           }),
@@ -1881,38 +2302,48 @@
             situation: '핵심 문장·명언·결론을 각인시키는 저장용 카드',
             specs: ['1:1', '큰따옴표 기호', '문장 3줄', '출처 한 줄'],
             structure: [
-              '왼쪽 위: 아주 큰 여는 따옴표 기호(포인트 컬러)',
-              '가운데: 3줄짜리 큰 문장. 핵심 단어 1개만 포인트 컬러',
-              '하단: 짧은 포인트 선 + 용도·출처 한 줄'
+              '왼쪽 위: 보조 포인트 틴트 배지 + 아주 큰 여는 따옴표 기호(보조 포인트)',
+              '가운데: 3줄짜리 큰 문장. 핵심 단어 1개만 주 포인트 컬러 + 형광 밑줄',
+              '하단: 짧은 주 포인트 선 + 용도·출처 한 줄',
+              '배경: 오른쪽 아래 모서리에 제3 포인트 은은한 원 1개'
             ],
-            space: '바깥 여백 60px, 문장 줄 간격 1.32',
-            typo: '문장 64~66px / 800, 출처 24px / 600, 따옴표 기호 220px',
+            space: '바깥 여백 60px, 문장 줄 간격 1.3',
+            typo: '문장 62px / 800, 출처 24px / 600, 따옴표 기호 176px',
             keyPoint: '한 문장에 30자 이내. 문장이 길어지면 3줄을 넘기지 말고 줄인다',
             guide: {
               title: '문장 20~34자(3줄 이내)',
               body: '출처·용도 한 줄(12~24자)',
-              tips: ['핵심 단어는 한 문장에 하나만 포인트 컬러로', '따옴표 기호는 크게(문장의 3배) 두되 색은 포인트 컬러 하나만', '캡션에 "출처"나 "용도"를 넣어 어디에 쓰는 카드인지 알린다'],
+              tips: ['핵심 단어는 한 문장에 하나만 주 포인트 컬러로', '따옴표 기호는 크게(문장의 3배) 두되 색은 보조 포인트 하나만', '캡션에 "출처"나 "용도"를 넣어 어디에 쓰는 카드인지 알린다'],
               ideas: ['고객 후기·인터뷰 한 줄을 인용카드로', '시리즈 문장 카드로 묶어 매일 하나씩 올리기']
             },
             preview: function () {
               return '' +
               '<div class="pv-inner pv-quote">' +
-                '<span class="pv-quote-mark">“</span>' +
-                '<p class="pv-quote-text">지출을 줄이는<br>가장 빠른 방법은<br><span class="pv-hl">세는 것</span>입니다.</p>' +
+                '<span class="pv-quote-orb"></span>' +
+                '<div class="pv-quote-top"><span class="pv-badge">오늘의 한 줄</span></div>' +
+                '<div class="pv-quote-mid">' +
+                  '<span class="pv-quote-mark">“</span>' +
+                  '<p class="pv-quote-text">지출을 줄이는<br>가장 빠른 방법은<br><span class="pv-hl">세는 것</span>입니다.</p>' +
+                '</div>' +
                 '<div class="pv-quote-foot"><span class="pv-quote-line"></span><span>한 줄 핵심 · 저장용 카드</span></div>' +
               '</div>';
             },
             skelCss: [
-              '.page{padding:3.8em 3.8em 3.4em;justify-content:space-between}',
-              '.mark{display:block;height:.6em;font-size:14em;line-height:.72;letter-spacing:-.05em;color:var(--accent);font-weight:900}',
-              '.quote{font-size:4.05em;line-height:1.32;letter-spacing:-.04em;font-weight:800}',
-              '.hl{color:var(--accent-dark)}',
-              '.foot{display:flex;align-items:center;gap:1em;font-size:1.55em;color:var(--muted);font-weight:600}',
+              '.page{padding:3.8em 3.8em 3.4em}',
+              '.orb{position:absolute;right:-6em;bottom:-7em;width:24em;height:24em;border-radius:50%;background:var(--accent-3);opacity:.14}',
+              '.top,.mid,.foot{position:relative}',
+              '.badge{display:inline-block;padding:.32em .85em;border-radius:99em;background:var(--soft-2);color:var(--accent-2-text);font-weight:800;font-size:1.5em}',
+              '.mid{flex:1;display:flex;flex-direction:column;justify-content:center}',
+              '.mark{display:block;height:.5em;font-size:11em;line-height:.62;letter-spacing:-.05em;color:var(--accent-2);font-weight:900;margin-left:-.04em}',
+              '.quote{font-size:3.9em;line-height:1.3;letter-spacing:-.04em;font-weight:800;margin-top:.32em}',
+              '.hl{color:var(--accent-dark);background:linear-gradient(transparent 74%,var(--soft) 74%);padding:0 .05em}',
+              '.foot{display:flex;align-items:center;gap:1em;font-size:1.5em;color:var(--muted);font-weight:600}',
               '.foot i{width:3.4em;height:.1em;background:var(--accent)}'
             ].join('\n'),
             skelHtml: '' +
-              '<span class="mark">“</span>' +
-              '<p class="quote">지출을 줄이는<br>가장 빠른 방법은<br><span class="hl">세는 것</span>입니다.</p>' +
+              '<span class="orb"></span>' +
+              '<div class="top"><span class="badge">오늘의 한 줄</span></div>' +
+              '<div class="mid"><span class="mark">“</span><p class="quote">지출을 줄이는<br>가장 빠른 방법은<br><span class="hl">세는 것</span>입니다.</p></div>' +
               '<div class="foot"><i></i><span>한 줄 핵심 · 저장용 카드</span></div>'
           })
         ];
@@ -1922,28 +2353,29 @@
             id: 'ppt-cover', cat: 'ppt', name: '표지 슬라이드', ratio: '16:9', ratioCss: '16 / 9', ratioClass: 'pv-16-9',
             size: '1920 × 1080 px', modalW: 580, maxW: 1600,
             situation: '보고·기획서 첫 장, 발표 표지',
-            specs: ['16:9', '왼쪽 포인트 패널', '제목 80px', '팀·날짜 한 줄'],
+            specs: ['16:9', '3색 포인트 패널', '제목 100px', '팀·날짜 한 줄'],
             structure: [
-              '왼쪽 31%: 포인트 컬러 세로 패널(작은 원 장식 1개)',
-              '오른쪽: 배지 → 큰 제목 1줄 → 부제 1줄',
+              '왼쪽 33%: 주 포인트 세로 패널 + 아래 보조 포인트 블록 + 제3 포인트 링·점 장식',
+              '오른쪽: 보조 포인트 배지 → 큰 제목 1줄 → 제3 포인트 짧은 막대 → 부제 1줄',
               '아래: 왼쪽 팀·담당 / 오른쪽 날짜'
             ],
             space: '바깥 여백 64px, 오른쪽 영역 왼쪽 여백 72px',
-            typo: '제목 80px / 800, 부제 24px / 500, 팀·날짜 17px / 600',
-            keyPoint: '제목은 14자 이내 한 줄. 왼쪽 색면과 오른쪽 여백의 대비로 첫인상을 만든다',
+            typo: '제목 100px / 800, 부제 29px / 500, 팀·날짜 20px / 600',
+            keyPoint: '제목은 14자 이내 한 줄. 왼쪽 3색 패널과 오른쪽 여백의 대비로 첫인상을 만든다',
             guide: {
               title: '제목 8~14자(1줄), 부제 18~30자',
               body: '팀명·날짜 각 1줄',
-              tips: ['제목이 두 줄이 되면 부제를 빼고 제목을 줄인다', '포인트 패널에는 글자를 넣지 않고 장식 원 하나만 둔다', '팀명·날짜는 옅은 보조 글자색으로 작게'],
+              tips: ['제목이 두 줄이 되면 부제를 빼고 제목을 줄인다', '왼쪽 패널은 주 포인트 면 + 보조 포인트 블록, 링·점 장식은 제3 포인트로 나눠 칠한다', '팀명·날짜는 옅은 보조 글자색으로 작게'],
               ideas: ['표지 번호(01)만 바꿔 목차·섹션 구분 슬라이드로 재사용', '패널 색을 바꿔 분기별 보고서 표지로 구분']
             },
             preview: function () {
               return '' +
               '<div class="pv-inner pv-pptcover">' +
-                '<span class="pv-pptcover-panel"></span>' +
+                '<div class="pv-pptcover-panel"><span class="pv-pptcover-orb"></span><span class="pv-pptcover-orb2"></span><span class="pv-pptcover-block"></span></div>' +
                 '<div class="pv-pptcover-body">' +
                   '<span class="pv-badge pv-badge-accent">2027 상반기 · BDS 기획전</span>' +
                   '<h4 class="pv-pptcover-title">캠페인 성과 보고</h4>' +
+                  '<span class="pv-pptcover-bar"></span>' +
                   '<p class="pv-pptcover-sub">B world · 돔스 팝업 · 멤플러스 운영 결과</p>' +
                 '</div>' +
                 '<div class="pv-pptcover-foot"><span>리노컴즈 BDS 기획팀</span><span>2027. 01. 15</span></div>' +
@@ -1951,17 +2383,20 @@
             },
             skelCss: [
               '.page{justify-content:center}',
-              '.panel{position:absolute;left:0;top:0;bottom:0;width:31%;background:var(--accent)}',
-              '.panel::after{content:"";position:absolute;left:22%;bottom:12%;width:38%;aspect-ratio:1;border-radius:50%;background:var(--accent-on);opacity:.16}',
-              '.body{position:relative;margin-left:31%;padding:0 4.5em}',
-              '.badge{display:inline-block;padding:.3em .8em;border-radius:99em;background:var(--accent);color:var(--accent-on);font-weight:800;font-size:1.02em}',
-              'h1{font-size:5em;line-height:1.14;letter-spacing:-.04em;margin:.4em 0 .32em}',
+              '.panel{position:absolute;left:0;top:0;bottom:0;width:33%;background:var(--accent);overflow:hidden}',
+              '.block{position:absolute;left:0;right:0;bottom:0;height:24%;background:var(--accent-2)}',
+              '.orb{position:absolute;left:16%;top:15%;width:9em;height:9em;border-radius:50%;border:1.5em solid var(--accent-3)}',
+              '.orb2{position:absolute;left:58%;top:58%;width:3.2em;height:3.2em;border-radius:50%;background:var(--accent-3);opacity:.85}',
+              '.body{position:relative;margin-left:33%;padding:0 4.5em}',
+              '.badge{display:inline-block;padding:.3em .8em;border-radius:99em;background:var(--accent-2);color:var(--accent-2-on);font-weight:800;font-size:1.02em}',
+              'h1{font-size:5.2em;line-height:1.12;letter-spacing:-.04em;margin:.38em 0 .3em}',
+              '.bar{display:block;width:3.2em;height:.3em;border-radius:99em;background:var(--accent-3);margin-bottom:.85em}',
               '.sub{color:var(--muted);font-size:1.5em;line-height:1.5}',
-              '.foot{position:absolute;left:35.5%;right:4.5em;bottom:2.4em;display:flex;justify-content:space-between;color:var(--muted);font-weight:600;font-size:1.05em}'
+              '.foot{position:absolute;left:33%;right:4.5em;bottom:2.4em;display:flex;justify-content:space-between;padding-left:4.5em;color:var(--muted);font-weight:600;font-size:1.05em}'
             ].join('\n'),
             skelHtml: '' +
-              '<span class="panel"></span>' +
-              '<div class="body"><span class="badge">2027 상반기 · BDS 기획전</span><h1>캠페인 성과 보고</h1><p class="sub">B world · 돔스 팝업 · 멤플러스 운영 결과</p></div>' +
+              '<div class="panel"><span class="orb"></span><span class="orb2"></span><span class="block"></span></div>' +
+              '<div class="body"><span class="badge">2027 상반기 · BDS 기획전</span><h1>캠페인 성과 보고</h1><span class="bar"></span><p class="sub">B world · 돔스 팝업 · 멤플러스 운영 결과</p></div>' +
               '<div class="foot"><span>리노컴즈 BDS 기획팀</span><span>2027. 01. 15</span></div>'
           }),
           T({
@@ -1970,31 +2405,31 @@
             situation: '임원 보고 1페이지 요약, 월간 실적 3가지',
             specs: ['16:9', '3열 카드', '강조 카드 1개', '숫자 + 한 줄'],
             structure: [
-              '상단: 작은 배지 + 한 줄 제목 / 오른쪽 기준 시점',
-              '가운데: 3장 카드 가로 배치. 카드 = 번호 → 항목명 → 큰 숫자 → 한 줄 설명',
-              '가운데 카드 1장만 포인트 컬러 면으로 반전',
+              '상단: 작은 배지 + 왼쪽 색 막대가 붙은 한 줄 제목 / 오른쪽 기준 시점',
+              '가운데: 3장 카드 가로 배치. 카드 = 번호 → 항목명 → 큰 숫자 → 한 줄 설명 → 진행 막대',
+              '가운데 카드 1장만 주 포인트 면으로 반전, 3번 카드는 제3 포인트로 숫자·막대 강조',
               '하단: 한 줄 결론 요약 + 팀명·페이지'
             ],
             space: '바깥 여백 64px, 카드 사이 20px, 카드 안쪽 28px',
-            typo: '제목 50px / 800, 카드 항목명 22px, 숫자 54px / 900, 설명 17px',
+            typo: '제목 50px / 800, 카드 항목명 22px, 숫자 66px / 900, 설명 17px',
             keyPoint: '카드는 3장이 딱 좋다. 숫자는 3개 이하, 설명은 한 줄로 끊는다',
             guide: {
               title: '제목 10~20자(1줄)',
               body: '카드 항목명 2~5자 · 숫자 1개 · 설명 10~18자, 결론 20~30자',
-              tips: ['가장 보여 주고 싶은 지표를 가운데 포인트 카드에 둔다', '카드마다 숫자는 한 가지 단위만 쓴다', '맨 아래 한 줄 결론은 제목의 답이 되게 쓴다'],
+              tips: ['가장 보여 주고 싶은 지표를 가운데 주 포인트 카드에 둔다', '카드마다 위쪽 색 막대와 숫자 색을 주 포인트·보조 포인트·제3 포인트로 나눈다', '맨 아래 한 줄 결론은 제목의 답이 되게 쓴다'],
               ideas: ['3단을 "현황·원인·대응"으로 바꾸면 기획 보고 슬라이드', '숫자 대신 아이콘·체크를 넣어 액션 아이템 3개로 응용']
             },
             preview: function () {
               return '' +
               '<div class="pv-inner pv-ppt3">' +
                 '<div class="pv-slide-head">' +
-                  '<div><span class="pv-badge pv-badge-accent">MONTHLY</span><h4 style="margin-top:.22em">이번 달, 이렇게 됐습니다</h4></div>' +
+                  '<div><span class="pv-badge pv-badge-accent">MONTHLY</span><h4 class="pv-title-bar" style="margin-top:.24em">이번 달, 이렇게 됐습니다</h4></div>' +
                   '<span class="pv-dotline">2027. 01</span>' +
                 '</div>' +
                 '<div class="pv-ppt3-grid">' +
-                  '<div class="pv-ppt3-card"><span class="pv-ppt3-num">01</span><b>매출</b><strong>+18%</strong><p>전월 대비 증가 · 목표 92%</p></div>' +
-                  '<div class="pv-ppt3-card pv-ppt3-hot"><span class="pv-ppt3-num">02</span><b>비용</b><strong>−6%</strong><p>광고비 절감 · 예산 88%</p></div>' +
-                  '<div class="pv-ppt3-card"><span class="pv-ppt3-num">03</span><b>고객</b><strong>4.6점</strong><p>만족도 상승 · 응답 412건</p></div>' +
+                  '<div class="pv-ppt3-card"><span class="pv-ppt3-num">01</span><b>매출</b><strong>+18%</strong><p>전월 대비 증가 · 목표 92%</p><span class="pv-ppt3-bar"><i style="width:92%"></i></span></div>' +
+                  '<div class="pv-ppt3-card pv-ppt3-hot"><span class="pv-ppt3-num">02</span><b>비용</b><strong>−6%</strong><p>광고비 절감 · 예산 88%</p><span class="pv-ppt3-bar"><i style="width:88%"></i></span></div>' +
+                  '<div class="pv-ppt3-card"><span class="pv-ppt3-num">03</span><b>고객</b><strong>4.6점</strong><p>만족도 상승 · 응답 412건</p><span class="pv-ppt3-bar"><i style="width:78%"></i></span></div>' +
                 '</div>' +
                 '<div class="pv-slide-foot"><span>요약 — 매출은 오르고 비용은 줄었습니다</span><span>리노컴즈</span></div>' +
               '</div>';
@@ -2002,26 +2437,37 @@
             skelCss: [
               '.page{padding:3.2em 4em 2.4em}',
               '.head{display:flex;justify-content:space-between;align-items:flex-start;gap:1em;margin-bottom:1.4em}',
-              '.badge{display:inline-block;padding:.3em .8em;border-radius:99em;background:var(--accent);color:var(--accent-on);font-weight:800;font-size:1.02em}',
-              'h1{font-size:3.1em;line-height:1.2;letter-spacing:-.04em;margin-top:.22em}',
+              '.badge{display:inline-block;padding:.3em .8em;border-radius:99em;background:var(--accent-2);color:var(--accent-2-on);font-weight:800;font-size:1.02em}',
+              'h1{position:relative;padding-left:.5em;font-size:3.1em;line-height:1.2;letter-spacing:-.04em;margin-top:.22em}',
+              'h1::before{content:"";position:absolute;left:0;top:.16em;bottom:.16em;width:.26em;border-radius:99em;background:var(--accent-2)}',
               '.date{color:var(--muted);font-weight:700;font-size:.98em}',
               '.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3em;flex:1;min-height:0}',
-              '.card{display:flex;flex-direction:column;padding:1.7em 1.7em 1.5em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface);min-width:0}',
-              '.card.hot{background:var(--accent);color:var(--accent-on);border-color:var(--accent)}',
-              '.num{font-size:1.05em;font-weight:800;letter-spacing:.08em;color:var(--accent-dark)}',
-              '.hot .num{color:var(--accent-on);opacity:.86}',
-              '.card b{font-size:1.45em;font-weight:700;margin-top:.65em}',
-              '.card strong{font-size:3.4em;font-weight:900;letter-spacing:-.04em;line-height:1.15;margin:.1em 0 .22em}',
-              '.card p{font-size:1.12em;line-height:1.45;color:var(--muted)}',
-              '.hot p{color:var(--accent-on);opacity:.86}',
+              '.card{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:1.9em 1.8em 1.7em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface);min-width:0}',
+              '.card::before{content:"";position:absolute;left:0;top:0;right:0;height:.42em;background:var(--accent)}',
+              '.card:nth-child(3)::before{background:var(--accent-3)}',
+              '.card.hot{background:var(--accent);color:var(--accent-on);border-color:transparent}',
+              '.card.hot::before{background:var(--accent-2)}',
+              '.num{font-size:1.1em;font-weight:800;letter-spacing:.08em;color:var(--accent-2-text)}',
+              '.card:nth-child(3) .num{color:var(--accent-3-text)}',
+              '.hot .num{color:var(--accent-on);opacity:.9}',
+              '.card b{font-size:1.55em;font-weight:700;margin-top:.6em}',
+              '.card strong{font-size:4.1em;font-weight:900;letter-spacing:-.04em;line-height:1.12;margin:.12em 0 .22em;color:var(--accent-dark)}',
+              '.card:nth-child(3) strong{color:var(--accent-3-text)}',
+              '.card p{font-size:1.15em;line-height:1.45;color:var(--muted);margin-top:auto}',
+              '.hot p{color:var(--accent-on);opacity:.9}',
+              '.card .bar{display:block;height:.42em;border-radius:99em;background:var(--soft);overflow:hidden;margin-top:.8em}',
+              '.card .bar i{display:block;height:100%;border-radius:99em;background:var(--accent)}',
+              '.card:nth-child(3) .bar i{background:var(--accent-3)}',
+              '.hot .bar{background:rgba(255,255,255,.24)}',
+              '.hot .bar i{background:var(--accent-on)}',
               '.foot{display:flex;justify-content:space-between;margin-top:1.4em;font-size:1.02em;color:var(--muted);font-weight:600}'
             ].join('\n'),
             skelHtml: '' +
               '<div class="head"><div><span class="badge">MONTHLY</span><h1>이번 달, 이렇게 됐습니다</h1></div><span class="date">2027. 01</span></div>' +
               '<div class="grid">' +
-                '<div class="card"><span class="num">01</span><b>매출</b><strong>+18%</strong><p>전월 대비 증가 · 목표 92%</p></div>' +
-                '<div class="card hot"><span class="num">02</span><b>비용</b><strong>−6%</strong><p>광고비 절감 · 예산 88%</p></div>' +
-                '<div class="card"><span class="num">03</span><b>고객</b><strong>4.6점</strong><p>만족도 상승 · 응답 412건</p></div>' +
+                '<div class="card"><span class="num">01</span><b>매출</b><strong>+18%</strong><p>전월 대비 증가 · 목표 92%</p><span class="bar"><i style="width:92%"></i></span></div>' +
+                '<div class="card hot"><span class="num">02</span><b>비용</b><strong>−6%</strong><p>광고비 절감 · 예산 88%</p><span class="bar"><i style="width:88%"></i></span></div>' +
+                '<div class="card"><span class="num">03</span><b>고객</b><strong>4.6점</strong><p>만족도 상승 · 응답 412건</p><span class="bar"><i style="width:78%"></i></span></div>' +
               '</div>' +
               '<div class="foot"><span>요약 — 매출은 오르고 비용은 줄었습니다</span><span>리노컴즈</span></div>'
           }),
@@ -2031,24 +2477,24 @@
             situation: '후보·플랜·업체 3~4개를 항목별로 비교, 선택 근거 제시',
             specs: ['16:9', '4열 표', '추천 열 강조', '◎○△ 기호'],
             structure: [
-              '상단: 제목 + 범례(◎ 우수 · ○ 보통 · △ 부족)',
-              '본문: 왼쪽 첫 열 = 비교 항목, 그다음 3~4개 후보 열. 머리글은 옅은 포인트 배경',
-              '추천하는 후보 열 1개만 머리글을 포인트 컬러 면으로, 본문 칸은 옅은 포인트 배경으로 강조',
+              '상단: 왼쪽 색 막대가 붙은 제목 + 범례(◎ 우수 · ○ 보통 · △ 부족)',
+              '본문: 왼쪽 첫 열 = 비교 항목, 그다음 3~4개 후보 열. 머리글은 보조 톤 박스(surface-2)',
+              '추천하는 후보 열 1개만 머리글을 주 포인트 면으로, 본문 칸은 보조 포인트 틴트(soft2)로 강조',
               '하단: 한 줄 결론 + 페이지 번호'
             ],
-            space: '바깥 여백 64px, 표 칸 안쪽 14px 16px, 행 높이 52px',
+            space: '바깥 여백 64px, 표 칸 안쪽 14px 16px, 행 높이 56px',
             typo: '제목 50px / 800, 표 21px, 머리글 800, 결론 17px',
             keyPoint: '비교 항목은 4개 이하, 추천 열은 하나만 강조해 결론을 표 안에 보여 준다',
             guide: {
               title: '제목 10~18자',
               body: '항목 4개 이하 · 후보 3~4개 · 칸 글자 6~12자',
-              tips: ['점수는 ◎○△ 같은 기호나 짧은 단어로 통일해 빠르게 비교되게 한다', '추천 열의 배경·머리글만 포인트 컬러로 칠한다', '숫자(비용)는 오른쪽 정렬에 단위를 붙인다'],
+              tips: ['점수는 ◎○△ 같은 기호나 짧은 단어로 통일해 빠르게 비교되게 한다', '추천 열의 머리글은 주 포인트 면, 본문 칸은 보조 포인트 틴트로 칠한다', '숫자(비용)는 오른쪽 정렬에 단위를 붙인다'],
               ideas: ['항목을 "가격·기간·지원 범위·취소 수수료"로 두면 서비스 비교표', '마지막에 총점 행을 추가해 선택의 이유를 숫자로 마무리']
             },
             preview: function () {
               return '' +
               '<div class="pv-inner pv-pttmx">' +
-                '<div class="pv-slide-head"><h4>도구 비교 매트릭스</h4><span class="pv-dotline">◎ 우수 · ○ 보통 · △ 부족</span></div>' +
+                '<div class="pv-slide-head"><h4 class="pv-title-bar">도구 비교 매트릭스</h4><span class="pv-dotline">◎ 우수 · ○ 보통 · △ 부족</span></div>' +
                 '<table class="pv-mx">' +
                   '<thead><tr><th>구분</th><th>플랜 A</th><th class="pv-mx-hl">플랜 B</th><th>플랜 C</th></tr></thead>' +
                   '<tbody>' +
@@ -2064,14 +2510,15 @@
             skelCss: [
               '.page{padding:3.2em 4em 2.4em}',
               '.head{display:flex;justify-content:space-between;align-items:flex-start;gap:1em;margin-bottom:1.4em}',
-              'h1{font-size:3.1em;line-height:1.2}',
+              'h1{position:relative;padding-left:.5em;font-size:3.1em;line-height:1.2}',
+              'h1::before{content:"";position:absolute;left:0;top:.16em;bottom:.16em;width:.26em;border-radius:99em;background:var(--accent-2)}',
               '.legend{color:var(--muted);font-weight:700;font-size:.98em}',
               'table{width:100%;flex:1;border-collapse:collapse;font-size:1.3em}',
-              'th,td{padding:.72em .9em;text-align:center;border-bottom:.07em solid var(--line)}',
-              'thead th{background:var(--soft);color:var(--accent-dark);font-weight:800}',
+              'th,td{padding:.78em .9em;text-align:center;border-bottom:.07em solid var(--line)}',
+              'thead th{background:var(--surface-2);color:var(--accent-dark);font-weight:800}',
               'th:first-child,td:first-child{text-align:left;color:var(--muted);width:26%}',
               'th.hl{background:var(--accent);color:var(--accent-on)}',
-              'td.hl{background:var(--soft);font-weight:800}',
+              'td.hl{background:var(--soft-2);color:var(--accent-2-text);font-weight:800}',
               '.foot{display:flex;justify-content:space-between;margin-top:1.4em;font-size:1.02em;color:var(--muted);font-weight:600}'
             ].join('\n'),
             skelHtml: '' +
@@ -2091,31 +2538,32 @@
             id: 'ppt-timeline', cat: 'ppt', name: '타임라인·로드맵', ratio: '16:9', ratioCss: '16 / 9', ratioClass: 'pv-16-9',
             size: '1920 × 1080 px', modalW: 580, maxW: 1600,
             situation: '분기·상반기 추진 일정, 4단계 프로젝트 로드맵',
-            specs: ['16:9', '가로 4단계', '시점·단계명·설명', '실선 1개'],
+            specs: ['16:9', '가로 4단계', '시점·단계명·설명', '노드 3색 순환'],
             structure: [
-              '상단: 제목 + [4단계] 배지',
-              '가운데: 가로 실선 위에 점 4개를 같은 간격으로 배치. 점 아래에 시점(굵게, 포인트 컬러) → 단계명 → 짧은 설명',
+              '상단: 왼쪽 색 막대가 붙은 제목 + [4단계] 배지',
+              '가운데: 가로 실선 위에 점 4개를 같은 간격으로 배치(주 포인트→보조 포인트→제3 포인트→주 포인트). 점 아래 카드 안에 시점(굵게, 같은 색) → 단계명 → 짧은 설명',
+              '카드는 최소 높이를 맞춰 네 장이 반듯하게 정렬',
               '하단: 담당·팀명 + 페이지 번호'
             ],
-            space: '바깥 여백 64px, 단계 사이 20px, 선과 글자 사이 20px',
+            space: '바깥 여백 64px, 단계 사이 20px, 선과 카드 사이 24px',
             typo: '제목 50px / 800, 시점 30px / 800, 단계명 26px, 설명 18px',
             keyPoint: '단계는 4개가 기준. 시점은 짧게(1월·1Q·D-30), 설명은 한 줄로',
             guide: {
               title: '제목 10~20자',
               body: '단계 3~4개 · 시점 2~5자 · 설명 8~16자',
-              tips: ['단계 수를 늘려야 하면 5개까지, 그 이상은 두 줄 타임라인으로 나눈다', '점과 선은 포인트 컬러 하나, 시점 글자도 같은 색으로 맞춘다', '현재 단계 점만 크게 또는 채워서 강조'],
-              ideas: ['1월~6월 대신 D-30·D-14·D-7·D-Day로 바꾸면 준비 일정표', '각 단계 아래에 담당자를 한 줄 추가하면 업무 분장 슬라이드']
+              tips: ['단계 수를 늘려야 하면 5개까지, 그 이상은 두 줄 타임라인으로 나눈다', '점·시점·카드 윗선은 주 포인트·보조 포인트·제3 포인트를 순서대로 돌려 쓴다', '현재 단계 점만 크게 또는 채워서 강조'],
+              ideas: ['1월~6월 대신 D-30·D-14·D-7·D-Day로 바꾸면 준비 일정표', '각 단계 카드 아래에 담당자를 한 줄 추가하면 업무 분장 슬라이드']
             },
             preview: function () {
               return '' +
               '<div class="pv-inner pv-pptline">' +
-                '<div class="pv-slide-head"><h4>2027 상반기 추진 로드맵</h4><span class="pv-badge pv-badge-accent">4단계</span></div>' +
+                '<div class="pv-slide-head"><h4 class="pv-title-bar">2027 상반기 추진 로드맵</h4><span class="pv-badge pv-badge-accent">4단계</span></div>' +
                 '<div class="pv-tl">' +
                   '<span class="pv-tl-line"></span>' +
-                  '<div class="pv-tl-node"><span class="pv-tl-dot"></span><b>1월</b><em>기획</em><p>요구사항 정리</p></div>' +
-                  '<div class="pv-tl-node"><span class="pv-tl-dot"></span><b>3월</b><em>실행</em><p>1차 오픈 · 운영</p></div>' +
-                  '<div class="pv-tl-node"><span class="pv-tl-dot"></span><b>5월</b><em>점검</em><p>성과 분석 · 보완</p></div>' +
-                  '<div class="pv-tl-node"><span class="pv-tl-dot"></span><b>6월</b><em>확산</em><p>최종 보고</p></div>' +
+                  '<div class="pv-tl-node"><span class="pv-tl-dot"></span><div class="pv-tl-card"><b>1월</b><em>기획</em><p>요구사항 정리</p></div></div>' +
+                  '<div class="pv-tl-node"><span class="pv-tl-dot"></span><div class="pv-tl-card"><b>3월</b><em>실행</em><p>1차 오픈 · 운영</p></div></div>' +
+                  '<div class="pv-tl-node"><span class="pv-tl-dot"></span><div class="pv-tl-card"><b>5월</b><em>점검</em><p>성과 분석 · 보완</p></div></div>' +
+                  '<div class="pv-tl-node"><span class="pv-tl-dot"></span><div class="pv-tl-card"><b>6월</b><em>확산</em><p>최종 보고</p></div></div>' +
                 '</div>' +
                 '<div class="pv-slide-foot"><span>담당 · BDS 기획팀</span><span>04</span></div>' +
               '</div>';
@@ -2123,24 +2571,31 @@
             skelCss: [
               '.page{padding:3.2em 4em 2.4em}',
               '.head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.4em}',
-              'h1{font-size:3.1em;line-height:1.2}',
-              '.badge{display:inline-block;padding:.3em .8em;border-radius:99em;background:var(--accent);color:var(--accent-on);font-weight:800;font-size:1.02em}',
+              'h1{position:relative;padding-left:.5em;font-size:3.1em;line-height:1.2}',
+              'h1::before{content:"";position:absolute;left:0;top:.16em;bottom:.16em;width:.26em;border-radius:99em;background:var(--accent-2)}',
+              '.badge{display:inline-block;padding:.3em .8em;border-radius:99em;background:var(--accent-2);color:var(--accent-2-on);font-weight:800;font-size:1.02em}',
               '.tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2em;flex:0 0 auto;margin:auto 0;padding-top:1.2em}',
               '.tl::before{content:"";position:absolute;left:4%;right:8%;top:2.35em;height:.16em;background:var(--line)}',
-              '.node{position:relative;padding-top:2.5em}',
-              '.dot{position:absolute;left:0;top:.58em;width:1.15em;height:1.15em;border-radius:50%;background:var(--accent);box-shadow:0 0 0 .32em var(--soft)}',
+              '.node{position:relative;display:flex;flex-direction:column;padding-top:2.5em}',
+              '.dot{position:absolute;left:.2em;top:.56em;width:1.25em;height:1.25em;border-radius:50%;background:var(--accent);box-shadow:0 0 0 .34em var(--soft)}',
+              '.node:nth-child(3) .dot{background:var(--accent-2);box-shadow:0 0 0 .34em var(--soft-2)}',
+              '.node:nth-child(4) .dot{background:var(--accent-3);box-shadow:0 0 0 .34em var(--soft)}',
+              '.node:nth-child(5) .dot{background:var(--accent);box-shadow:0 0 0 .34em var(--soft-2)}',
+              '.card{flex:1;display:flex;flex-direction:column;padding:1.2em 1.3em 1.3em;min-height:10.5em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface)}',
               '.node b{display:block;color:var(--accent-dark);font-size:1.9em;font-weight:800;line-height:1.2}',
-              '.node em{display:block;font-style:normal;font-size:1.6em;font-weight:800;margin-top:.12em}',
-              '.node p{margin-top:.4em;font-size:1.15em;color:var(--muted);line-height:1.45}',
+              '.node:nth-child(3) b{color:var(--accent-2-text)}',
+              '.node:nth-child(4) b{color:var(--accent-3-text)}',
+              '.node em{display:block;font-style:normal;font-size:1.6em;font-weight:800;margin-top:.14em}',
+              '.node p{margin-top:.45em;font-size:1.15em;color:var(--muted);line-height:1.45}',
               '.foot{display:flex;justify-content:space-between;margin-top:1.4em;font-size:1.02em;color:var(--muted);font-weight:600}'
             ].join('\n'),
             skelHtml: '' +
               '<div class="head"><h1>2027 상반기 추진 로드맵</h1><span class="badge">4단계</span></div>' +
               '<div class="tl">' +
-                '<div class="node"><span class="dot"></span><b>1월</b><em>기획</em><p>요구사항 정리</p></div>' +
-                '<div class="node"><span class="dot"></span><b>3월</b><em>실행</em><p>1차 오픈 · 운영</p></div>' +
-                '<div class="node"><span class="dot"></span><b>5월</b><em>점검</em><p>성과 분석 · 보완</p></div>' +
-                '<div class="node"><span class="dot"></span><b>6월</b><em>확산</em><p>최종 보고</p></div>' +
+                '<div class="node"><span class="dot"></span><div class="card"><b>1월</b><em>기획</em><p>요구사항 정리</p></div></div>' +
+                '<div class="node"><span class="dot"></span><div class="card"><b>3월</b><em>실행</em><p>1차 오픈 · 운영</p></div></div>' +
+                '<div class="node"><span class="dot"></span><div class="card"><b>5월</b><em>점검</em><p>성과 분석 · 보완</p></div></div>' +
+                '<div class="node"><span class="dot"></span><div class="card"><b>6월</b><em>확산</em><p>최종 보고</p></div></div>' +
               '</div>' +
               '<div class="foot"><span>담당 · BDS 기획팀</span><span>04</span></div>'
           })
@@ -2153,9 +2608,9 @@
             situation: '월간 운영 현황을 첫 화면에서 결론부터 보여 줄 때',
             specs: ['16:10', 'KPI 4칸', '추이 차트 1개', '증감률 표시'],
             structure: [
-              '상단: 대시보드 제목 + 기준 기간 · 오른쪽 기간 배지',
-              '바로 아래: KPI 카드 4칸(라벨 → 큰 숫자 → 전기 대비 증감률)',
-              '아래: 카드 안에 추이 차트(영역 + 라인 + 점) 하나. 제목과 단위를 작게 표기'
+              '상단: 대시보드 제목 + 기준 기간 · 오른쪽 보조 포인트 배지',
+              '바로 아래: KPI 카드 4칸(라벨 앞 색 점 → 큰 숫자(주·보조·제3 포인트 순환) → 전기 대비 증감률)',
+              '아래: 카드 안에 추이 차트(주 포인트 실선 올해 + 보조 포인트 점선 작년, 면·점·범례 포함)'
             ],
             space: '바깥 여백 40px, 카드 사이 16px, 카드 안쪽 18px',
             typo: '제목 31px / 800, KPI 숫자 34px / 800, 라벨 16px / 700',
@@ -2163,7 +2618,7 @@
             guide: {
               title: '대시보드 제목 8~16자, KPI 라벨 3~7자',
               body: 'KPI 숫자 4개 + 증감률, 차트 1개(6~12개 구간)',
-              tips: ['첫 화면에 가장 중요한 지표 4개만 둔다', '숫자 옆에 반드시 전기 대비·목표 대비(%)를 작게 붙인다', '차트는 추이 하나만, 격자선은 옅게 두고 라인은 포인트 컬러로'],
+              tips: ['첫 화면에 가장 중요한 지표 4개만 둔다', '숫자 옆에 반드시 전기 대비·목표 대비(%)를 작게 붙인다', '차트는 현재 추이(주 포인트 실선)와 전년(보조 포인트 점선)을 겹쳐 보여 준다'],
               ideas: ['딸깍 엑셀 대시보드의 파일을 올려 만든 실제 데이터로 이 구조를 그대로 채우기', 'KPI 4칸을 모바일에서 2×2로 바꾸면 세로형 보고서']
             },
             preview: function () {
@@ -2180,15 +2635,17 @@
                   '<div class="pv-kpi"><span>반품률</span><strong>2.1%</strong><em class="pv-down">▼ 0.4%</em></div>' +
                 '</div>' +
                 '<div class="pv-chart-card">' +
-                  '<div class="pv-chart-title"><b>최근 6개월 매출 추이</b><span>단위 · 백만 원</span></div>' +
+                  '<div class="pv-chart-title"><b>최근 6개월 매출 추이</b><span class="pv-chart-legend"><i class="pv-lg-a"></i>올해<i class="pv-lg-b"></i>작년</span></div>' +
                   '<svg viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true">' +
                     '<line x1="0" y1="40" x2="600" y2="40" class="pv-gridline"></line>' +
                     '<line x1="0" y1="85" x2="600" y2="85" class="pv-gridline"></line>' +
                     '<line x1="0" y1="130" x2="600" y2="130" class="pv-gridline"></line>' +
                     '<path d="M0 130 L100 112 L200 118 L300 82 L400 66 L500 44 L600 28 L600 160 L0 160 Z" class="pv-area"></path>' +
+                    '<path d="M0 144 L100 134 L200 130 L300 112 L400 100 L500 84 L600 68" class="pv-line2"></path>' +
                     '<path d="M0 130 L100 112 L200 118 L300 82 L400 66 L500 44 L600 28" class="pv-line"></path>' +
                     '<circle cx="500" cy="44" r="4.5" class="pv-pt"></circle>' +
                     '<circle cx="600" cy="28" r="4.5" class="pv-pt"></circle>' +
+                    '<circle cx="600" cy="68" r="4" class="pv-pt2"></circle>' +
                   '</svg>' +
                 '</div>' +
               '</div>';
@@ -2198,22 +2655,34 @@
               '.head{display:flex;justify-content:space-between;align-items:flex-start;gap:1em}',
               'h1{font-size:1.95em;letter-spacing:-.03em;line-height:1.25;margin-bottom:.1em}',
               '.date{color:var(--muted);font-weight:700;font-size:.98em}',
-              '.badge{display:inline-block;padding:.3em .8em;border-radius:99em;background:var(--accent);color:var(--accent-on);font-weight:800;font-size:1.02em}',
+              '.badge{display:inline-block;padding:.3em .8em;border-radius:99em;background:var(--accent-2);color:var(--accent-2-on);font-weight:800;font-size:1.02em}',
               '.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1em}',
               '.kpi{display:flex;flex-direction:column;padding:1.05em 1.1em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface)}',
-              '.kpi span{font-size:1em;color:var(--muted);font-weight:700}',
-              '.kpi strong{font-size:2.1em;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin:.08em 0 .04em}',
+              '.kpi span{display:flex;align-items:center;gap:.4em;font-size:1em;color:var(--muted);font-weight:700}',
+              '.kpi span::before{content:"";flex:none;width:.52em;height:.52em;border-radius:50%;background:var(--accent)}',
+              '.kpi:nth-child(2) span::before{background:var(--accent-2)}',
+              '.kpi:nth-child(3) span::before{background:var(--accent-3)}',
+              '.kpi:nth-child(4) span::before{background:var(--muted)}',
+              '.kpi strong{font-size:2.1em;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin:.08em 0 .04em;color:var(--accent-dark)}',
+              '.kpi:nth-child(2) strong{color:var(--accent-2-text)}',
+              '.kpi:nth-child(3) strong{color:var(--accent-3-text)}',
+              '.kpi:nth-child(4) strong{color:var(--ink)}',
               '.kpi em{font-style:normal;font-size:.94em;font-weight:800;color:var(--accent-dark)}',
               '.kpi em.down{color:var(--muted)}',
               '.chart{flex:1;display:flex;flex-direction:column;padding:1.1em 1.3em .9em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface);min-height:0}',
               '.chart-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.5em}',
               '.chart-title b{font-size:1.08em;font-weight:800}',
-              '.chart-title span{font-size:.92em;color:var(--muted)}',
+              '.legend{display:inline-flex;align-items:center;gap:.35em;font-size:.92em;color:var(--muted);font-weight:700}',
+              '.legend i{width:.62em;height:.62em;border-radius:50%;margin-left:.55em}',
+              '.legend i:first-child{margin-left:0}',
+              '.a{background:var(--accent)}.b{background:var(--accent-2)}',
               'svg{flex:1;width:100%;height:100%;min-height:0}',
               '.gridline{stroke:var(--line);stroke-width:1.2}',
-              '.area{fill:var(--accent);opacity:.16}',
+              '.area{fill:var(--accent);opacity:.15}',
               '.line{fill:none;stroke:var(--accent);stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}',
-              '.pt{fill:var(--accent);stroke:var(--bg);stroke-width:2}'
+              '.line2{fill:none;stroke:var(--accent-2);stroke-width:2.6;stroke-dasharray:7 6;stroke-linejoin:round;stroke-linecap:round;opacity:.9}',
+              '.pt{fill:var(--accent);stroke:var(--bg);stroke-width:2}',
+              '.pt2{fill:var(--accent-2);stroke:var(--bg);stroke-width:2}'
             ].join('\n'),
             skelHtml: '' +
               '<div class="head"><div><h1>월간 운영 대시보드</h1><span class="date">2027.01 · 일별 매출 기준</span></div><span class="badge">이번 달</span></div>' +
@@ -2224,15 +2693,17 @@
                 '<div class="kpi"><span>반품률</span><strong>2.1%</strong><em class="down">▼ 0.4%</em></div>' +
               '</div>' +
               '<div class="chart">' +
-                '<div class="chart-title"><b>최근 6개월 매출 추이</b><span>단위 · 백만 원</span></div>' +
+                '<div class="chart-title"><b>최근 6개월 매출 추이</b><span class="legend"><i class="a"></i>올해<i class="b"></i>작년</span></div>' +
                 '<svg viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true">' +
                   '<line x1="0" y1="40" x2="600" y2="40" class="gridline"></line>' +
                   '<line x1="0" y1="85" x2="600" y2="85" class="gridline"></line>' +
                   '<line x1="0" y1="130" x2="600" y2="130" class="gridline"></line>' +
                   '<path d="M0 130 L100 112 L200 118 L300 82 L400 66 L500 44 L600 28 L600 160 L0 160 Z" class="area"></path>' +
+                  '<path d="M0 144 L100 134 L200 130 L300 112 L400 100 L500 84 L600 68" class="line2"></path>' +
                   '<path d="M0 130 L100 112 L200 118 L300 82 L400 66 L500 44 L600 28" class="line"></path>' +
                   '<circle cx="500" cy="44" r="4.5" class="pt"></circle>' +
                   '<circle cx="600" cy="28" r="4.5" class="pt"></circle>' +
+                  '<circle cx="600" cy="68" r="4" class="pt2"></circle>' +
                 '</svg>' +
               '</div>'
           }),
@@ -2242,10 +2713,10 @@
             situation: '채널별·항목별 성과를 요약 카드와 표로 함께 볼 때',
             specs: ['16:10', '왼쪽 요약 카드', '도넛 차트', '4열 상세 표'],
             structure: [
-              '상단: 제목 + 기준 기간 · 오른쪽 기간 배지',
-              '본문 왼쪽(약 36%): 요약 카드 — 전체 달성률 도넛 + 범례(항목·비중) 3줄',
+              '상단: 제목 + 기준 기간 · 오른쪽 보조 포인트 틴트 기간 배지',
+              '본문 왼쪽(약 36%): 요약 카드 — 전체 달성률 도넛(주 포인트) + 범례 3줄(주 포인트·보조 포인트·제3 포인트)',
               '본문 오른쪽: 상세 표 — 항목 / 실적 / 목표 / 달성률(상태 배지)',
-              '달성률 배지는 높음=포인트 면, 보통=옅은 포인트, 낮음=테두리만'
+              '달성률 배지는 높음=주 포인트 면, 보통=보조 포인트 틴트, 낮음=테두리만'
             ],
             space: '바깥 여백 40px, 카드 안쪽 18px, 표 행 높이 40px',
             typo: '제목 31px, 도넛 숫자 27px / 800, 표 16px, 배지 14px',
@@ -2292,20 +2763,20 @@
               '.head{display:flex;justify-content:space-between;align-items:flex-start;gap:1em}',
               'h1{font-size:1.95em;letter-spacing:-.03em;line-height:1.25;margin-bottom:.1em}',
               '.date{color:var(--muted);font-weight:700;font-size:.98em}',
-              '.badge{display:inline-block;padding:.3em .8em;border-radius:99em;background:var(--soft);color:var(--accent-dark);font-weight:800;font-size:1.02em}',
+              '.badge{display:inline-block;padding:.3em .8em;border-radius:99em;background:var(--soft-2);color:var(--accent-2-text);font-weight:800;font-size:1.02em}',
               '.body{display:grid;grid-template-columns:.72fr 1.28fr;gap:1em;flex:1;min-height:0}',
-              '.sum{display:flex;flex-direction:column;padding:1.1em 1.2em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface)}',
-              '.donut{position:relative;width:56%;margin:.5em auto .4em}',
+              '.sum{display:flex;flex-direction:column;justify-content:center;padding:1.1em 1.2em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface)}',
+              '.donut{position:relative;width:60%;margin:.5em auto .4em}',
               '.donut svg{width:100%;height:auto;transform:rotate(-90deg)}',
               '.donut circle{fill:none;stroke-width:5.2}',
               '.bg{stroke:var(--soft)}',
               '.val{stroke:var(--accent);stroke-dasharray:78 22;stroke-linecap:round}',
-              '.donut b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.7em;font-weight:800}',
+              '.donut b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.7em;font-weight:800;color:var(--accent-dark)}',
               '.legend{margin-top:.6em;display:grid;gap:.42em}',
               '.legend li{display:flex;align-items:center;gap:.5em;font-size:1em;color:var(--muted);font-weight:600}',
               '.legend i{width:.62em;height:.62em;border-radius:50%}',
               '.legend b{margin-left:auto;color:var(--ink);font-weight:800}',
-              '.a{background:var(--accent)}.b{background:var(--accent-2)}.c{background:var(--line)}',
+              '.a{background:var(--accent)}.b{background:var(--accent-2)}.c{background:var(--accent-3)}',
               '.tblwrap{min-width:0;padding:1em 1.2em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface);display:flex;flex-direction:column;justify-content:center}',
               'table{width:100%;border-collapse:collapse;font-size:1.02em}',
               'th{text-align:right;font-size:.9em;color:var(--muted);font-weight:700;padding:.5em;border-bottom:.08em solid var(--line)}',
@@ -2313,9 +2784,9 @@
               'td{padding:.66em .5em;border-bottom:.06em solid var(--line);font-weight:600;text-align:right;white-space:nowrap}',
               'td:first-child{text-align:left;font-weight:800}',
               'tr:last-child td{border-bottom:0}',
-              '.pill{display:inline-block;padding:.16em .62em;border-radius:99em;font-size:.9em;font-weight:800;background:var(--soft);color:var(--accent-dark)}',
+              '.pill{display:inline-block;padding:.16em .62em;border-radius:99em;font-size:.9em;font-weight:800;background:var(--soft-2);color:var(--accent-2-text)}',
               '.pill.ok{background:var(--accent);color:var(--accent-on)}',
-              '.pill.low{border:.07em solid var(--line);color:var(--muted)}'
+              '.pill.low{border:.07em solid var(--line);color:var(--muted);background:transparent}'
             ].join('\n'),
             skelHtml: '' +
               '<div class="head"><div><h1>채널별 성과 리포트</h1><span class="date">2027.01.01 ~ 01.31</span></div><span class="badge">월간</span></div>' +
@@ -2348,9 +2819,9 @@
             situation: '프로젝트·업무 진행률 보고, D-day 와 함께 보여 줄 때',
             specs: ['16:10', '반원 게이지 4개', '진행 막대 4줄', 'D-day 배지'],
             structure: [
-              '상단: 제목 + 기준일 · 오른쪽 D-day 배지',
-              '가운데: 반원 게이지 카드 4개(진행률 숫자 + 항목명)',
-              '아래: 가로 진행 막대 4줄(항목명 · 막대 · %)'
+              '상단: 제목 + 기준일 · 오른쪽 주 포인트 D-day 배지',
+              '가운데: 반원 게이지 카드 4개(진행률 숫자 + 항목명) — 주 포인트→보조 포인트→제3 포인트→주 포인트 순환',
+              '아래: 가로 진행 막대 4줄(항목명 · 막대 · %) — 게이지와 같은 색 순서'
             ],
             space: '바깥 여백 40px, 카드 사이 16px, 카드 안쪽 16px',
             typo: '제목 31px, 게이지 숫자 26px / 800, 항목명 15px / 700',
@@ -2358,7 +2829,7 @@
             guide: {
               title: '제목 8~16자, 항목명 3~6자',
               body: '게이지 4개 + 막대 4줄, D-day 1개',
-              tips: ['게이지 숫자와 막대 %는 같은 값으로 맞춘다', '100% 항목은 강조해도 좋지만 색은 하나만', '기준일과 D-day를 꼭 적어 언제 기준인지 알린다'],
+              tips: ['게이지 숫자와 막대 %는 같은 값으로 맞춘다', '게이지·막대 색 순서를 주 포인트→보조 포인트→제3 포인트로 통일한다', '기준일과 D-day를 꼭 적어 언제 기준인지 알린다'],
               ideas: ['항목을 "기획·디자인·개발·마케팅"으로 바꾸면 프로젝트 현황판', 'D-day 대신 "이번 주 마감 2건" 같은 요약 배지로 응용']
             },
             preview: function () {
@@ -2386,17 +2857,27 @@
               '.date{color:var(--muted);font-weight:700;font-size:.98em}',
               '.badge{display:inline-block;padding:.3em .8em;border-radius:99em;background:var(--accent);color:var(--accent-on);font-weight:800;font-size:1.02em}',
               '.gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1em}',
-              '.gauge{padding:.9em 1em .8em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface);text-align:center}',
+              '.gauge{padding:1.1em 1em .95em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface);text-align:center}',
               '.gauge svg{width:100%;height:auto}',
               '.g-bg{fill:none;stroke:var(--soft);stroke-width:9;stroke-linecap:round}',
               '.g-val{fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round}',
-              '.gauge strong{display:block;margin-top:-1.35em;font-size:1.6em;font-weight:800;letter-spacing:-.03em}',
+              '.gauge:nth-child(2) .g-bg{stroke:var(--soft-2)}',
+              '.gauge:nth-child(2) .g-val{stroke:var(--accent-2)}',
+              '.gauge:nth-child(3) .g-val{stroke:var(--accent-3)}',
+              '.gauge:nth-child(4) .g-bg{stroke:var(--soft-2)}',
+              '.gauge strong{display:block;margin-top:-1.35em;font-size:1.6em;font-weight:800;letter-spacing:-.03em;color:var(--accent-dark)}',
+              '.gauge:nth-child(2) strong{color:var(--accent-2-text)}',
+              '.gauge:nth-child(3) strong{color:var(--accent-3-text)}',
               '.gauge span{display:block;margin-top:.3em;font-size:.95em;color:var(--muted);font-weight:700}',
-              '.bars{display:grid;gap:.62em;padding:1em 1.2em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface)}',
+              '.bars{display:grid;gap:1.05em;padding:1.1em 1.4em;flex:1;min-height:0;align-content:center;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface)}',
               '.barrow{display:flex;align-items:center;gap:.8em;font-size:1em}',
               '.barrow span{flex:0 0 4.6em;color:var(--muted);font-weight:700}',
               '.barrow i{flex:1;height:.62em;border-radius:99em;background:var(--soft);overflow:hidden}',
               '.barrow b{display:block;height:100%;border-radius:99em;background:var(--accent)}',
+              '.barrow:nth-child(2) i{background:var(--soft-2)}',
+              '.barrow:nth-child(2) b{background:var(--accent-2)}',
+              '.barrow:nth-child(3) b{background:var(--accent-3)}',
+              '.barrow:nth-child(4) i{background:var(--soft-2)}',
               '.barrow em{flex:0 0 3.4em;text-align:right;font-style:normal;font-weight:800}'
             ].join('\n'),
             skelHtml: '' +
@@ -2423,10 +2904,10 @@
             situation: '서비스·앱 소개 첫 화면, 랜딩 페이지 상단',
             specs: ['16:10', '왼쪽 카피 + CTA 2개', '오른쪽 목업', '상단 내비'],
             structure: [
-              '상단: 로고 + 메뉴 3개 + [시작하기] 알약 버튼',
-              '본문 왼쪽: 배지 → 2줄 큰 헤드라인 → 1~2줄 설명 → 버튼 2개(포인트 버튼 1개 + 보조 버튼 1개)',
-              '본문 오른쪽: 제품 화면 목업(창 프레임 + 카드 하나)',
-              '강조는 포인트 컬러 한 곳(버튼·목업 카드)에만'
+              '상단: 로고(주 포인트 마크) + 메뉴 3개 + [시작하기] 알약 버튼(주 포인트)',
+              '본문 왼쪽: 보조 포인트 틴트 배지 → 2줄 큰 헤드라인(핵심 구절 주 포인트 + 형광 밑줄) → 1~2줄 설명 → 버튼 2개(주 포인트 버튼 1개 + 테두리 보조 버튼 1개)',
+              '본문 오른쪽: 목업 창(보조 포인트 틴트 바탕 + 신호등 점 3색 + 흰 카드)',
+              '목업 카드 안 막대 2개는 주 포인트·제3 포인트로 구분'
             ],
             space: '바깥 여백 좌우 42px, 내비 높이 64px, 본문 블록 간 18px',
             typo: '헤드라인 51px / 800, 설명 18px / 400, 버튼 16px / 800',
@@ -2443,8 +2924,8 @@
                 '<div class="pv-web-nav"><span class="pv-logo"><i></i>한끝</span><span class="pv-nav-links"><em>기능</em><em>요금</em><em>문의</em></span><span class="pv-nav-cta">시작하기</span></div>' +
                 '<div class="pv-webhero-body">' +
                   '<div class="pv-webhero-copy">' +
-                    '<span class="pv-badge pv-badge-accent">가계부 앱</span>' +
-                    '<h4>우리 집 돈 흐름,<br>한 화면에서 끝.</h4>' +
+                    '<span class="pv-badge">가계부 앱</span>' +
+                    '<h4>우리 집 돈 흐름,<br><span class="pv-hl">한 화면</span>에서 끝.</h4>' +
                     '<p>카드·계좌를 연결하면 고정지출부터<br>이번 달 남는 돈까지 자동으로 정리됩니다.</p>' +
                     '<div class="pv-webhero-btns"><span class="pv-btn pv-btn-accent">무료로 시작</span><span class="pv-btn">데모 보기</span></div>' +
                   '</div>' +
@@ -2465,24 +2946,29 @@
               '.links{display:flex;gap:1.2em;margin-left:auto;color:var(--muted);font-weight:600}',
               '.cta{display:inline-flex;align-items:center;padding:.4em .95em;border-radius:99em;background:var(--accent);color:var(--accent-on);font-weight:800;font-size:.95em}',
               '.body{display:grid;grid-template-columns:1.05fr .95fr;gap:2em;align-items:center;flex:1;padding:1.5em 2.6em 1.9em;min-height:0}',
-              '.badge{display:inline-block;padding:.3em .8em;border-radius:99em;background:var(--accent);color:var(--accent-on);font-weight:800;font-size:1.02em}',
+              '.badge{display:inline-block;padding:.3em .8em;border-radius:99em;background:var(--soft-2);color:var(--accent-2-text);font-weight:800;font-size:1.02em}',
               'h1{font-size:3.2em;line-height:1.16;letter-spacing:-.045em;margin:.36em 0 .4em}',
+              '.hl{color:var(--accent-dark);background:linear-gradient(transparent 74%,var(--soft) 74%);padding:0 .05em}',
               '.copy p{font-size:1.1em;line-height:1.6;color:var(--muted)}',
               '.btns{display:flex;gap:.6em;margin-top:1.05em}',
               '.btn{display:inline-flex;align-items:center;justify-content:center;padding:.58em 1.1em;border-radius:.55em;border:.08em solid var(--line);font-weight:800;font-size:1.02em}',
               '.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-on)}',
-              '.mock{width:100%;aspect-ratio:4/3;border-radius:.9em;background:var(--soft);border:.08em solid var(--line);padding:1em;display:flex;flex-direction:column;gap:.7em}',
-              '.dots{display:flex;gap:.32em}',
-              '.dots i{width:.5em;height:.5em;border-radius:50%;background:var(--line)}',
+              '.mock{width:100%;aspect-ratio:4/3;border-radius:.9em;background:var(--soft-2);border:.08em solid var(--line);padding:1em;display:flex;flex-direction:column;gap:.7em}',
+              '.dots{display:flex;gap:.34em}',
+              '.dots i{width:.52em;height:.52em;border-radius:50%;background:var(--line)}',
+              '.dots i:nth-child(1){background:var(--accent)}',
+              '.dots i:nth-child(2){background:var(--accent-2)}',
+              '.dots i:nth-child(3){background:var(--accent-3)}',
               '.mockcard{flex:1;background:var(--surface);border-radius:.6em;border:.06em solid var(--line);padding:.85em .95em;display:flex;flex-direction:column;gap:.45em}',
               '.mockcard span{font-size:.9em;color:var(--muted);font-weight:700}',
-              '.mockcard strong{font-size:1.75em;font-weight:800;letter-spacing:-.03em}',
-              '.mockcard i{display:block;height:.45em;border-radius:99em;background:var(--accent);opacity:.32}'
+              '.mockcard strong{font-size:1.75em;font-weight:800;letter-spacing:-.03em;color:var(--accent-dark)}',
+              '.mockcard i{display:block;height:.45em;border-radius:99em;background:var(--accent);opacity:.9}',
+              '.mockcard i:nth-of-type(2){background:var(--accent-3);opacity:.75}'
             ].join('\n'),
             skelHtml: '' +
               '<div class="nav"><span class="logo"><i></i>한끝</span><span class="links"><span>기능</span><span>요금</span><span>문의</span></span><span class="cta">시작하기</span></div>' +
               '<div class="body">' +
-                '<div class="copy"><span class="badge">가계부 앱</span><h1>우리 집 돈 흐름,<br>한 화면에서 끝.</h1><p>카드·계좌를 연결하면 고정지출부터<br>이번 달 남는 돈까지 자동으로 정리됩니다.</p>' +
+                '<div class="copy"><span class="badge">가계부 앱</span><h1>우리 집 돈 흐름,<br><span class="hl">한 화면</span>에서 끝.</h1><p>카드·계좌를 연결하면 고정지출부터<br>이번 달 남는 돈까지 자동으로 정리됩니다.</p>' +
                 '<div class="btns"><span class="btn primary">무료로 시작</span><span class="btn">데모 보기</span></div></div>' +
                 '<div class="mock"><span class="dots"><i></i><i></i><i></i></span><div class="mockcard"><span>이번 달 남은 돈</span><strong>124만 원</strong><i style="width:82%"></i><i style="width:54%"></i></div></div>' +
               '</div>'
@@ -2493,9 +2979,9 @@
             situation: '계산기·진단·견적 도구 화면, 입력 → 결과 구조',
             specs: ['16:10', '왼쪽 입력 3칸', '오른쪽 결과 카드', '강조 입력 1개'],
             structure: [
-              '상단: 도구 이름 로고 + 오른쪽 [초기화] 보조 버튼',
-              '본문 왼쪽: 입력 칸 3개(라벨 + 값). 현재 입력 중인 칸 1개만 포인트 테두리+링',
-              '본문 오른쪽: 옅은 포인트 배경의 결과 카드 — 라벨 → 큰 결과 숫자 → 기준 한 줄 → 버튼',
+              '상단: 도구 이름 로고(주 포인트 마크) + 오른쪽 [초기화] 보조 버튼',
+              '본문 왼쪽: 입력 칸 3개(라벨 + 값, 선택 배지는 보조 포인트 틴트). 현재 입력 중인 칸 1개만 주 포인트 테두리+틴트 링',
+              '본문 오른쪽: 옅은 주 포인트 틴트의 결과 카드(위쪽 보조 포인트 띠) — 라벨 → 큰 결과 숫자 → 기준 한 줄 → 주 포인트 버튼',
               '결과 숫자는 화면에서 가장 크게, 단위는 작게'
             ],
             space: '바깥 여백 좌우 42px, 입력 칸 높이 44px, 칸 사이 13px',
@@ -2504,7 +2990,7 @@
             guide: {
               title: '입력 라벨 3~8자, 결과 카드 라벨 6~12자',
               body: '입력 3칸 · 결과 숫자 1개 · 기준 한 줄',
-              tips: ['입력 칸에는 단위(원·개월)를 함께 보여 준다', '결과 카드는 옅은 포인트 배경으로 두고 숫자만 진한 포인트 컬러', '기준 연도·세전/세후 같은 조건을 작게 꼭 적는다'],
+              tips: ['입력 칸에는 단위(원·개월)를 함께 보여 준다', '결과 카드는 옅은 주 포인트 틴트에 위쪽 보조 포인트 띠, 숫자만 진한 주 포인트', '기준 연도·세전/세후 같은 조건을 작게 꼭 적는다'],
               ideas: ['퇴직금·대출·양도세 계산기 등 어떤 계산 도구에도 그대로 적용', '오른쪽 결과 카드 아래에 "계산 근거" 접기 목록을 추가']
             },
             preview: function () {
@@ -2515,10 +3001,10 @@
                   '<div class="pv-webtool-form">' +
                     '<label><span>월급 <em>세전</em></span><b class="pv-input">3,200,000 원</b></label>' +
                     '<label><span>근속 기간</span><b class="pv-input pv-input-on">3년 4개월</b></label>' +
-                    '<label><span>연간 상여금</span><b class="pv-input">6,000,000 원</b></label>' +
+                    '<label><span>연간 상여금 <em>선택</em></span><b class="pv-input">6,000,000 원</b></label>' +
                   '</div>' +
                   '<div class="pv-webtool-result">' +
-                    '<span class="pv-dotline">예상 퇴직금</span>' +
+                    '<span class="pv-dotline"><i class="pv-res-dot"></i>예상 퇴직금</span>' +
                     '<strong>12,860,000<em>원</em></strong>' +
                     '<p>2027년 기준 · 세전 금액</p>' +
                     '<span class="pv-btn pv-btn-accent">계산 결과 저장</span>' +
@@ -2537,10 +3023,12 @@
               '.form{display:grid;gap:.8em;align-content:start}',
               'label{display:flex;flex-direction:column;gap:.28em;font-size:.95em;font-weight:700;color:var(--muted)}',
               'label span{display:flex;align-items:center;gap:.4em}',
-              'label em{font-style:normal;font-size:.82em;font-weight:600;padding:.05em .5em;border-radius:99em;background:var(--soft);color:var(--accent-dark)}',
+              'label em{font-style:normal;font-size:.82em;font-weight:600;padding:.05em .5em;border-radius:99em;background:var(--soft-2);color:var(--accent-2-text)}',
               '.input{display:flex;align-items:center;height:2.6em;padding:0 .9em;border-radius:.55em;border:.08em solid var(--line);background:var(--surface);color:var(--ink);font-size:1.25em;font-weight:700}',
-              '.input.on{border-color:var(--accent);box-shadow:0 0 0 .12em var(--accent)}',
-              '.result{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.3em;padding:1.3em 1.4em;border-radius:calc(var(--radius) * .9);background:var(--soft);border:.08em solid var(--line)}',
+              '.input.on{border-color:var(--accent);box-shadow:0 0 0 .16em var(--soft)}',
+              '.result{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.3em;padding:1.3em 1.4em;border-radius:calc(var(--radius) * .9);background:var(--soft);border:.08em solid var(--line);border-top:.32em solid var(--accent-2)}',
+              '.result .date{display:inline-flex;align-items:center;gap:.4em;color:var(--muted);font-weight:700;font-size:.98em}',
+              '.dot{width:.6em;height:.6em;border-radius:50%;background:var(--accent-2);display:inline-block}',
               '.result strong{font-size:2.75em;font-weight:900;letter-spacing:-.04em;color:var(--accent-dark)}',
               '.result strong em{font-size:.45em;font-style:normal;font-weight:800;margin-left:.2em}',
               '.result p{font-size:.95em;color:var(--muted);font-weight:600;margin-bottom:.6em}',
@@ -2552,9 +3040,9 @@
                 '<div class="form">' +
                   '<label><span>월급 <em>세전</em></span><div class="input">3,200,000 원</div></label>' +
                   '<label><span>근속 기간</span><div class="input on">3년 4개월</div></label>' +
-                  '<label><span>연간 상여금</span><div class="input">6,000,000 원</div></label>' +
+                  '<label><span>연간 상여금 <em>선택</em></span><div class="input">6,000,000 원</div></label>' +
                 '</div>' +
-                '<div class="result"><span class="date">예상 퇴직금</span><strong>12,860,000<em>원</em></strong><p>2027년 기준 · 세전 금액</p><span class="btn">계산 결과 저장</span></div>' +
+                '<div class="result"><span class="date"><i class="dot"></i>예상 퇴직금</span><strong>12,860,000<em>원</em></strong><p>2027년 기준 · 세전 금액</p><span class="btn">계산 결과 저장</span></div>' +
               '</div>'
           }),
           T({
@@ -2564,17 +3052,17 @@
             specs: ['16:10', 'Q 목록 3개', '첫 항목 펼침', '유의사항 배너'],
             structure: [
               '상단: 가이드 이름 로고 + 메뉴 2~3개',
-              '본문: [자주 묻는 질문] 제목 → Q 목록 3개(첫 항목은 답변까지 펼침, 나머지는 + 표시)',
-              '맨 아래: 왼쪽 포인트 세로선이 있는 유의사항 배너(느낌표 아이콘 + 제목 + 한 줄)',
-              'Q 아이콘은 포인트 컬러 원형으로 통일'
+              '본문: 왼쪽 색 막대가 붙은 [자주 묻는 질문] 제목 → Q 목록 3개(첫 항목은 답변까지 펼침, 나머지는 + 표시)',
+              'Q 아이콘 3개는 주 포인트→보조 포인트→제3 포인트 순서, 목록은 남는 공간 가운데에 균형 있게',
+              '맨 아래: 왼쪽 보조 포인트 세로선이 있는 유의사항 배너(보조 틴트 바탕 + 느낌표 아이콘 + 제목 + 한 줄)'
             ],
-            space: '바깥 여백 좌우 42px, 항목 사이 9px, 항목 안쪽 14px 17px',
-            typo: '본문 제목 32px / 800, 질문 17px / 800, 답변 15px / 400',
+            space: '바깥 여백 좌우 42px, 항목 사이 12px, 항목 안쪽 16px 18px',
+            typo: '본문 제목 32px / 800, 질문 18px / 800, 답변 16px / 400',
             keyPoint: '질문은 3개 이하, 답변은 한 줄. 맨 아래 유의사항을 빠뜨리지 않는다',
             guide: {
               title: '가이드 이름 6~14자, 질문 12~24자',
               body: '질문 3개 · 답변 1~2줄(30~50자), 유의사항 1줄',
-              tips: ['가장 많이 묻는 질문을 맨 위에 펼친 상태로 둔다', '나머지 질문은 "＋"만 보여 주고 접어 둔다', '유의사항은 배경 대신 왼쪽 포인트 선으로 구분해 눈에 띄게'],
+              tips: ['가장 많이 묻는 질문을 맨 위에 펼친 상태로 둔다', '나머지 질문은 "＋"만 보여 주고 접어 둔다', '유의사항은 보조 포인트 틴트 배경과 왼쪽 색 선으로 구분해 눈에 띄게'],
               ideas: ['지원금·환불·배송 안내 등 어떤 가이드 페이지에도 그대로', 'FAQ를 5개로 늘리면 두 단으로 나눠 표로 정리']
             },
             preview: function () {
@@ -2599,19 +3087,22 @@
               '.logo i{width:1.05em;height:1.05em;border-radius:.3em;background:var(--accent);display:inline-block}',
               '.links{display:flex;gap:1.2em;margin-left:auto;color:var(--muted);font-weight:600}',
               '.body{padding:1.5em 2.6em 1.7em;flex:1;display:flex;flex-direction:column;min-height:0}',
-              'h1{font-size:2em;letter-spacing:-.03em;margin-bottom:.65em}',
-              '.list{display:grid;gap:.55em;flex:0 0 auto;align-content:start}',
-              '.item{display:flex;align-items:center;gap:.8em;padding:.9em 1.05em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface);font-size:1.02em}',
-              '.item.open{align-items:flex-start;border-color:var(--accent)}',
-              '.item b{font-size:1.05em;font-weight:800;flex:1;min-width:0;line-height:1.4}',
+              'h1{position:relative;padding-left:.55em;font-size:2em;letter-spacing:-.03em;margin-bottom:.65em}',
+              'h1::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:.24em;border-radius:99em;background:var(--accent-2)}',
+              '.list{display:grid;gap:.75em;flex:1;min-height:0;align-content:center}',
+              '.item{display:flex;align-items:center;gap:.8em;padding:1em 1.15em;border:1px solid var(--line);border-radius:calc(var(--radius) * .9);background:var(--surface);font-size:1.06em}',
+              '.item.open{align-items:flex-start;border-color:var(--accent);box-shadow:0 0 0 .14em var(--soft)}',
+              '.item b{font-size:1.12em;font-weight:800;flex:1;min-width:0;line-height:1.4}',
               '.item.open div b{display:block}',
-              '.item.open p{margin-top:.3em;font-size:.93em;color:var(--muted);line-height:1.55}',
-              '.q{flex:none;width:1.9em;height:1.9em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--accent-on);font-weight:900;font-size:1.02em;line-height:1}',
+              '.item.open p{margin-top:.32em;font-size:.98em;color:var(--muted);line-height:1.55}',
+              '.q{flex:none;width:1.9em;height:1.9em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:var(--accent-on);font-weight:900;font-size:.98em;line-height:1}',
+              '.item:nth-child(2) .q{background:var(--accent-2);color:var(--accent-2-on)}',
+              '.item:nth-child(3) .q{background:var(--accent-3);color:var(--accent-3-on)}',
               '.plus{color:var(--muted);font-weight:700;font-size:1.1em}',
-              '.warn{display:flex;gap:.75em;align-items:flex-start;margin-top:auto;padding:.85em 1.05em;border-radius:calc(var(--radius) * .9);background:var(--soft);border-left:.28em solid var(--accent)}',
-              '.ic{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--accent);color:var(--accent-on);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:1.02em}',
-              '.warn b{font-size:1.02em;font-weight:800;display:block}',
-              '.warn p{font-size:.93em;color:var(--muted);line-height:1.5}'
+              '.warn{display:flex;gap:.75em;align-items:flex-start;margin-top:auto;padding:.9em 1.1em;border-radius:calc(var(--radius) * .9);background:var(--soft-2);border-left:.28em solid var(--accent-2)}',
+              '.ic{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--accent-2);color:var(--accent-2-on);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:.98em}',
+              '.warn b{font-size:1.06em;font-weight:800;display:block}',
+              '.warn p{font-size:.96em;color:var(--muted);line-height:1.5}'
             ].join('\n'),
             skelHtml: '' +
               '<div class="nav"><span class="logo"><i></i>청년 지원금 가이드</span><span class="links"><span>안내</span><span>신청</span><span>FAQ</span></span></div>' +
@@ -2812,21 +3303,37 @@
           'monochrome-gray': '모노크롬 그레이',
           'retro-terminal-green': '터미널 그린',
           'ocean-teal-clean': '오션 틸',
-          'creamy-yellow-point': '크리미 옐로'
+          'creamy-yellow-point': '크리미 옐로',
+          'editorial-terracotta': '테라코타',
+          'modern-blue-coral': '블루 & 코랄',
+          'forest-butter': '포레스트 & 버터',
+          'midnight-amber': '미드나잇 앰버',
+          'plum-peach': '플럼 & 피치',
+          'navy-gold-report': '네이비 & 골드',
+          'clean-black-lime': '블랙 & 라임',
+          'sunset-orange-teal': '선셋 오렌지',
+          'burgundy-sage': '버건디 & 세이지',
+          'charcoal-coralpop': '차콜 & 코랄팝'
         };
+        /* v2.1 대표 퀵 무드 10종: 색상·온도·분위기가 서로 겹치지 않는 멀티 컬러 60·30·10 팔레트 */
         var QUICK_MOODS = [
-          'minimal-fintech-blue', 'warm-orange-community', 'clean-white', 'clean-black-dark',
-          'navy-slate-report', 'gradient-indigo-fintech', 'soft-lavender-pastel', 'forest-green-natural',
-          'neo-brutal-pop', 'editorial-magazine'
+          'editorial-terracotta', 'modern-blue-coral', 'forest-butter', 'midnight-amber', 'plum-peach',
+          'navy-gold-report', 'clean-black-lime', 'sunset-orange-teal', 'burgundy-sage', 'charcoal-coralpop'
         ];
         var MOOD_SHADOW = {
           'neo-brutal-pop': 'hard',
-          'editorial-magazine': 'none', 'swiss-grid-type': 'none', 'natural-beige': 'none',
+          'editorial-magazine': 'none', 'editorial-terracotta': 'none', 'burgundy-sage': 'none',
+          'navy-gold-report': 'none', 'navy-slate-report': 'none', 'clean-black-lime': 'none',
+          'charcoal-coralpop': 'none', 'swiss-grid-type': 'none', 'natural-beige': 'none',
           'monochrome-gray': 'none', 'retro-terminal-green': 'none', 'precise-dark-devtool': 'none',
-          'navy-slate-report': 'none', 'public-trust-blue': 'none', 'doc-workspace': 'none'
+          'public-trust-blue': 'none', 'doc-workspace': 'none'
         };
         var MOOD_WEIGHT = {
-          'natural-beige': 600, 'swiss-grid-type': 900, 'neo-brutal-pop': 900, 'editorial-magazine': 700
+          'natural-beige': 600, 'swiss-grid-type': 900, 'neo-brutal-pop': 900, 'editorial-magazine': 700,
+          'charcoal-coralpop': 900, 'clean-black-lime': 900
+        };
+        var MOOD_FONT = {
+          'editorial-magazine': 'serif', 'editorial-terracotta': 'serif', 'retro-terminal-green': 'mono'
         };
         var FONT_SANS = '"Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif';
         var FONT_SERIF = 'Georgia, "Nanum Myeongjo", "Noto Serif KR", "Batang", serif';
@@ -2837,21 +3344,56 @@
           if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
           return /^[0-9a-fA-F]{6}$/.test(s) ? s : '';
         }
-        function relLum(hex) {
+        function hexToRgb(hex) {
           var h = normHex(hex);
-          if (!h) return 0;
-          function lin(v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
-          var r = lin(parseInt(h.slice(0, 2), 16));
-          var g = lin(parseInt(h.slice(2, 4), 16));
-          var b = lin(parseInt(h.slice(4, 6), 16));
-          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          if (!h) return [0, 0, 0];
+          return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
         }
-        function pickOnAccent(accentHex, theme, inkHex) {
-          var la = relLum(accentHex);
-          if (theme !== 'dark') return la > 0.5 ? '#111111' : '#ffffff';
-          var whiteContrast = 1.05 / (la + 0.05);
-          if (whiteContrast >= 3.0) return '#ffffff';
-          return relLum(inkHex) < 0.3 ? inkHex : '#0b1020';
+        function rgbToHex(r, g, b) {
+          function c(v) { v = Math.round(Math.max(0, Math.min(255, v))); return (v < 16 ? '0' : '') + v.toString(16); }
+          return ('#' + c(r) + c(g) + c(b)).toUpperCase();
+        }
+        function mixHex(a, b, t) {
+          var ca = hexToRgb(a), cb = hexToRgb(b);
+          return rgbToHex(ca[0] + (cb[0] - ca[0]) * t, ca[1] + (cb[1] - ca[1]) * t, ca[2] + (cb[2] - ca[2]) * t);
+        }
+        function relLum(hex) {
+          var rgb = hexToRgb(hex);
+          function lin(v) { v = v / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+          return 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
+        }
+        function contrastRatio(a, b) {
+          var la = relLum(a), lb = relLum(b);
+          var hi = Math.max(la, lb), lo = Math.min(la, lb);
+          return (hi + 0.05) / (lo + 0.05);
+        }
+        function minContrast(hex, surfaces) {
+          var min = 99;
+          for (var i = 0; i < surfaces.length; i++) {
+            var c = contrastRatio(hex, surfaces[i]);
+            if (c < min) min = c;
+          }
+          return min;
+        }
+        /* 텍스트 대비 4.5:1 이상이 되도록 라이트에선 어둡게, 다크에선 밝게 최소한만 보정 */
+        function ensureContrast(hex, surfaces, target, theme) {
+          var base = '#' + (normHex(hex) || '000000');
+          if (minContrast(base, surfaces) >= target) return base.toUpperCase();
+          var toward = theme === 'dark' ? '#FFFFFF' : '#000000';
+          var cur = base;
+          for (var i = 1; i <= 20; i++) {
+            cur = mixHex(base, toward, i * 0.05);
+            if (minContrast(cur, surfaces) >= target) return cur;
+          }
+          return toward;
+        }
+        /* 채워진 포인트 색 위에 흰 글자/짙은 글자 중 더 잘 읽히는 쪽을 고른다 */
+        function pickText(bgHex) {
+          var cw = contrastRatio('#FFFFFF', bgHex);
+          var cd = contrastRatio('#111827', bgHex);
+          if (cw >= 3.0 && cw >= cd) return '#FFFFFF';
+          if (cd >= cw) return cd >= 3.0 ? '#111827' : (cw >= cd ? '#FFFFFF' : '#111827');
+          return cw >= 3.0 ? '#FFFFFF' : '#111827';
         }
         function getMoodTokens(m) {
           if (m._tk) return m._tk;
@@ -2873,17 +3415,33 @@
           var accentDark = exact('진한 포인트') || exact('보조 포인트') || accent;
           var accent2 = exact('보조 포인트') || accentDark;
           var soft = incl('연한 포인트') || (m.theme === 'dark' ? '#1c2545' : '#e9eeff');
+          /* mc(60·30·10 멀티 컬러 토큰)가 있으면 그것을 사용한다 (모든 31종에 존재) */
+          var mc = m.mc;
+          if (mc) {
+            bg = mc.bg; card = mc.card; ink = mc.ink; line = mc.line;
+            accent = mc.accent; accentDark = mc.accentDark || mc.accent; accent2 = mc.accent2; soft = mc.soft;
+          }
+          var surface2 = (mc && mc.surface2) || (m.theme === 'dark' ? mixHex(card, '#ffffff', 0.06) : mixHex(bg, '#0f172a', 0.05));
+          var accent3 = (mc && mc.accent3) || accent2;
+          var soft2 = (mc && mc.soft2) || (m.theme === 'dark' ? mixHex(card, accent2, 0.22) : mixHex(bg, accent2, 0.12));
+          var surfaces = [bg, card, soft, soft2, surface2];
+          var safeMuted = ensureContrast(mc ? mc.muted : muted, [bg, card], 4.5, m.theme);
+          var safeAccentDark = ensureContrast(accentDark, surfaces.concat([bg, card]), 4.5, m.theme);
+          var safeAccent2Text = ensureContrast(accent2, [bg, card, soft2, surface2], 4.5, m.theme);
+          var safeAccent3Text = ensureContrast(accent3, [bg, card, surface2], 4.5, m.theme);
           var rMatch = /(\d+)/.exec(m.radius || '');
           var r = rMatch ? parseInt(rMatch[1], 10) : 12;
           var sh = MOOD_SHADOW[m.id] || 'soft';
           var cardShadow = sh === 'hard' ? '0.24em 0.24em 0 var(--pv-ink)'
             : sh === 'none' ? 'none'
             : (m.theme === 'dark' ? '0 0.5em 1.4em rgba(0,0,0,0.45)' : '0 0.18em 0.7em rgba(15,23,42,0.08)');
-          var fontStack = m.id === 'editorial-magazine' ? FONT_SERIF : (m.id === 'retro-terminal-green' ? FONT_MONO : FONT_SANS);
+          var fKind = MOOD_FONT[m.id];
+          var fontStack = fKind === 'serif' ? FONT_SERIF : (fKind === 'mono' ? FONT_MONO : FONT_SANS);
           var tk = {
-            bg: bg, card: card, ink: ink, muted: muted, line: line,
-            accent: accent, accentDark: accentDark, accent2: accent2, soft: soft,
-            onAccent: pickOnAccent(accent, m.theme, ink),
+            bg: bg, card: card, surface2: surface2, ink: ink, muted: safeMuted, line: line,
+            accent: accent, accentDark: safeAccentDark, accent2: accent2, accent2Text: safeAccent2Text,
+            accent3: accent3, accent3Text: safeAccent3Text, soft: soft, soft2: soft2,
+            onAccent: pickText(accent), onAccent2: pickText(accent2), onAccent3: pickText(accent3),
             r: r, shadow: sh, cardShadow: cardShadow, fontStack: fontStack,
             weight: MOOD_WEIGHT[m.id] || 800
           };
@@ -2893,9 +3451,14 @@
         function applyMoodVars(el, tk) {
           if (!el) return;
           var vars = {
-            '--pv-bg': tk.bg, '--pv-card': tk.card, '--pv-ink': tk.ink, '--pv-muted': tk.muted, '--pv-line': tk.line,
-            '--pv-accent': tk.accent, '--pv-accent-dark': tk.accentDark, '--pv-accent2': tk.accent2, '--pv-soft': tk.soft,
-            '--pv-on-accent': tk.onAccent, '--pv-r': String(tk.r), '--pv-card-shadow': tk.cardShadow,
+            '--pv-bg': tk.bg, '--pv-card': tk.card, '--pv-surface-2': tk.surface2,
+            '--pv-ink': tk.ink, '--pv-muted': tk.muted, '--pv-line': tk.line,
+            '--pv-accent': tk.accent, '--pv-accent-dark': tk.accentDark,
+            '--pv-accent2': tk.accent2, '--pv-accent2-text': tk.accent2Text,
+            '--pv-accent3': tk.accent3, '--pv-accent3-text': tk.accent3Text,
+            '--pv-soft': tk.soft, '--pv-soft2': tk.soft2,
+            '--pv-on-accent': tk.onAccent, '--pv-on-accent2': tk.onAccent2, '--pv-on-accent3': tk.onAccent3,
+            '--pv-r': String(tk.r), '--pv-card-shadow': tk.cardShadow,
             '--pv-font': tk.fontStack, '--pv-w': String(tk.weight)
           };
           Object.keys(vars).forEach(function (k) { el.style.setProperty(k, vars[k]); });
@@ -2917,7 +3480,10 @@
           for (var i = 0; i < TPL_CATS.length; i++) { if (TPL_CATS[i].id === catId) return TPL_CATS[i].label; }
           return catId;
         }
-        var galleryState = { cat: 'all', mood: 'minimal-fintech-blue', moodMore: false };
+        var galleryState = { cat: 'all', mood: 'editorial-terracotta', moodMore: false };
+        function moodDotBg(tk) {
+          return 'conic-gradient(' + tk.accent + ' 0 33%, ' + tk.accent2 + ' 33% 66%, ' + tk.accent3 + ' 66% 100%)';
+        }
         (function loadGalleryState() {
           try {
             var raw = lsGet(GALLERY_KEY, '');
@@ -2950,7 +3516,7 @@
             if (!m) return '';
             var tk = getMoodTokens(m);
             return '<button type="button" class="mood-chip" data-mood="' + esc(id) + '" aria-pressed="' + (galleryState.mood === id) + '" title="' + esc(m.name + ' · ' + m.hint) + '">' +
-              '<span class="mood-dot" style="background:linear-gradient(135deg, ' + esc(tk.bg) + ' 0 48%, ' + esc(tk.accent) + ' 52% 100%)"></span>' +
+              '<span class="mood-dot" style="background:' + esc(moodDotBg(tk)) + '"></span>' +
               '<span>' + esc(MOOD_SHORT[id] || m.name) + '</span></button>';
           }).join('');
           if (galleryState.moodMore) {
@@ -3014,10 +3580,10 @@
           panel.setAttribute('data-mood', id);
           var now = $('galleryNowMood');
           if (now) {
-            now.querySelector('i').style.background = 'linear-gradient(135deg, ' + tk.bg + ' 0 48%, ' + tk.accent + ' 52% 100%)';
+            now.querySelector('i').style.background = moodDotBg(tk);
             $('galleryNowMoodText').textContent = m.name + ' · ' + m.hint;
           }
-          $('moodCurrent').textContent = m.name + ' · ' + m.hint + ' · 포인트 ' + tk.accent + ' / 배경 ' + tk.bg;
+          $('moodCurrent').textContent = m.name + ' · ' + m.hint + ' · 주 포인트 ' + tk.accent + ' / 보조 ' + tk.accent2 + ' / 제3 ' + tk.accent3 + ' / 배경 ' + tk.bg;
           renderMoodChips();
           if (!$('tplModal').hidden && modalTplId) openModal(modalTplId, true);
           updateCardSaveStates();
@@ -3070,9 +3636,12 @@
           lines.push('- 타이포: ' + t.typo);
           lines.push('- 핵심 포인트: ' + t.keyPoint);
           lines.push('');
-          lines.push('[컬러·무드: ' + m.name + ' — ' + m.hint + ']');
-          lines.push('- 배경 ' + tk.bg + ' / 카드 ' + tk.card + ' / 기본 글자 ' + tk.ink + ' / 보조 글자 ' + tk.muted + ' / 구분선 ' + tk.line);
-          lines.push('- 포인트 컬러 ' + tk.accent + ' / 보조 포인트 ' + tk.accent2 + ' / 연한 포인트 ' + tk.soft + ' / 포인트 위 글자 ' + tk.onAccent);
+          lines.push('[컬러·무드: ' + m.name + ' — ' + m.hint + '] (60·30·10 멀티 컬러)');
+          lines.push('- 60% 바탕: 배경 ' + tk.bg + ' / 카드 ' + tk.card + ' / 보조 톤 박스 ' + tk.surface2 + ' / 기본 글자 ' + tk.ink + ' / 보조 글자 ' + tk.muted + ' / 구분선 ' + tk.line);
+          lines.push('- 30% 주 포인트: ' + tk.accent + ' (핵심 숫자·주요 CTA·핵심 막대·핵심 도형) / 진한 변형 ' + tk.accentDark + ' / 포인트 위 글자 ' + tk.onAccent);
+          lines.push('- 10% 보조 포인트: ' + tk.accent2 + ' (배지·태그·보조 강조) / 보조 틴트 ' + tk.soft2 + ' / 보조 포인트 위 글자 ' + tk.onAccent2 + ' / 틴트 위 글자 ' + tk.accent2Text);
+          lines.push('- 제3 포인트: ' + tk.accent3 + ' (보조 차트 막대·타임라인 노드·비교 A/B·장식 도형) / 위 글자 ' + tk.onAccent3 + ' / 연한 틴트 ' + tk.soft + ', ' + tk.soft2);
+          lines.push('- 색 역할 분배: 배지는 보조 포인트·보조 틴트, 메인 숫자와 주요 CTA·핵심 바는 주 포인트, 보조 차트·타임라인·비교 A/B·장식 도형은 제3 포인트로 나눠 쓴다. 한 색을 모든 요소에 칠하지 않는다.');
           lines.push('- 포인트 컬러 사용 원칙: ' + m.accentUse);
           lines.push('- 라운드: ' + tk.r + 'px · 그림자: ' + shadowDesc(m));
           lines.push('- 분위기: ' + m.vibe);
@@ -3084,7 +3653,7 @@
           lines.push('');
           lines.push('[출력 규칙]');
           lines.push('- HTML + CSS만 담긴 단일 .html 파일 하나. 외부 폰트·CDN·라이브러리·이미지 없이 그래픽은 인라인 SVG로 그려.');
-          lines.push('- 위 색상 Hex 값을 :root CSS 변수로 넣고, 포인트 컬러는 지정한 곳에만 사용.');
+          lines.push('- 위 색상 Hex 값을 :root CSS 변수로 넣고, 주 포인트·보조 포인트·제3 포인트를 지정한 역할대로 나눠 쓴다.');
           lines.push('- 제목·본문 글자 수를 지켜 글자가 넘치지 않게 하고, 360px~1280px에서 가로 스크롤 없이 반응형으로.');
           return lines.join('\n');
         }
@@ -3095,8 +3664,11 @@
           var tk = getMoodTokens(m);
           var css = [
             '  :root {',
-            '    --bg: ' + tk.bg + '; --surface: ' + tk.card + '; --ink: ' + tk.ink + '; --muted: ' + tk.muted + '; --line: ' + tk.line + ';',
-            '    --accent: ' + tk.accent + '; --accent-dark: ' + tk.accentDark + '; --accent-2: ' + tk.accent2 + '; --soft: ' + tk.soft + '; --accent-on: ' + tk.onAccent + ';',
+            '    --bg: ' + tk.bg + '; --surface: ' + tk.card + '; --surface-2: ' + tk.surface2 + '; --ink: ' + tk.ink + '; --muted: ' + tk.muted + '; --line: ' + tk.line + ';',
+            '    --accent: ' + tk.accent + '; --accent-dark: ' + tk.accentDark + '; --accent-2: ' + tk.accent2 + '; --accent-3: ' + tk.accent3 + ';',
+            '    --accent-2-text: ' + tk.accent2Text + '; --accent-3-text: ' + tk.accent3Text + ';',
+            '    --soft: ' + tk.soft + '; --soft-2: ' + tk.soft2 + ';',
+            '    --accent-on: ' + tk.onAccent + '; --accent-2-on: ' + tk.onAccent2 + '; --accent-3-on: ' + tk.onAccent3 + ';',
             '    --radius: ' + tk.r + 'px;',
             '  }',
             '  * { box-sizing: border-box; margin: 0; padding: 0; }',
@@ -3472,7 +4044,9 @@
           applyMoodVars(box, tk);
           $('modalMoodLine').innerHTML =
             '<span><i class="pdot" style="background:' + esc(tk.bg) + '"></i>배경 ' + esc(tk.bg) + '</span>' +
-            '<span><i class="pdot" style="background:' + esc(tk.accent) + '"></i>포인트 ' + esc(tk.accent) + '</span>' +
+            '<span><i class="pdot" style="background:' + esc(tk.accent) + '"></i>주 포인트 ' + esc(tk.accent) + '</span>' +
+            '<span><i class="pdot" style="background:' + esc(tk.accent2) + '"></i>보조 ' + esc(tk.accent2) + '</span>' +
+            '<span><i class="pdot" style="background:' + esc(tk.accent3) + '"></i>제3 ' + esc(tk.accent3) + '</span>' +
             '<span>' + esc(m.name) + ' · ' + esc(m.hint) + '</span>';
           $('guideTitle').textContent = t.guide.title;
           $('guideBody').textContent = t.guide.body;
