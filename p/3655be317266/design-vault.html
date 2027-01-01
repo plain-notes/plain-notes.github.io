@@ -652,17 +652,17 @@
     .gallery-intro .now-mood { width: 100%; justify-content: flex-start; }
   }
 
-  /* unslop 6단계 체크리스트 · PPT·UI 오픈소스 스킬 3선 */
+  /* 통합 디자인 제작 규칙(최종 8원칙) 체크리스트 · PPT·UI 오픈소스 스킬 3선 · 영감 사이트 5곳 */
   .unslop-card { margin-top: 16px; }
   .checklist { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; counter-reset: chk; }
   .checklist li {
-    position: relative; padding: 12px 16px 12px 48px; margin: 0;
+    position: relative; padding: 16px 16px 16px 56px; margin: 0;
     border: 1px solid var(--line); border-radius: var(--radius-sm);
     background: var(--surface-2); color: var(--ink-soft);
     font-size: 0.88rem; line-height: 1.65; counter-increment: chk;
   }
   .checklist li::before {
-    content: counter(chk); position: absolute; left: 12px; top: 12px;
+    content: counter(chk); position: absolute; left: 16px; top: 16px;
     width: 24px; height: 24px; border-radius: 50%;
     background: var(--surface); border: 1px solid var(--line-strong);
     color: var(--ink-soft); font-size: 0.76rem; font-weight: 600;
@@ -683,6 +683,20 @@
   .skill-card code { font-family: var(--mono); font-size: 0.94em; }
   .skill-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
   @media (max-width: 860px) { .skill-grid { grid-template-columns: 1fr; } }
+  .inspo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 16px; margin: 16px 0 8px; align-items: stretch; }
+  .inspo-card {
+    display: flex; flex-direction: column; gap: 8px; min-width: 0;
+    padding: 16px; border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); box-shadow: var(--shadow);
+  }
+  .inspo-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 600; color: var(--muted); }
+  .inspo-domain { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0; }
+  .inspo-card h3 { margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4; color: var(--ink); }
+  .inspo-card p { margin: 0; font-size: 0.84rem; color: var(--muted); line-height: 1.65; }
+  .inspo-card ul { margin: 0; padding-left: 16px; color: var(--ink-soft); font-size: 0.82rem; line-height: 1.6; }
+  .inspo-card li { margin-bottom: 8px; }
+  .inspo-card .skill-actions { margin-top: auto; padding-top: 8px; }
+  @media (max-width: 520px) { .inspo-grid { grid-template-columns: 1fr; } }
 
   /* ============================================================
      v2.1 · 미니 템플릿 미리보기 (컨테이너 쿼리 단위로 비율 유지)
@@ -1345,20 +1359,22 @@
       <div class="callout small unslop-card" id="unslopCard">
         <div class="callout-head">
           <span class="badge badge-self">자체 제작</span>
-          <span class="badge">체크리스트 · 복사 프롬프트</span>
-          <h3 id="unslopTitle">unslop 6단계 UI 다듬기 — 체크리스트 &amp; AI 프롬프트</h3>
+          <span class="badge">최종 8원칙 · 체크리스트 · 복사 프롬프트</span>
+          <h3 id="unslopTitle">통합 디자인 제작 규칙 (최종 8원칙) — 체크리스트 &amp; AI 프롬프트</h3>
         </div>
-        <p>인스타 <b>@naminsoo__ai</b> 릴스에서 소개된 공개 <b>unslop</b> 원칙을 이 페이지용 숫자 기준으로 정리했습니다(원문 복제 아님). AI가 만든 화면을 받은 뒤 아래 6가지를 점검하고, 어긋난 화면에는 프롬프트를 그대로 붙여 넣어 다시 다듬으세요.</p>
+        <p>인스타 <b>@naminsoo__ai</b>(unslop 6원칙) · <b>@ux_superplanning</b>(UX 용어 7종) · <b>@homepaetion_</b>(레퍼런스 활용 원칙)에서 소개된 규칙을 이 페이지용 숫자 기준으로 통합·재정리한 <b>최종 8원칙</b>입니다(원문 복제 아님). 겹치는 항목은 더 나은 쪽을 채택했습니다. AI가 만든 화면(HTML/CSS·이미지·문서)을 받은 뒤 아래 8가지를 점검하고, 어긋난 화면에는 프롬프트를 그대로 붙여 넣어 다시 다듬으세요.</p>
         <ol class="checklist">
-          <li><b>간격</b> — padding·margin·gap을 <b>4px 배수</b>(4·8·12·16·20·24·32·40…)로 통일. 0·1px·2px 미세 보정과 테두리만 예외.</li>
-          <li><b>모서리</b> — 버튼·입력·탭·컨트롤은 <b>8px</b>, 카드·박스·패널·모달은 <b>12px</b> 두 가지만. 원형(50%)·필/배지(999px)·인라인 미세 강조(2px/4px)만 목적에 맞게 유지.</li>
-          <li><b>왼쪽 줄 정렬</b> — 섹션 제목·본문·버튼·아이콘의 왼쪽 기준선을 한 줄로 맞추고, 들여쓰기와 안쪽 여백을 같은 값으로 정리.</li>
-          <li><b>아이콘</b> — 아이콘 색은 강조색보다 본문 글자 톤(중간 회색)에 맞춰 차분하게. 강조색을 아이콘에 남발하지 않기.</li>
-          <li><b>글자 굵기</b> — 700·800·900 남발을 줄이고 본문 <b>400</b>, 제목·강조·버튼 <b>600</b> 위주로. 위계는 크기·색·여백으로 표현.</li>
-          <li><b>강조색</b> — 포인트 컬러는 핵심 버튼·핵심 숫자·활성 상태에만 절제해서. 나머지는 무채색과 여백으로 두기.</li>
+          <li><b>간격</b> — 섹션·카드의 padding·margin·gap은 <b>8px 배수</b>(8·16·24·32·40…). 좁은 인라인·배지 내부만 <b>4px 배수</b> 허용, 0·1px·2px 미세 보정과 테두리는 예외.</li>
+          <li><b>모서리</b> — 버튼·입력·탭 같은 컨트롤은 <b>8px</b>, 카드·박스·패널·모달은 <b>12px</b> 두 가지만. 원형(50%)·필/배지(999px)만 목적에 맞게 유지.</li>
+          <li><b>정렬</b> — 모든 요소를 <b>16px 그리드 기준선</b>에 맞추고, 섹션 제목·본문·버튼·아이콘의 <b>왼쪽 줄</b>을 한 줄로 일치. 들여쓰기와 안쪽 여백도 같은 값으로.</li>
+          <li><b>글자 위계</b> — 글자 크기는 <b>5단계 스케일</b>(예: 24·20·16·14·12px)로 제한하고, 굵기는 본문 <b>400</b>·제목·강조·버튼 <b>600</b>. 제목만 크게 키워 시선 순서를 분리.</li>
+          <li><b>명도 대비</b> — 본문 텍스트는 배경과 <b>4.5:1 이상</b> 대비를 필수로 확보. 옅은 회색 글씨·이미지 위 글씨는 대비를 계산해 고치기.</li>
+          <li><b>어포던스</b> — 누를 수 있는 요소에만 버튼·테두리·밑줄로 클릭 신호를 주고, 누를 수 없는 글·아이콘에는 버튼처럼 보이는 스타일을 쓰지 않기.</li>
+          <li><b>아이콘·강조색</b> — 아이콘 색은 강조색보다 <b>본문 글자 톤</b>(중간 회색)에 맞춰 차분하게. 강조색은 <b>핵심 요소·핵심 값·활성 상태</b>에만 절제해서 쓰고, 나머지는 무채색과 여백으로 두기.</li>
+          <li><b>레퍼런스 원칙</b> — 레퍼런스는 <b>구성·움직임·섹션 순서만</b> 참고하고, 문구·사진·일러스트는 <b>내 것으로 교체</b>. 원본 템플릿·이미지는 그대로 복제하지 않기(복제 금지).</li>
         </ol>
         <div class="btn-row">
-          <button type="button" class="btn btn-primary" data-skill-copy="unslop-prompt">6단계 프롬프트 복사</button>
+          <button type="button" class="btn btn-primary" data-skill-copy="unslop-prompt">8원칙 프롬프트 복사</button>
           <button type="button" class="btn" data-skill-copy="unslop-check">체크리스트만 복사</button>
         </div>
         <details class="preview-box">
@@ -1548,6 +1564,76 @@
         </article>
       </div>
       <p class="fine">※ 각 저장소의 라이선스·설치 방법·명령 이름은 원문 저장소가 기준입니다. 스킬을 설치하면 내 컴퓨터의 파일을 수정할 수 있으니, 작업 전 커밋·백업을 해 두세요.</p>
+
+      <h2 class="h2" id="designInspo">영감 사이트 5곳 <span class="muted-note">— 구성·움직임 레퍼런스 · 무료/일부 유료</span></h2>
+      <p class="section-desc">포트폴리오·제안서 같은 화면을 만들기 전에 섹션 구성과 움직임을 눈으로 고르는 참고 사이트입니다. 인스타 <b>@ux_superplanning</b>·<b>@homepaetion_</b> 게시물에서 소개된 곳을 포함했고, 2027-01-01 직접 접속해 제목·구성을 확인했습니다.</p>
+      <div class="inspo-grid">
+        <article class="inspo-card">
+          <div class="inspo-meta"><span class="badge badge-official">영감 사이트</span><span class="inspo-domain">sceneai.art</span></div>
+          <h3>SceneAI</h3>
+          <p>웹 섹션·랜딩페이지·히어로 영역을 위한 AI 프롬프트 모음. 마음에 드는 구성을 골라 프롬프트를 그대로 꺼내 씁니다.</p>
+          <ul>
+            <li><b>보는 것</b>: 섹션·랜딩·그라데이션·배경 프롬프트 (매주 새 항목)</li>
+            <li><b>이용</b>: 일부 무료 / 전체 열람은 유료(All Access)</li>
+          </ul>
+          <div class="skill-actions">
+            <a class="btn btn-sm" href="https://sceneai.art/" target="_blank" rel="noopener noreferrer">사이트 열기 ↗</a>
+          </div>
+        </article>
+
+        <article class="inspo-card">
+          <div class="inspo-meta"><span class="badge badge-official">영감 사이트</span><span class="inspo-domain">land-book.com</span></div>
+          <h3>Land-book</h3>
+          <p>매일 업데이트되는 랜딩페이지·섹션 디자인 갤러리. 웹사이트·섹션·모바일·모션으로 나눠 눈으로 고릅니다.</p>
+          <ul>
+            <li><b>보는 것</b>: 웹사이트·섹션·모바일·모션 갤러리, 템플릿</li>
+            <li><b>이용</b>: 무료 한도 / Pro 유료</li>
+          </ul>
+          <div class="skill-actions">
+            <a class="btn btn-sm" href="https://land-book.com/" target="_blank" rel="noopener noreferrer">사이트 열기 ↗</a>
+          </div>
+        </article>
+
+        <article class="inspo-card">
+          <div class="inspo-meta"><span class="badge badge-official">영감 사이트</span><span class="inspo-domain">60fps.design</span></div>
+          <h3>60fps</h3>
+          <p>잘 만든 iOS 앱의 인터랙션·움직임을 프레임 단위로 모아 둔 곳. 전환·제스처·애니메이션 감각을 참고합니다.</p>
+          <ul>
+            <li><b>보는 것</b>: 앱 UI 애니메이션·모션 클립, 앱 사이트</li>
+            <li><b>이용</b>: 무료 열람</li>
+          </ul>
+          <div class="skill-actions">
+            <a class="btn btn-sm" href="https://60fps.design/" target="_blank" rel="noopener noreferrer">사이트 열기 ↗</a>
+          </div>
+        </article>
+
+        <article class="inspo-card">
+          <div class="inspo-meta"><span class="badge badge-official">영감 사이트</span><span class="inspo-domain">recent.design</span></div>
+          <h3>Recent</h3>
+          <p>웹·디지털 프로덕트 영감 피드(구 Godly). 웹사이트·런칭 영상·OG 이미지·앱 스크린샷·앱 아이콘을 분야별로 모읍니다.</p>
+          <ul>
+            <li><b>보는 것</b>: 웹사이트·디자인·런칭 영상·앱 스크린샷·아이콘</li>
+            <li><b>이용</b>: 무료 열람(로그인 선택)</li>
+          </ul>
+          <div class="skill-actions">
+            <a class="btn btn-sm" href="https://recent.design/" target="_blank" rel="noopener noreferrer">사이트 열기 ↗</a>
+          </div>
+        </article>
+
+        <article class="inspo-card">
+          <div class="inspo-meta"><span class="badge badge-official">영감 사이트</span><span class="inspo-domain">landing.love</span></div>
+          <h3>Landing Love</h3>
+          <p>애니메이션 웹사이트를 풀페이지 영상으로 모은 갤러리. 스크롤에 따라 움직이는 랜딩의 흐름을 통째로 봅니다.</p>
+          <ul>
+            <li><b>보는 것</b>: 2,300+ 애니메이션 웹사이트 풀페이지 영상</li>
+            <li><b>이용</b>: 접속 시 보안 확인(Cloudflare) 화면이 먼저 뜰 수 있음</li>
+          </ul>
+          <div class="skill-actions">
+            <a class="btn btn-sm" href="https://www.landing.love/" target="_blank" rel="noopener noreferrer">사이트 열기 ↗</a>
+          </div>
+        </article>
+      </div>
+      <p class="fine">※ 복제 금지 — 영감 사이트의 레이아웃·구성·움직임만 참고하고, 문구·사진·일러스트·템플릿 원본은 그대로 옮기지 말고 내 내용으로 바꿔 쓰세요(8원칙 ⑧ 레퍼런스 원칙). 무료 범위·유료 조건은 각 사이트 사정에 따라 바뀔 수 있습니다.</p>
     </section>
 
     <!-- ========== TAB 4: 내 보관함 ========== -->
@@ -4946,30 +5032,34 @@
         });
 
         /* ================================================================
-           unslop 6단계 UI 다듬기 · PPT·UI 오픈소스 스킬 3선 (복사 프롬프트)
+           통합 디자인 제작 규칙(최종 8원칙) · PPT·UI 오픈소스 스킬 3선 (복사 프롬프트)
            ================================================================ */
         var SKILL_PROMPTS = {
           'unslop-prompt': [
-            '[UI 다듬기 — unslop 6단계]',
-            '지금 만든 화면(HTML/CSS)을 아래 6단계 숫자 기준으로 다시 점검하고, 어긋난 부분만 고쳐서 전체 코드를 다시 보여 줘. 새 기능이나 콘텐츠는 추가하지 마.',
+            '[UI 다듬기 — 통합 디자인 제작 규칙 최종 8원칙]',
+            '지금 만든 화면(HTML/CSS·이미지·문서)을 아래 8원칙 숫자 기준으로 다시 점검하고, 어긋난 부분만 고쳐서 전체 코드를 다시 보여 줘. 새 기능이나 콘텐츠는 추가하지 마.',
             '',
-            '1. 간격: padding·margin·gap을 4px 배수(4·8·12·16·20·24·32·40…)로 통일한다. 0·1px·2px 미세 보정과 테두리만 예외.',
-            '2. 모서리: 버튼·입력·탭·컨트롤은 8px, 카드·박스·패널·모달은 12px 두 가지만 쓴다. 원형(50%)과 필/배지(999px), 인라인 미세 강조(2px/4px)만 목적에 맞게 유지.',
-            '3. 왼쪽 줄 정렬: 섹션 제목·본문·버튼·아이콘의 왼쪽 기준선을 맞추고, 들여쓰기와 안쪽 여백을 같은 값으로 정리한다.',
-            '4. 아이콘: 아이콘 색은 본문 글자 톤(중간 회색)에 맞춰 차분하게. 강조색을 아이콘에 남발하지 않는다.',
-            '5. 글자 굵기: 700·800·900을 줄이고 본문 400, 제목·강조·버튼 600 위주로. 위계는 글자 크기·색·여백으로 표현한다.',
-            '6. 강조색: 포인트 컬러는 핵심 버튼·핵심 숫자·활성 상태에만 쓰고, 그래프·차트 색도 역할별로 절제한다. 나머지는 무채색과 여백으로 둔다.',
+            '1. 간격: 섹션·카드의 padding·margin·gap은 8px 배수(8·16·24·32·40…)로 통일한다. 좁은 인라인·배지 내부만 4px 배수 허용, 0·1px·2px 미세 보정과 테두리는 예외.',
+            '2. 모서리: 버튼·입력·탭 같은 컨트롤은 8px, 카드·박스·패널·모달은 12px 두 가지만 쓴다. 원형(50%)과 필/배지(999px)만 목적에 맞게 유지.',
+            '3. 정렬: 모든 요소를 16px 그리드 기준선에 맞추고, 섹션 제목·본문·버튼·아이콘의 왼쪽 줄을 한 줄로 일치시킨다. 들여쓰기와 안쪽 여백도 같은 값으로 정리한다.',
+            '4. 글자 위계: 글자 크기는 5단계 스케일(예: 24·20·16·14·12px)로 제한하고, 굵기는 본문 400·제목·강조·버튼 600. 제목만 크게 키워 시선 순서를 분리한다.',
+            '5. 명도 대비: 본문 텍스트는 배경과 4.5:1 이상 대비를 필수로 확보한다. 옅은 회색 글씨·이미지 위 글씨는 대비를 계산해 고친다.',
+            '6. 어포던스: 누를 수 있는 요소에만 버튼·테두리·밑줄로 클릭 신호를 주고, 누를 수 없는 글·아이콘에는 버튼처럼 보이는 스타일을 쓰지 않는다.',
+            '7. 아이콘·강조색: 아이콘 색은 강조색보다 본문 글자 톤(중간 회색)에 맞춰 차분하게. 강조색은 핵심 요소·핵심 값·활성 상태에만 절제해서 쓰고, 나머지는 무채색과 여백으로 둔다.',
+            '8. 레퍼런스 원칙: 레퍼런스는 구성·움직임·섹션 순서만 참고하고, 문구·사진·일러스트는 내 것으로 교체한다. 원본 템플릿·이미지는 그대로 복제하지 않는다.',
             '',
-            '마지막에 바꾼 항목을 6줄로 요약하고, 남은 예외(원형·배지 등)를 한 줄로 알려 줘.'
+            '마지막에 바꾼 항목을 8줄로 요약하고, 남은 예외(원형·배지 등)를 한 줄로 알려 줘.'
           ].join('\n'),
           'unslop-check': [
-            'unslop 6단계 UI 다듬기 체크리스트',
-            '1. 간격 — padding·margin·gap을 4px 배수(4·8·12·16·20·24·32·40…)로 통일 (0·1·2px 미세 보정만 예외)',
-            '2. 모서리 — 버튼·입력·탭·컨트롤 8px, 카드·박스·패널·모달 12px 두 가지만 (원형 50%·필/배지 999px·미세 강조 2~4px 예외)',
-            '3. 왼쪽 줄 정렬 — 섹션 제목·본문·버튼·아이콘의 왼쪽 기준선과 들여쓰기 통일',
-            '4. 아이콘 — 아이콘 색은 본문 글자 톤(중간 회색)에 맞춰 차분하게',
-            '5. 글자 굵기 — 본문 400, 제목·강조·버튼 600 위주 (700·800·900 남발 금지)',
-            '6. 강조색 — 핵심 버튼·핵심 숫자·활성 상태에만 절제, 나머지는 무채색·여백'
+            '통합 디자인 제작 규칙 — 최종 8원칙 체크리스트',
+            '1. 간격 — 섹션·카드 padding·margin·gap 8px 배수 (좁은 인라인·배지 내부만 4px 배수, 0·1·2px 미세 보정 예외)',
+            '2. 모서리 — 컨트롤 8px · 카드/패널 12px 두 가지만 (원형 50%·필/배지 999px 예외)',
+            '3. 정렬 — 16px 그리드 기준선 + 왼쪽 줄 일치 (들여쓰기·안쪽 여백 같은 값)',
+            '4. 글자 위계 — 5단계 크기 스케일(예: 24·20·16·14·12px) + 굵기 400/600, 제목만 크게 해 시선 분리',
+            '5. 명도 대비 — 본문 텍스트 4.5:1 이상 필수',
+            '6. 어포던스 — 누를 수 있는 요소에만 버튼·테두리·밑줄로 클릭 신호',
+            '7. 아이콘·강조색 — 아이콘은 본문 글자 톤, 강조색은 핵심 요소·값에만',
+            '8. 레퍼런스 원칙 — 구성·움직임만 참고, 문구·사진은 내 것으로 교체 (복제 금지)'
           ].join('\n'),
           'theme-factory': [
             '[PPT 테마 적용 — Theme Factory (anthropics/skills)]',
@@ -5001,8 +5091,8 @@
           ].join('\n')
         };
         var SKILL_LABELS = {
-          'unslop-prompt': 'unslop 6단계 UI 다듬기 프롬프트',
-          'unslop-check': 'unslop 6단계 체크리스트',
+          'unslop-prompt': '통합 디자인 제작 규칙 8원칙 프롬프트',
+          'unslop-check': '통합 디자인 규칙 8원칙 체크리스트',
           'theme-factory': 'Theme Factory 테마 프롬프트',
           'frontend-slides': 'Frontend Slides 프롬프트',
           'impeccable': 'Impeccable 감사·다듬기 프롬프트'
