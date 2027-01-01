@@ -315,6 +315,7 @@
     color: var(--muted); text-align: center; line-height: 1.3; white-space: nowrap;
   }
   .sw-note { margin: 8px 0 12px; font-size: 0.72rem; color: var(--muted); }
+  .p-caution { margin: 0 0 16px; padding: 8px 16px; border: 1px solid var(--warn-soft); border-radius: var(--radius-sm); background: var(--warn-soft); color: var(--warn); font-size: 0.76rem; font-weight: 600; line-height: 1.55; }
   .specs { margin: 0 0 12px; padding: 0; border: 0; display: grid; gap: 4px; }
   .specs > div { display: flex; gap: 8px; font-size: 0.81rem; line-height: 1.55; }
   .specs dt { flex: 0 0 72px; color: var(--muted); font-weight: 600; }
@@ -1306,7 +1307,7 @@
         </div>
       </div>
       <h1>디자인 레퍼런스 보관함 <span class="ver-pill">v2.2 포트폴리오·제안서</span></h1>
-      <p class="lead">나중에 레퍼런스가 생각나지 않을 때 바로 열어 눈으로 고르고 꺼내 쓰는 템플릿·레퍼런스 창고입니다. <b>템플릿 19종</b>(기본 15종 + 포트폴리오·제안서 4종)에 <b>컬러·무드 31종</b>(배경 60 · 주 포인트 30 · 보조 포인트 10 · 제3 포인트 멀티 컬러)을 실시간으로 입혀 보고, 크게 보기로 구조를 확인한 뒤 AI 프롬프트나 HTML 뼈대로 바로 복사하세요.</p>
+      <p class="lead">나중에 레퍼런스가 생각나지 않을 때 바로 열어 눈으로 고르고 꺼내 쓰는 템플릿·레퍼런스 창고입니다. <b>템플릿 19종</b>(기본 15종 + 포트폴리오·제안서 4종)에 <b>컬러·무드 33종</b>(배경 60 · 주 포인트 30 · 보조 포인트 10 · 제3 포인트 멀티 컬러)을 실시간으로 입혀 보고, 크게 보기로 구조를 확인한 뒤 AI 프롬프트나 HTML 뼈대로 바로 복사하세요.</p>
     </header>
 
     <div class="legend" aria-label="출처 배지와 주소 안내">
@@ -1338,7 +1339,7 @@
           <span class="mood-current" id="moodCurrent">—</span>
         </div>
         <div class="mood-chips" id="moodChips"></div>
-        <p class="mood-hint">무드 칩을 누르면 갤러리의 모든 미리보기 카드에 배경·주 포인트·보조 포인트·제3 포인트 색과 라운드·그림자가 즉시 바뀝니다. (대표 멀티컬러 무드 10종 + 더보기로 전체 31종)</p>
+        <p class="mood-hint">무드 칩을 누르면 갤러리의 모든 미리보기 카드에 배경·주 포인트·보조 포인트·제3 포인트 색과 라운드·그림자가 즉시 바뀝니다. (대표 멀티컬러 무드 10종 + 더보기로 전체 33종)</p>
       </div>
 
       <div class="tpl-meta-row">
@@ -1951,7 +1952,8 @@
             spacing: '카드 안쪽 18~22px, 요소 간격 12~16px. 약간 빽빽하지만 정렬은 칼같이',
             shadow: '하드 섀도만 사용: 4px 4px 0 #111111 (호버 시 2px 2px로 눌리는 느낌)',
             layout: '스티커처럼 눈에 띄는 카드 그리드, 큰 숫자와 큼직한 버튼. 헤더에 색 띠와 두꺼운 구분선',
-            avoid: '부드러운 회색 그림자, 파스텔 단색, 작은 글씨, 지나치게 얇은 선'
+            avoid: '부드러운 회색 그림자, 파스텔 단색, 작은 글씨, 지나치게 얇은 선',
+            caution: '금융·의료 등 신뢰 중심 화면엔 비추천'
           }),
           P({
             id: 'glass-deep-indigo', name: '글래스모피즘 딥 인디고', hint: '유리 질감 다크', color: 'purple', theme: 'dark',
@@ -1965,7 +1967,8 @@
             spacing: '카드 안쪽 22~26px, 섹션 간 24~32px. 유리 카드 뒤로 배경 그라데이션(#12152B→#1E2450)이 비치도록 여백 확보',
             shadow: '부드러운 확산 그림자(0 20px 48px rgba(4,6,24,.5))와 안쪽 하이라이트(inset 0 1px 0 rgba(255,255,255,.10)). backdrop-filter: blur(14px)는 유리 카드에만',
             layout: '어두운 그라데이션 배경 위에 유리 카드 2~3개를 띄운 구성. 핵심 수치와 차트는 유리 위에서 또렷하게, 배경 장식은 은은한 원·빛무리 정도',
-            avoid: '유리 효과를 모든 요소에 남발, 저대비 글씨, 배경 위에 본문 직접 올리기'
+            avoid: '유리 효과를 모든 요소에 남발, 저대비 글씨, 배경 위에 본문 직접 올리기',
+            caution: '반투명 패널은 하나만 쓰고 여러 겹 겹치지 않기'
           }),
           P({
             id: 'soft-lavender-pastel', name: '소프트 라벤더 파스텔', hint: '파스텔 무드', color: 'purple', theme: 'light',
@@ -2054,7 +2057,7 @@
         ];
 
         /* ================================================================
-           v2.1 · 60·30·10 멀티 컬러 토큰 (기존 21종 + 신규 대표 10종 = 31종)
+           v2.1 · 60·30·10 멀티 컬러 토큰 (기존 21종 + 신규 대표 10종 + v2.2 신규 2종 = 33종)
            - bg(60%) / card / surface2 : 바탕·표면·보조 톤 박스
            - accent(30%)  : 핵심 숫자·주요 버튼·핵심 도형
            - accent2(10%) : 배지·태그·보조 강조 (주 포인트와 다른 색상환)
@@ -2226,6 +2229,34 @@
             shadow: '옅은 쿨그레이 그림자(0 8px 22px rgba(31,41,55,.08))',
             layout: '차콜 타이틀 → 코랄 배지 → 시안 보조 차트의 명료한 대비 레이아웃',
             avoid: '흐릿한 회색 글씨, 파스텔 몰빵, 과한 그림자'
+          }),
+          P({
+            id: 'soft-minimal', name: '소프트 미니멀', hint: '넓은 여백·중립 배경·절제된 그림자', color: 'green', theme: 'light',
+            tags: ['소프트 미니멀', '여백', '중립 배경', '절제된 그림자', '단일 포인트'],
+            mc: { bg: '#F6F5F2', card: '#FFFFFF', surface2: '#ECEAE4', ink: '#232220', muted: '#67645D', line: '#E2DFD8', accent: '#4F6B5E', accentDark: '#3A5246', accent2: '#7B8F84', accent3: '#B5A48C', soft: '#E7EDE8', soft2: '#EFE9DF' },
+            spec: { font: 'Pretendard · 제목 600 · 본문 400', space: '섹션 여백 40~64px · 라운드 16~20px', shadow: '아주 옅은 1단 그림자(0 8px 24px rgba(0,0,0,.05))' },
+            vibe: '넓은 여백과 부드러운 중립 배경, 절제된 그림자, 차분한 단일 포인트 색만 쓰는 소프트 미니멀 UI',
+            accentUse: '차분한 단일 포인트 색(딥세이지 #4F6B5E)만 핵심 버튼·핵심 숫자·선택 상태에 절제해서 쓰고, 나머지는 중립 배경·먹색·여백으로 둔다. 보조 포인트(#7B8F84)와 제3 포인트(#B5A48C)는 같은 채도 낮은 계열의 틴트로만 쓴다',
+            font: 'Pretendard. 제목 600(자간 -0.02em), 본문 400. 큰 제목과 작은 캡션의 크기 차이로 위계를 만들고 굵기는 키우지 않는다',
+            radius: '모서리 16~20px, 버튼·칩은 12px 또는 999px',
+            spacing: '섹션 간 여백 40~64px, 카드 안쪽 24~32px. 넓게 비워 우아하게, 모든 간격은 8px 배수',
+            shadow: '절제된 1단 그림자(0 8px 24px rgba(20,20,18,.05))와 아주 옅은 1px 선(#E2DFD8). 그림자를 두 겹 이상 겹치지 않는다',
+            layout: '한 화면에 메시지 하나. 큰 제목 → 한 줄 설명 → 카드 2~3개. 모든 것을 왼쪽 기준선에 맞추고 중앙 정렬은 표지에만',
+            avoid: '강한 색면, 쨍한 포인트 컬러 2개 이상, 진한 테두리, 여러 겹 그림자, 촘촘한 정보'
+          }),
+          P({
+            id: 'tactile', name: '택타일', hint: '눌리는 3D 버튼·볼륨 숫자·소재감', color: 'orange', theme: 'light',
+            tags: ['택타일', '입체 버튼', '볼륨 숫자', '소재감', '눌림 효과'],
+            mc: { bg: '#EFE8DF', card: '#FBF6EF', surface2: '#E5DCD0', ink: '#2B211A', muted: '#6A5A4E', line: '#D7C9B9', accent: '#C2551F', accentDark: '#9A3F12', accent2: '#8C7A68', accent3: '#E0A85C', soft: '#F7DFD0', soft2: '#EDE4D8' },
+            spec: { font: 'Pretendard · 제목 900 · 볼륨 숫자', space: '여백 24~28px · 라운드 16~20px', shadow: '아래로 두툼한 3D 그림자(0 6px 0) · 윗면 하이라이트' },
+            vibe: '눌릴 것처럼 두툼한 3D 버튼과 튀어나온 볼륨 숫자, 점토·고무 같은 단색 소재감이 살아 있는 택타일 UI',
+            accentUse: '소재감 있는 단색(클레이 오렌지 #C2551F) 하나만 포인트로 쓰고, 버튼·카드의 3D 그림자도 같은 색의 진한 톤(#9A3F12)으로 통일한다. 보조(#8C7A68)·제3(#E0A85C)는 같은 소재의 명암 단계로만 쓴다',
+            font: 'Pretendard. 제목 900(자간 -0.03em), 숫자 900(tabular-nums), 본문 500. 볼륨 숫자는 크게, 누른 듯 살짝 도톰하게',
+            radius: '모서리 16~20px로 둥글고 통통하게. 버튼·입력도 16px 이상',
+            spacing: '카드 안쪽 24~28px, 버튼 높이 48~56px로 크게. 요소 사이 16px, 누르기 좋은 넓은 터치 영역',
+            shadow: '아래로 두툼한 3D 그림자(0 6px 0 #9A3F12)와 윗면 하이라이트(inset 0 2px 0 rgba(255,255,255,.35)). 누르는 순간 그림자가 0 2px 0으로 줄어드는 눌림 효과',
+            layout: '큰 볼륨 숫자 → 통통한 버튼 → 카드. 카드와 버튼 모두 같은 방향(아래)의 그림자로 하나의 조명을 공유',
+            avoid: '납작한 2D 버튼, 여러 색 혼용, 얇은 선, 날카로운 모서리, 과한 네온'
           })
         ];
         NEW_MULTI_PRESETS.forEach(function (p) { PRESETS.push(P(p)); });
@@ -2247,7 +2278,7 @@
 
         function buildPresetPrompt(p) {
           var mc = p.mc;
-          return [
+          var out = [
             '[스타일: ' + p.name + '] ' + p.vibe,
             '- 60·30·10 멀티 컬러 토큰:',
             '  · 배경 60% ' + mc.bg + ' / 카드 ' + mc.card + ' / 보조 톤 박스 ' + mc.surface2 + ' / 기본 글자 ' + mc.ink + ' / 보조 글자 ' + mc.muted + ' / 구분선 ' + mc.line,
@@ -2261,7 +2292,9 @@
             '- 레이아웃 원칙: ' + p.layout,
             '- 피할 것: ' + p.avoid,
             '- 출력: HTML + CSS + 바닐라 JS만 담긴 단일 HTML 파일. 외부 폰트·CDN·라이브러리 없이 360px~1280px 반응형으로, 가로 스크롤 없이 동작하게.'
-          ].join('\n');
+          ];
+          if (p.caution) out.splice(out.length - 1, 0, '- 주의: ' + p.caution);
+          return out.join('\n');
         }
         PRESETS.forEach(function (p) { p.prompt = buildPresetPrompt(p); });
         var PRESET_BY_ID = {};
@@ -4030,7 +4063,9 @@
           'clean-black-lime': '블랙 & 라임',
           'sunset-orange-teal': '선셋 오렌지',
           'burgundy-sage': '버건디 & 세이지',
-          'charcoal-coralpop': '차콜 & 코랄팝'
+          'charcoal-coralpop': '차콜 & 코랄팝',
+          'soft-minimal': '소프트 미니멀',
+          'tactile': '택타일'
         };
         /* v2.1 대표 퀵 무드 10종: 색상·온도·분위기가 서로 겹치지 않는 멀티 컬러 60·30·10 팔레트 */
         var QUICK_MOODS = [
@@ -4039,6 +4074,7 @@
         ];
         var MOOD_SHADOW = {
           'neo-brutal-pop': 'hard',
+          'tactile': 'tactile',
           'editorial-magazine': 'none', 'editorial-terracotta': 'none', 'burgundy-sage': 'none',
           'navy-gold-report': 'none', 'navy-slate-report': 'none', 'clean-black-lime': 'none',
           'charcoal-coralpop': 'none', 'swiss-grid-type': 'none', 'natural-beige': 'none',
@@ -4047,7 +4083,7 @@
         };
         var MOOD_WEIGHT = {
           'natural-beige': 600, 'swiss-grid-type': 900, 'neo-brutal-pop': 900, 'editorial-magazine': 700,
-          'charcoal-coralpop': 900, 'clean-black-lime': 900
+          'charcoal-coralpop': 900, 'clean-black-lime': 900, 'soft-minimal': 600, 'tactile': 900
         };
         var MOOD_FONT = {
           'editorial-magazine': 'serif', 'editorial-terracotta': 'serif', 'retro-terminal-green': 'mono'
@@ -4132,7 +4168,7 @@
           var accentDark = exact('진한 포인트') || exact('보조 포인트') || accent;
           var accent2 = exact('보조 포인트') || accentDark;
           var soft = incl('연한 포인트') || (m.theme === 'dark' ? '#1c2545' : '#e9eeff');
-          /* mc(60·30·10 멀티 컬러 토큰)가 있으면 그것을 사용한다 (모든 31종에 존재) */
+          /* mc(60·30·10 멀티 컬러 토큰)가 있으면 그것을 사용한다 (모든 33종에 존재) */
           var mc = m.mc;
           if (mc) {
             bg = mc.bg; card = mc.card; ink = mc.ink; line = mc.line;
@@ -4150,6 +4186,7 @@
           var r = rMatch ? parseInt(rMatch[1], 10) : 12;
           var sh = MOOD_SHADOW[m.id] || 'soft';
           var cardShadow = sh === 'hard' ? '0.24em 0.24em 0 var(--pv-ink)'
+            : sh === 'tactile' ? '0 0.36em 0 var(--pv-accent-dark, var(--pv-accent)), inset 0 0.18em 0 rgba(255,255,255,0.28)'
             : sh === 'none' ? 'none'
             : (m.theme === 'dark' ? '0 0.5em 1.4em rgba(0,0,0,0.45)' : '0 0.18em 0.7em rgba(15,23,42,0.08)');
           var fKind = MOOD_FONT[m.id];
@@ -4183,6 +4220,7 @@
         function shadowDesc(m) {
           var sh = MOOD_SHADOW[m.id] || 'soft';
           if (sh === 'hard') return '하드 섀도 4px 4px 0 (짙은 잉크색)';
+          if (sh === 'tactile') return '아래로 두툼한 3D 그림자(0 6px 0 진한 포인트색) + 윗면 하이라이트';
           if (sh === 'none') return '그림자 없음 · 1px 얇은 선과 명도차로 구분';
           return m.theme === 'dark' ? '어두운 확산 그림자 · 얇은 선' : '옅은 그림자 · 얇은 선';
         }
@@ -4881,7 +4919,7 @@
             if (presetState.color !== 'all' && p.color !== presetState.color) return false;
             if (presetState.theme !== 'all' && p.theme !== presetState.theme) return false;
             if (!terms.length) return true;
-            var hay = [p.name, p.hint, p.tags.join(' '), p.palette.map(function (c) { return c.h; }).join(' '), p.font, p.layout, p.avoid, p.prompt].join(' ').toLowerCase();
+            var hay = [p.name, p.hint, p.tags.join(' '), p.palette.map(function (c) { return c.h; }).join(' '), p.font, p.layout, p.avoid, p.caution || '', p.prompt].join(' ').toLowerCase();
             return terms.every(function (t) { return hay.indexOf(t) !== -1; });
           });
         }
@@ -4902,6 +4940,7 @@
               '<p class="p-hint">' + esc(p.hint) + ' · ' + esc(cat ? cat.label : '') + ' · <span class="theme-tag">' + (p.theme === 'dark' ? '다크' : '라이트') + '</span></p></div>' +
               '<div class="swatches" role="group" aria-label="' + esc(p.name + ' 색상 팔레트') + '">' + sw + '</div>' +
               '<p class="sw-note">색상 칩을 누르면 Hex가 복사됩니다</p>' +
+              (p.caution ? '<p class="p-caution">⚠ ' + esc(p.caution) + '</p>' : '') +
               '<dl class="specs">' +
                 '<div><dt>폰트</dt><dd>' + esc(p.spec.font) + '</dd></div>' +
                 '<div><dt>여백·라운드</dt><dd>' + esc(p.spec.space) + '</dd></div>' +
