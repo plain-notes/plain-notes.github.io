@@ -204,7 +204,7 @@
               <tbody id="breakdownBody"></tbody>
             </table>
           </div>
-          <p class="disclaimer"><strong>참고용 모의 계산입니다.</strong> 계산 결과는 예상 세액공제액이며 <strong>최종 환급액이 아닙니다</strong>. 세액공제는 결정세액(내야 할 소득세)을 넘을 수 없고(한도 초과·산출세액 부족으로 공제받지 못한 기부금은 다음 과세기간 개시일부터 10년 이내 이월 가능), 실제 공제액은 부양가족·다른 세액공제·소득 요건에 따라 달라질 수 있습니다. 지방소득세는 소득세 세액공제액의 10%로 함께 줄어드는 것을 가정해 표시했습니다.</p>
+          <p class="disclaimer"><strong>참고용 모의 계산입니다.</strong> 계산 결과는 예상 세액공제액이며 <strong>최종 환급액이 아닙니다</strong>. 세액공제는 결정세액(내야 할 소득세)을 넘을 수 없고, 한도 초과분뿐 아니라 여러 세액공제를 합친 금액이 산출세액을 넘어 그 초과액에 기부금 세액공제액이 포함된 경우 그 기부금도 다음 과세기간 개시일부터 10년 이내에 이월해 공제할 수 있습니다(이월되는 기부금은 일반기부금 등이고 정치자금·고향사랑·우리사주조합기부금은 제외, 소득세법 제61조 제2항 단서). 실제 공제액은 부양가족·다른 세액공제·소득 요건에 따라 달라질 수 있습니다. 지방소득세는 소득세 세액공제액의 10%로 함께 줄어드는 것을 가정해 표시했습니다.</p>
         </div>
       </section>
 
@@ -567,7 +567,7 @@
       // 종교단체 기부금 한도 안내
       if (r.religion > 0 && r.religion > r.eligReligion) {
         show('religionNotice', true);
-        setText('religionText', '종교단체 기부금 ' + fmt(r.religion) + ' 중 공제대상은 ' + fmt(r.eligReligion) + '이에요. 일반기부금 한도액(근로소득금액의 10% + 근로소득금액의 20%와 종교단체 외 기부금 중 적은 금액 = ' + fmt(r.capGeneral) + ')을 넘은 ' + fmt(r.religion - r.eligReligion) + '은 다음 해부터 10년 이내에 이월해 공제할 수 있어요.');
+        setText('religionText', '종교단체 기부금 ' + fmt(r.religion) + ' 중 공제대상은 ' + fmt(r.eligReligion) + '이에요. 일반기부금 한도액(근로소득금액의 10% + 근로소득금액의 20%와 종교단체 외 기부금 중 적은 금액 = ' + fmt(r.capGeneral) + ')을 넘은 ' + fmt(r.religion - r.eligReligion) + '은 다음 해부터 10년 이내에 이월해 공제할 수 있어요. 이월되는 기부금은 일반기부금(종교단체·종교단체 외) 등이고 정치자금·고향사랑·우리사주조합기부금은 이월되지 않아요. 한도 초과분뿐 아니라 여러 세액공제를 합친 금액이 산출세액을 넘어 그 초과액에 기부금 세액공제액이 포함된 경우 그 기부금도 다음 과세기간 개시일부터 10년 이내에 이월해 공제할 수 있어요(소득세법 제61조 제2항 단서).');
       } else {
         show('religionNotice', false);
       }
@@ -576,13 +576,13 @@
       var overGeneral = (r.general - r.eligGeneral);
       if (r.general > 0 && overGeneral > 0) {
         show('donationCapNotice', true);
-        setText('donationCapText', '일반기부금(종교단체 외) ' + fmt(r.general) + ' 중 공제대상은 ' + fmt(r.eligGeneral) + '이에요. ' + (r.religion > 0 ? '일반기부금 한도액(근로소득금액의 10% + 근로소득금액의 20%와 종교단체 외 기부금 중 적은 금액)' : '한도(근로소득금액의 30%)') + ' ' + fmt(r.capGeneral) + '을 넘은 ' + fmt(overGeneral) + '은 다음 해부터 10년 이내에 이월해 공제할 수 있어요.');
+        setText('donationCapText', '일반기부금(종교단체 외) ' + fmt(r.general) + ' 중 공제대상은 ' + fmt(r.eligGeneral) + '이에요. ' + (r.religion > 0 ? '일반기부금 한도액(근로소득금액의 10% + 근로소득금액의 20%와 종교단체 외 기부금 중 적은 금액)' : '한도(근로소득금액의 30%)') + ' ' + fmt(r.capGeneral) + '을 넘은 ' + fmt(overGeneral) + '은 다음 해부터 10년 이내에 이월해 공제할 수 있어요. 이월되는 기부금은 일반기부금(종교단체·종교단체 외) 등이고 정치자금·고향사랑·우리사주조합기부금은 이월되지 않아요. 한도 초과분뿐 아니라 여러 세액공제를 합친 금액이 산출세액을 넘어 그 초과액에 기부금 세액공제액이 포함된 경우 그 기부금도 다음 과세기간 개시일부터 10년 이내에 이월해 공제할 수 있어요(소득세법 제61조 제2항 단서).');
       } else if (r.hometown > 0 && r.hometown > r.eligHometown) {
         show('donationCapNotice', true);
-        setText('donationCapText', '고향사랑기부금 ' + fmt(r.hometown) + ' 중 한도 ' + fmt(r.eligHometown) + '만 공제대상입니다. 한도 초과분은 이월되지 않습니다.');
+        setText('donationCapText', '고향사랑기부금 ' + fmt(r.hometown) + ' 중 한도 ' + fmt(r.eligHometown) + '만 공제대상입니다. 고향사랑기부금은 이월공제 대상이 아니어서 한도 초과분은 이월되지 않습니다.');
       } else if (r.political > 0 && r.political > r.eligPolitical) {
         show('donationCapNotice', true);
-        setText('donationCapText', '정치자금기부금 ' + fmt(r.political) + ' 중 근로소득금액 한도 ' + fmt(r.eligPolitical) + '만 공제대상입니다.');
+        setText('donationCapText', '정치자금기부금 ' + fmt(r.political) + ' 중 근로소득금액 한도 ' + fmt(r.eligPolitical) + '만 공제대상입니다. 정치자금기부금은 이월공제 대상이 아니어서 한도 초과분은 이월되지 않습니다.');
       } else {
         show('donationCapNotice', false);
       }
