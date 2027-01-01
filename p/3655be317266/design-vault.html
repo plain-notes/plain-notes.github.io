@@ -499,7 +499,7 @@
   /* template cards */
   .tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(286px, 1fr)); gap: 16px; align-items: start; }
   .t-card {
-    display: flex; flex-direction: column; min-width: 0;
+    display: flex; flex-direction: column; min-width: 0; container-type: inline-size;
     padding: 12px; border: 1px solid var(--line); border-radius: var(--radius);
     background: var(--surface); box-shadow: var(--shadow);
   }
@@ -531,22 +531,27 @@
     background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-soft);
     font-size: 0.68rem; font-weight: 600; line-height: 1.55; white-space: nowrap;
   }
-  .t-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 8px; }
-  .t-actions .btn { min-height: 32px; padding: 4px 8px; font-size: 0.74rem; border-radius: var(--radius-sm); }
+  .t-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-top: auto; padding-top: 8px; }
+  .t-actions .btn { min-width: 0; min-height: 32px; padding: 4px 8px; font-size: 0.74rem; border-radius: var(--radius-sm); white-space: nowrap; }
   .t-audience { margin: 0; font-size: 0.74rem; font-weight: 600; color: var(--ink-soft); line-height: 1.5; }
   .t-rec { display: flex; flex-direction: column; gap: 4px; padding-top: 4px; }
   .t-rec-font { font-size: 0.7rem; font-weight: 600; color: var(--muted); line-height: 1.5; }
-  .t-swatches { display: flex; flex-wrap: wrap; gap: 4px; }
+  .t-swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .t-swatches:has(> .t-swatch:nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .t-swatch {
-    display: inline-flex; align-items: center; gap: 4px;
-    min-height: 28px; padding: 4px 8px;
+    display: inline-flex; align-items: center; justify-content: flex-start; gap: 4px;
+    min-width: 0; min-height: 28px; padding: 4px;
     border: 1px solid var(--line); border-radius: var(--radius-sm);
     background: var(--surface-2); color: var(--ink-soft);
     font: inherit; font-size: 0.68rem; font-weight: 600; cursor: pointer; line-height: 1.3;
   }
   .t-swatch:hover { border-color: var(--line-strong); }
   .t-swatch i { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(15, 23, 42, 0.14); }
-  .t-swatch code { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0; }
+  .t-swatch code { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0; white-space: nowrap; }
+  @container (max-width: 312px) {
+    .t-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .t-swatches:has(> .t-swatch:nth-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   .modal-rec-line { margin: 0 0 8px; font-size: 0.84rem; line-height: 1.6; color: var(--ink-soft); }
   .modal-steps { margin: 0 0 8px; padding-left: 16px; color: var(--ink-soft); font-size: 0.84rem; line-height: 1.65; }
   .modal-steps li { margin-bottom: 2px; }
@@ -1153,145 +1158,169 @@
   .pv-warn p { margin-top: 0.08em; font-size: 0.96em; color: var(--pv-muted); line-height: 1.5; }
 
   /* ============================================================
-     P1 · 포트폴리오 — 케이스 스터디 에디토리얼 (16:9)
-     오프화이트 바탕 + 먹색 타이포 + 포인트 1색, KPI 3개는 오른쪽 열
+       P1 · 포트폴리오 — 케이스 스터디 에디토리얼 (16:9)
+       오프화이트 바탕 + 먹색 타이포 + 포인트 1색 · 좌 55%(제목·요약·태그) / 우 45%(KPI 3장 균등)
+       상하 대칭 여백 + 수직 중앙 정렬 · 기준 글자 1.5cqw(카드·모달 동일 비율)
      ============================================================ */
-  .pv-pf-ed { padding: 3.4em 4em 2.8em; }
-  .pv-pf-ed-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 1.1em; border-bottom: 0.09em solid var(--pv-line); }
+  .pv-16-9 > .pv-inner.pv-pf-ed { font-size: 1.5cqw; }
+  .pv-pf-ed { padding: 2.1em 2.4em 1.9em; }
+  .pv-pf-ed-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.9em; border-bottom: 0.1em solid var(--pv-line); }
   .pv-pf-ed-kicker { display: inline-flex; align-items: center; gap: 0.6em; font-size: 0.98em; font-weight: 800; letter-spacing: 0.1em; color: var(--pv-accent-dark, var(--pv-accent)); }
   .pv-pf-ed-kicker i { width: 0.62em; height: 0.62em; border-radius: 50%; background: var(--pv-accent); }
-  .pv-pf-ed-body { flex: 1; display: grid; grid-template-columns: 1.32fr 0.95fr; gap: 2.4em; align-items: center; min-height: 0; padding: 1.4em 0 1.2em; }
-  .pv-pf-ed-main { min-width: 0; }
-  .pv-pf-ed-label { font-size: 1em; font-weight: 700; letter-spacing: 0.08em; color: var(--pv-muted); margin-bottom: 0.55em; }
-  .pv-pf-ed-title { font-size: 4.35em; line-height: 1.1; letter-spacing: -0.045em; font-weight: var(--pv-w, 800); }
-  .pv-pf-ed-title .pv-hl { background: linear-gradient(transparent 76%, var(--pv-soft) 76%); padding: 0 0.04em; }
-  .pv-pf-ed-desc { margin-top: 0.85em; font-size: 1.18em; line-height: 1.55; color: var(--pv-muted); max-width: 23em; }
-  .pv-pf-ed-meta { display: flex; gap: 1.8em; margin-top: 1.3em; font-size: 0.98em; color: var(--pv-muted); font-weight: 600; }
-  .pv-pf-ed-meta b { color: var(--pv-ink); font-weight: 800; margin-left: 0.3em; }
-  .pv-pf-ed-side { display: grid; gap: 0.7em; align-content: center; min-width: 0; }
-  .pv-pf-ed-kpi { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0.1em 0.8em; padding: 0.85em 1.05em; border: 0.09em solid var(--pv-line); border-left: 0.3em solid var(--pv-accent); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); }
+  .pv-pf-ed-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.22fr 1fr; gap: 1.7em; align-items: stretch; padding: 1.45em 0 1.35em; }
+  .pv-pf-ed-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+  .pv-pf-ed-label { font-size: 1.1em; font-weight: 700; letter-spacing: 0.08em; color: var(--pv-muted); margin: 0 0 0.45em; }
+  .pv-pf-ed-title { font-size: 4.6em; line-height: 1.08; letter-spacing: -0.045em; font-weight: var(--pv-w, 800); }
+  .pv-pf-ed-title .pv-hl { background: linear-gradient(transparent 74%, var(--pv-soft) 74%); padding: 0 0.04em; }
+  .pv-pf-ed-desc { margin-top: 0.65em; font-size: 1.3em; line-height: 1.5; color: var(--pv-muted); max-width: 24em; }
+  .pv-pf-ed-meta { display: flex; flex-wrap: wrap; gap: 0.45em 0.55em; margin-top: 1.0em; font-size: 1.0em; font-weight: 600; }
+  .pv-pf-ed-meta span { display: inline-flex; align-items: center; padding: 0.3em 0.85em; border-radius: 99em; background: var(--pv-surface-2); border: 0.08em solid var(--pv-line); color: var(--pv-muted); white-space: nowrap; }
+  .pv-pf-ed-meta b { color: var(--pv-ink); font-weight: 800; margin-left: 0.35em; }
+  .pv-pf-ed-side { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 0.75em; min-width: 0; min-height: 0; }
+  .pv-pf-ed-kpi { display: grid; grid-template-columns: 1fr auto; align-items: center; align-content: center; gap: 0.1em 0.8em; min-height: 0; padding: 0.6em 1.05em; border: 0.09em solid var(--pv-line); border-left: 0.32em solid var(--pv-accent); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); }
   .pv-pf-ed-kpi:nth-child(2) { border-left-color: var(--pv-accent2, var(--pv-accent)); }
   .pv-pf-ed-kpi:nth-child(3) { border-left-color: var(--pv-accent3, var(--pv-accent2)); }
-  .pv-pf-ed-kpi span { font-size: 0.98em; font-weight: 700; color: var(--pv-muted); }
-  .pv-pf-ed-kpi b { font-size: 2.15em; font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; color: var(--pv-accent-dark, var(--pv-accent)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pv-pf-ed-kpi span { font-size: 1.12em; font-weight: 700; color: var(--pv-muted); }
+  .pv-pf-ed-kpi b { font-size: 2.55em; font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; color: var(--pv-accent-dark, var(--pv-accent)); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .pv-pf-ed-kpi:nth-child(2) b { color: var(--pv-accent2-text, var(--pv-accent-dark)); }
   .pv-pf-ed-kpi:nth-child(3) b { color: var(--pv-accent3-text, var(--pv-accent-dark)); }
-  .pv-pf-ed-kpi em { grid-column: 1 / -1; font-style: normal; font-size: 0.82em; color: var(--pv-muted); font-weight: 600; }
-  .pv-pf-ed-foot { display: flex; align-items: center; gap: 1.1em; padding-top: 1em; border-top: 0.09em solid var(--pv-line); font-size: 0.98em; color: var(--pv-muted); font-weight: 600; }
+  .pv-pf-ed-kpi em { grid-column: 1 / -1; font-style: normal; font-size: 0.95em; line-height: 1.3; color: var(--pv-muted); font-weight: 600; }
+  .pv-pf-ed-foot { display: flex; align-items: center; gap: 1.1em; padding-top: 0.9em; border-top: 0.1em solid var(--pv-line); font-size: 1.0em; color: var(--pv-muted); font-weight: 600; }
   .pv-pf-ed-rule { flex: 1; height: 0.08em; background: var(--pv-line); }
 
   /* ============================================================
-     P2 · 포트폴리오 — 벤토 그리드 쇼케이스 (16:10)
-     4열 × 3행 비대칭 카드: 프로필 · 수치 배지 2개 · 대표작 3개 · 핵심 역량
+       P2 · 포트폴리오 — 벤토 그리드 쇼케이스 (16:10)
+       4열 × 3행 비대칭 카드: 프로필 · 수치 배지 2개 · 대표작 3개 · 핵심 역량
+       카드 안쪽을 위·아래 균형(space-between)으로 채우고 수치·대표작 글자를 키움 · 기준 글자 1.55cqw
      ============================================================ */
-  .pv-pf-bento { padding: 2.4em; }
-  .pv-pf-bento-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1.05fr 1fr 1fr; gap: 0.8em; }
-  .pv-pf-bento-card { min-width: 0; min-height: 0; padding: 1.1em 1.2em; border: 0.08em solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); overflow: hidden; }
+  .pv-16-10 > .pv-inner.pv-pf-bento { font-size: 1.55cqw; }
+  .pv-pf-bento { padding: 1.6em; }
+  .pv-pf-bento-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1.02fr 1fr 1fr; gap: 0.7em; }
+  .pv-pf-bento-card { min-width: 0; min-height: 0; padding: 1.0em 1.1em; border: 0.08em solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); overflow: hidden; }
   .pv-pf-bento-me { grid-column: 1 / 3; grid-row: 1; display: flex; flex-direction: column; }
-  .pv-pf-bento-stat { grid-row: 1; display: flex; flex-direction: column; justify-content: center; }
+  .pv-pf-bento-stat { grid-row: 1; display: flex; flex-direction: column; justify-content: space-between; }
   .pv-pf-bento-s1 { grid-column: 3; }
   .pv-pf-bento-s2 { grid-column: 4; background: var(--pv-accent); border-color: transparent; color: var(--pv-on-accent, #ffffff); }
-  .pv-pf-bento-feat { grid-column: 1 / 3; grid-row: 2 / 4; display: flex; flex-direction: column; gap: 0.8em; }
-  .pv-pf-bento-wide { grid-column: 3 / 5; grid-row: 2; display: flex; align-items: center; gap: 0.9em; }
-  .pv-pf-bento-small { grid-column: 3; grid-row: 3; display: flex; flex-direction: column; gap: 0.7em; }
-  .pv-pf-bento-skill { grid-column: 4; grid-row: 3; display: flex; flex-direction: column; gap: 0.6em; }
-  .pv-pf-bento-eyebrow { font-size: 0.74em; font-weight: 800; letter-spacing: 0.1em; color: var(--pv-accent-dark, var(--pv-accent)); }
-  .pv-pf-bento-name { font-size: 2.9em; font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; margin-top: 0.14em; }
-  .pv-pf-bento-role { margin-top: 0.28em; font-size: 0.98em; font-weight: 700; color: var(--pv-accent-dark, var(--pv-accent)); }
-  .pv-pf-bento-line { margin-top: 0.32em; font-size: 0.92em; line-height: 1.45; color: var(--pv-muted); }
-  .pv-pf-bento-contact { margin-top: auto; align-self: flex-start; padding: 0.34em 0.8em; border-radius: 99em; background: var(--pv-soft); color: var(--pv-accent-dark, var(--pv-accent)); font-size: 0.82em; font-weight: 800; white-space: nowrap; }
-  .pv-pf-bento-stat b { font-size: 2.9em; font-weight: 900; letter-spacing: -0.045em; line-height: 1.1; color: var(--pv-accent-dark, var(--pv-accent)); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .pv-pf-bento-stat span { margin-top: 0.25em; font-size: 0.95em; font-weight: 800; }
-  .pv-pf-bento-stat em { margin-top: 0.2em; font-style: normal; font-size: 0.76em; font-weight: 600; color: var(--pv-muted); }
+  .pv-pf-bento-feat { grid-column: 1 / 3; grid-row: 2 / 4; display: flex; flex-direction: column; gap: 0.75em; }
+  .pv-pf-bento-wide { grid-column: 3 / 5; grid-row: 2; display: flex; align-items: center; gap: 0.85em; }
+  .pv-pf-bento-small { grid-column: 3; grid-row: 3; display: flex; flex-direction: column; justify-content: space-between; gap: 0.55em; }
+  .pv-pf-bento-skill { grid-column: 4; grid-row: 3; display: flex; flex-direction: column; justify-content: space-between; gap: 0.5em; }
+  .pv-pf-bento-eyebrow { font-size: 0.85em; font-weight: 800; letter-spacing: 0.1em; color: var(--pv-accent-dark, var(--pv-accent)); }
+  .pv-pf-bento-name { font-size: 3.2em; font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; margin-top: 0.1em; }
+  .pv-pf-bento-role { margin-top: 0.18em; font-size: 1.05em; font-weight: 700; color: var(--pv-accent-dark, var(--pv-accent)); }
+  .pv-pf-bento-line { margin-top: 0.22em; font-size: 1.0em; line-height: 1.4; color: var(--pv-muted); }
+  .pv-pf-bento-contact { margin-top: auto; align-self: flex-start; padding: 0.3em 0.8em; border-radius: 99em; background: var(--pv-soft); color: var(--pv-accent-dark, var(--pv-accent)); font-size: 0.9em; font-weight: 800; white-space: nowrap; }
+  .pv-pf-bento-stat b { font-size: 3.5em; font-weight: 900; letter-spacing: -0.045em; line-height: 1.0; color: var(--pv-accent-dark, var(--pv-accent)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pv-pf-bento-statfoot { display: flex; flex-direction: column; gap: 0.1em; }
+  .pv-pf-bento-stat span { font-size: 1.1em; font-weight: 800; line-height: 1.25; }
+  .pv-pf-bento-stat em { font-style: normal; font-size: 0.9em; line-height: 1.3; font-weight: 600; color: var(--pv-muted); }
   .pv-pf-bento-s2 b { color: var(--pv-on-accent, #ffffff); }
   .pv-pf-bento-s2 em { color: var(--pv-on-accent, #ffffff); opacity: 0.82; }
   .pv-pf-bento-thumb { position: relative; flex: 1; min-height: 0; border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-soft); border: 0.08em solid var(--pv-line); overflow: hidden; }
-  .pv-pf-bento-thumb span { position: absolute; left: 12%; right: 12%; top: 16%; bottom: -12%; border-radius: 0.7em 0.7em 0 0; background: var(--pv-card); border: 0.08em solid var(--pv-line); }
-  .pv-pf-bento-thumb i { position: absolute; left: 20%; height: 0.5em; border-radius: 99em; background: var(--pv-accent); }
-  .pv-pf-bento-thumb i:nth-of-type(1) { top: 30%; width: 34%; }
-  .pv-pf-bento-thumb i:nth-of-type(2) { top: 40%; width: 22%; background: var(--pv-accent2, var(--pv-accent)); }
-  .pv-pf-bento-thumb i:nth-of-type(3) { top: 50%; width: 42%; background: var(--pv-line); }
-  .pv-pf-bento-mini { position: relative; flex: none; width: 7.2em; height: 7.2em; border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-soft2); border: 0.08em solid var(--pv-line); overflow: hidden; }
-  .pv-pf-bento-mini i { position: absolute; left: 22%; right: 22%; border-radius: 0.4em; background: var(--pv-card); border: 0.08em solid var(--pv-line); }
-  .pv-pf-bento-mini i:nth-child(1) { top: 24%; height: 2.1em; }
-  .pv-pf-bento-mini i:nth-child(2) { top: 56%; height: 1.1em; background: var(--pv-accent2, var(--pv-accent)); border-color: transparent; }
-  .pv-pf-bento-small .pv-pf-bento-mini { width: 100%; height: 5.4em; }
-  .pv-pf-bento-info { min-width: 0; display: flex; flex-direction: column; gap: 0.12em; flex: 1; }
-  .pv-pf-bento-info .pv-pf-bento-num { font-size: 0.74em; font-weight: 800; letter-spacing: 0.08em; color: var(--pv-accent2-text, var(--pv-accent-dark)); }
-  .pv-pf-bento-info b { font-size: 1.12em; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
-  .pv-pf-bento-info span { font-size: 0.8em; color: var(--pv-muted); font-weight: 600; }
-  .pv-pf-bento-badge { flex: none; font-style: normal; font-size: 1.05em; font-weight: 800; padding: 0.28em 0.62em; border-radius: 0.5em; background: var(--pv-soft); color: var(--pv-accent-dark, var(--pv-accent)); white-space: nowrap; }
+  .pv-pf-bento-thumb span { position: absolute; left: 11%; right: 11%; top: 14%; bottom: -10%; border-radius: 0.8em 0.8em 0 0; background: var(--pv-card); border: 0.08em solid var(--pv-line); }
+  .pv-pf-bento-thumb span::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: 22%; height: 1.5em; border-radius: 0.5em; background: var(--pv-accent); opacity: 0.92; }
+  .pv-pf-bento-thumb i { position: absolute; left: 19%; height: 0.55em; border-radius: 99em; background: var(--pv-accent); }
+  .pv-pf-bento-thumb i:nth-of-type(1) { top: 27%; width: 40%; }
+  .pv-pf-bento-thumb i:nth-of-type(2) { top: 37%; width: 26%; background: var(--pv-accent2, var(--pv-accent)); }
+  .pv-pf-bento-thumb i:nth-of-type(3) { top: 47%; width: 48%; background: var(--pv-line); }
+  .pv-pf-bento-mini { position: relative; flex: none; width: 6.8em; height: 6.8em; border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-soft2); border: 0.08em solid var(--pv-line); overflow: hidden; }
+  .pv-pf-bento-mini i { position: absolute; left: 18%; right: 18%; border-radius: 0.4em; background: var(--pv-card); border: 0.08em solid var(--pv-line); }
+  .pv-pf-bento-mini i:nth-child(1) { top: 20%; height: 2.1em; }
+  .pv-pf-bento-mini i:nth-child(2) { top: 58%; height: 1.15em; background: var(--pv-accent2, var(--pv-accent)); border-color: transparent; }
+  .pv-pf-bento-small .pv-pf-bento-mini { width: 100%; height: 4.2em; }
+  .pv-pf-bento-small .pv-pf-bento-mini i:nth-child(1) { top: 18%; height: 1.7em; }
+  .pv-pf-bento-small .pv-pf-bento-mini i:nth-child(2) { top: 60%; height: 0.85em; }
+  .pv-pf-bento-info { min-width: 0; display: flex; flex-direction: column; gap: 0.08em; flex: 1; }
+  .pv-pf-bento-info .pv-pf-bento-num { font-size: 0.85em; font-weight: 800; letter-spacing: 0.08em; color: var(--pv-accent2-text, var(--pv-accent-dark)); }
+  .pv-pf-bento-info b { font-size: 1.35em; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .pv-pf-bento-info span { font-size: 0.95em; line-height: 1.3; color: var(--pv-muted); font-weight: 600; }
+  .pv-pf-bento-small .pv-pf-bento-info b { font-size: 1.2em; }
+  .pv-pf-bento-badge { flex: none; font-style: normal; font-size: 1.15em; font-weight: 800; padding: 0.28em 0.62em; border-radius: 0.5em; background: var(--pv-soft); color: var(--pv-accent-dark, var(--pv-accent)); white-space: nowrap; }
   .pv-pf-bento-feat-foot { display: flex; align-items: center; gap: 0.8em; }
   .pv-pf-bento-feat-foot .pv-pf-bento-info { flex: 1; }
-  .pv-pf-bento-feat-foot .pv-pf-bento-info b { font-size: 1.3em; }
-  .pv-pf-bento-chips { display: flex; flex-wrap: wrap; gap: 0.4em; }
-  .pv-pf-bento-chips span { padding: 0.28em 0.66em; border-radius: 99em; background: var(--pv-soft); color: var(--pv-accent-dark, var(--pv-accent)); font-size: 0.82em; font-weight: 800; white-space: nowrap; }
+  .pv-pf-bento-feat-foot .pv-pf-bento-info b { font-size: 1.6em; }
+  .pv-pf-bento-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4em; }
+  .pv-pf-bento-chips span { padding: 0.28em 0.5em; border-radius: 99em; background: var(--pv-soft); color: var(--pv-accent-dark, var(--pv-accent)); font-size: 0.9em; font-weight: 800; white-space: nowrap; text-align: center; }
 
   /* ============================================================
-     R1 · 제안서 — 비즈니스 임팩트 컨설팅 B2B (16:9)
-     Executive Summary: 결론 제목 + 현황·문제 3줄 + 3단계 실행·예산 + 기대효과 배지
+       R1 · 제안서 — 비즈니스 임팩트 컨설팅 B2B (16:9)
+       Executive Summary: 먹색 헤더 밴드(배지·메타·결론 제목) + 현황·문제 카드 3줄 + 3단계 실행·예산 카드 + 전체 너비 기대효과 바
+       좌우 카드 높이 동일 · 상하 여백 축소 · 기준 글자 1.5cqw
      ============================================================ */
-  .pv-pr-biz { padding: 3.2em 4em 2.6em; }
-  .pv-pr-biz-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.6em; padding-bottom: 1.3em; border-bottom: 0.11em solid var(--pv-ink); }
-  .pv-pr-biz-title { margin-top: 0.32em; font-size: 3.55em; line-height: 1.13; letter-spacing: -0.04em; font-weight: var(--pv-w, 800); }
-  .pv-pr-biz-title .pv-hl { color: var(--pv-accent-dark, var(--pv-accent)); }
-  .pv-pr-biz-meta { flex: none; padding-top: 0.2em; font-size: 0.92em; line-height: 1.65; color: var(--pv-muted); font-weight: 600; text-align: right; white-space: nowrap; }
-  .pv-pr-biz-meta b { color: var(--pv-ink); font-weight: 800; margin-right: 0.45em; }
-  .pv-pr-biz-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 0.86fr 1.4fr; gap: 2em; padding: 1.25em 0 1.15em; align-content: center; }
-  .pv-pr-biz-k { display: block; font-size: 0.88em; font-weight: 800; letter-spacing: 0.08em; color: var(--pv-accent-dark, var(--pv-accent)); padding-bottom: 0.5em; margin-bottom: 0.65em; border-bottom: 0.09em solid var(--pv-line); }
-  .pv-pr-biz-problem ul { margin: 0; padding: 0; display: grid; gap: 0.62em; }
-  .pv-pr-biz-problem li { position: relative; padding-left: 1em; font-size: 1.02em; line-height: 1.45; color: var(--pv-ink); font-weight: 500; }
-  .pv-pr-biz-problem li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.34em; height: 0.34em; border-radius: 50%; background: var(--pv-accent2, var(--pv-accent)); }
+  .pv-16-9 > .pv-inner.pv-pr-biz { font-size: 1.5cqw; }
+  .pv-pr-biz { padding: 1.9em 2.2em 1.8em; }
+  .pv-pr-biz-head { display: flex; flex-direction: column; gap: 0.5em; padding: 0.9em 1.25em 1.0em; border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-ink); color: var(--pv-bg); }
+  .pv-pr-biz-headrow { display: flex; align-items: center; justify-content: space-between; gap: 1.2em; }
+  .pv-pr-biz .pv-badge { font-size: 1.12em; padding: 0.3em 0.85em; }
+  .pv-pr-biz-title { font-size: 4.0em; line-height: 1.12; letter-spacing: -0.04em; font-weight: var(--pv-w, 800); }
+  .pv-pr-biz-title .pv-hl { display: inline-block; padding: 0 0.2em; border-radius: 0.16em; background: var(--pv-accent); color: var(--pv-on-accent, #ffffff); line-height: 1.08; }
+  .pv-pr-biz-meta { flex: none; display: flex; align-items: center; gap: 1.2em; font-size: 1.0em; line-height: 1.3; font-weight: 600; white-space: nowrap; }
+  .pv-pr-biz-meta b { font-weight: 800; margin-right: 0.4em; }
+  .pv-pr-biz-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 0.9fr 1.4fr; gap: 1.3em; align-items: stretch; padding: 1.15em 0 1.0em; }
+  .pv-pr-biz-problem { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 0.95em 1.15em; border: 0.08em solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); }
+  .pv-pr-biz-plan { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 0.95em 1.15em; border: 0.08em solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-surface-2); }
+  .pv-pr-biz-k { display: block; flex: none; font-size: 1.05em; font-weight: 800; letter-spacing: 0.05em; color: var(--pv-accent-dark, var(--pv-accent)); padding-bottom: 0.45em; margin-bottom: 0.6em; border-bottom: 0.09em solid var(--pv-line); }
+  .pv-pr-biz-problem ul { flex: 1; min-height: 0; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 0.3em; }
+  .pv-pr-biz-problem li { position: relative; display: flex; align-items: center; padding-left: 1.05em; font-size: 1.2em; line-height: 1.4; color: var(--pv-ink); font-weight: 600; }
+  .pv-pr-biz-problem li + li { border-top: 0.06em solid var(--pv-line); }
+  .pv-pr-biz-problem li::before { content: ""; position: absolute; left: 0; top: 50%; margin-top: -0.24em; width: 0.48em; height: 0.48em; border-radius: 50%; background: var(--pv-accent2, var(--pv-accent)); }
   .pv-pr-biz-problem li b { font-weight: 800; color: var(--pv-accent-dark, var(--pv-accent)); font-variant-numeric: tabular-nums; }
-  .pv-pr-biz-steps { display: grid; gap: 0.5em; }
-  .pv-pr-biz-step { display: flex; align-items: center; gap: 0.85em; padding: 0.7em 0.95em; border: 0.08em solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); }
-  .pv-pr-biz-step em { flex: none; width: 1.85em; height: 1.85em; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--pv-accent); color: var(--pv-on-accent, #ffffff); font-style: normal; font-size: 0.95em; font-weight: 900; line-height: 1; }
+  .pv-pr-biz-steps { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 0.55em; }
+  .pv-pr-biz-step { display: flex; align-items: center; gap: 0.8em; min-height: 0; padding: 0.45em 0.9em; border: 0.08em solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); }
+  .pv-pr-biz-step em { flex: none; width: 2.0em; height: 2.0em; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--pv-accent); color: var(--pv-on-accent, #ffffff); font-style: normal; font-size: 1.12em; font-weight: 900; line-height: 1; }
   .pv-pr-biz-step:nth-child(2) em { background: var(--pv-accent2, var(--pv-accent)); color: var(--pv-on-accent2, #ffffff); }
   .pv-pr-biz-step:nth-child(3) em { background: var(--pv-accent3, var(--pv-accent2)); color: var(--pv-on-accent3, #ffffff); }
-  .pv-pr-biz-step div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.08em; }
-  .pv-pr-biz-step div b { font-size: 1.12em; font-weight: 800; line-height: 1.3; }
-  .pv-pr-biz-step div span { font-size: 0.84em; color: var(--pv-muted); line-height: 1.4; font-weight: 600; }
-  .pv-pr-biz-step strong { flex: none; font-size: 1.22em; font-weight: 800; letter-spacing: -0.02em; color: var(--pv-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .pv-pr-biz-foot { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding-top: 1.05em; border-top: 0.09em solid var(--pv-line); }
-  .pv-pr-biz-gains { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 0.6em; }
-  .pv-pr-biz-gains > span:first-child { font-size: 0.88em; font-weight: 800; letter-spacing: 0.06em; color: var(--pv-muted); margin-right: 0.3em; }
-  .pv-pr-biz-chip { display: inline-flex; align-items: center; padding: 0.3em 0.78em; border-radius: 99em; font-size: 0.88em; font-weight: 800; white-space: nowrap; }
+  .pv-pr-biz-step div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.05em; }
+  .pv-pr-biz-step div b { font-size: 1.3em; font-weight: 800; line-height: 1.25; }
+  .pv-pr-biz-step div span { font-size: 0.92em; color: var(--pv-muted); line-height: 1.35; font-weight: 600; }
+  .pv-pr-biz-step strong { flex: none; font-size: 1.4em; font-weight: 800; letter-spacing: -0.02em; color: var(--pv-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pv-pr-biz-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 0.55em 1.15em; border: 0.08em solid var(--pv-line); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-surface-2); }
+  .pv-pr-biz-gains { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em 0.55em; }
+  .pv-pr-biz-gains > span:first-child { font-size: 0.95em; font-weight: 800; letter-spacing: 0.05em; color: var(--pv-muted); margin-right: 0.3em; }
+  .pv-pr-biz-chip { display: inline-flex; align-items: center; padding: 0.28em 0.8em; border-radius: 99em; font-size: 1.02em; font-weight: 800; white-space: nowrap; }
   .pv-pr-biz-chip1 { background: var(--pv-accent); color: var(--pv-on-accent, #ffffff); }
   .pv-pr-biz-chip2 { background: var(--pv-soft2); color: var(--pv-accent2-text, var(--pv-accent-dark)); }
-  .pv-pr-biz-chip3 { background: var(--pv-surface-2); color: var(--pv-accent3-text, var(--pv-accent-dark)); border: 0.08em solid var(--pv-line); }
+  .pv-pr-biz-chip3 { background: var(--pv-card); color: var(--pv-accent3-text, var(--pv-accent-dark)); border: 0.08em solid var(--pv-line); }
+  .pv-pr-biz .pv-pagenum { font-size: 1.3em; }
 
   /* ============================================================
-     R2 · 제안서 — 모던 피치덱 스토리 (16:9)
-     한 줄 카피 + 솔루션 목업 + 큰 시장 숫자 배지 + 5단계 진행 막대
+       R2 · 제안서 — 모던 피치덱 스토리 (16:9)
+       좌 60%: 한 줄 카피 → 설명 → 1.2조 시장 숫자 → NEXT STEP 알약 / 우 40%: 배경 원과 겹친 폰 목업(세로 꽉 채움)
+       하단 5칸 진행 막대(현재 장까지 포인트 컬러) · 기준 글자 1.5cqw
      ============================================================ */
-  .pv-pr-pitch { padding: 3.1em 4em 2.5em; }
+  .pv-16-9 > .pv-inner.pv-pr-pitch { font-size: 1.5cqw; }
+  .pv-pr-pitch { padding: 2.0em 2.4em 1.9em; }
   .pv-pr-pitch-top { display: flex; align-items: center; justify-content: space-between; }
-  .pv-pr-pitch-logo { display: inline-flex; align-items: center; gap: 0.45em; font-size: 1.08em; font-weight: 900; letter-spacing: 0.1em; }
+  .pv-pr-pitch-logo { display: inline-flex; align-items: center; gap: 0.45em; font-size: 1.15em; font-weight: 900; letter-spacing: 0.1em; }
   .pv-pr-pitch-logo i { width: 0.9em; height: 0.9em; border-radius: 50%; background: var(--pv-accent); display: inline-block; }
-  .pv-pr-pitch-mid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.14fr 0.86fr; gap: 2.2em; align-items: center; }
-  .pv-pr-pitch-copy { min-width: 0; }
-  .pv-pr-pitch-title { font-size: 3.85em; line-height: 1.12; letter-spacing: -0.045em; font-weight: var(--pv-w, 800); }
-  .pv-pr-pitch-title .pv-hl { background: linear-gradient(transparent 74%, var(--pv-soft) 74%); padding: 0 0.05em; }
-  .pv-pr-pitch-sub { margin-top: 0.9em; font-size: 1.15em; line-height: 1.55; color: var(--pv-muted); }
-  .pv-pr-pitch-next { display: inline-flex; align-items: center; gap: 0.7em; margin-top: 1.35em; padding: 0.56em 1.05em 0.56em 0.62em; border-radius: 99em; background: var(--pv-accent); color: var(--pv-on-accent, #ffffff); font-size: 1em; }
-  .pv-pr-pitch-next span { padding: 0.26em 0.6em; border-radius: 99em; background: rgba(255, 255, 255, 0.24); font-size: 0.7em; font-weight: 800; letter-spacing: 0.1em; }
+  .pv-pr-pitch-mid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.6em; align-items: center; }
+  .pv-pr-pitch-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+  .pv-pr-pitch-title { font-size: 4.0em; line-height: 1.1; letter-spacing: -0.045em; font-weight: var(--pv-w, 800); }
+  .pv-pr-pitch-title .pv-hl { background: linear-gradient(transparent 72%, var(--pv-soft) 72%); padding: 0 0.05em; }
+  .pv-pr-pitch-sub { margin-top: 0.6em; font-size: 1.3em; line-height: 1.45; color: var(--pv-muted); }
+  .pv-pr-pitch-stat { display: flex; align-items: baseline; gap: 0.7em; margin-top: 0.85em; padding: 0.4em 1.0em 0.45em 0.9em; border: 0.08em solid var(--pv-line); border-left: 0.32em solid var(--pv-accent); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); }
+  .pv-pr-pitch-stat b { font-size: 3.2em; font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; color: var(--pv-accent-dark, var(--pv-accent)); white-space: nowrap; }
+  .pv-pr-pitch-stat span { font-size: 1.1em; font-weight: 600; color: var(--pv-muted); white-space: nowrap; }
+  .pv-pr-pitch-next { display: inline-flex; align-items: center; gap: 0.65em; margin-top: 0.85em; padding: 0.5em 1.15em 0.5em 0.55em; border-radius: 99em; background: var(--pv-accent); color: var(--pv-on-accent, #ffffff); font-size: 1.1em; }
+  .pv-pr-pitch-next span { padding: 0.26em 0.65em; border-radius: 99em; background: rgba(255, 255, 255, 0.24); font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; }
   .pv-pr-pitch-next b { font-weight: 800; white-space: nowrap; }
   .pv-pr-pitch-visual { position: relative; height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }
-  .pv-pr-pitch-orb { position: absolute; right: -1.6em; top: 12%; width: 17em; height: 17em; border-radius: 50%; background: var(--pv-accent3, var(--pv-accent2)); opacity: 0.15; }
-  .pv-pr-pitch-mock { position: relative; width: 14em; height: 78%; max-height: 24.5em; padding: 1em 0.95em; display: flex; flex-direction: column; gap: 0.55em; border: 0.1em solid var(--pv-line); border-radius: 1.3em; background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); overflow: hidden; }
-  .pv-pr-pitch-mock::before { content: ""; display: block; width: 34%; height: 0.46em; margin: 0 auto 0.25em; border-radius: 99em; background: var(--pv-line); }
-  .pv-pr-pitch-mock-bar { display: block; height: 1.05em; width: 78%; border-radius: 0.4em; background: var(--pv-soft); }
-  .pv-pr-pitch-mock-bar2 { width: 52%; background: var(--pv-soft2); }
-  .pv-pr-pitch-mock-btn { display: block; margin-top: auto; height: 1.65em; border-radius: 0.55em; background: var(--pv-accent); }
-  .pv-pr-pitch-mock-dot { position: absolute; right: 0.9em; top: 1.1em; width: 1.45em; height: 1.45em; border-radius: 50%; background: var(--pv-accent2, var(--pv-accent)); }
-  .pv-pr-pitch-stat { position: absolute; left: 0; bottom: 7%; display: flex; flex-direction: column; gap: 0.1em; padding: 0.66em 0.92em; border: 0.08em solid var(--pv-line); border-left: 0.3em solid var(--pv-accent); border-radius: calc(var(--pv-r, 12) * 0.0625em); background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); }
-  .pv-pr-pitch-stat b { font-size: 1.75em; font-weight: 900; letter-spacing: -0.04em; line-height: 1.15; color: var(--pv-accent-dark, var(--pv-accent)); }
-  .pv-pr-pitch-stat span { font-size: 0.78em; font-weight: 600; color: var(--pv-muted); white-space: nowrap; }
-  .pv-pr-pitch-road { display: flex; align-items: center; gap: 1.5em; padding-top: 1em; border-top: 0.09em solid var(--pv-line); font-size: 0.92em; color: var(--pv-muted); font-weight: 600; }
-  .pv-pr-pitch-road span { display: inline-flex; align-items: center; gap: 0.42em; white-space: nowrap; }
-  .pv-pr-pitch-road i { display: inline-block; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--pv-line); }
-  .pv-pr-pitch-road .on { color: var(--pv-accent-dark, var(--pv-accent)); font-weight: 800; }
-  .pv-pr-pitch-road .on i { background: var(--pv-accent); }
+  .pv-pr-pitch-orb { position: absolute; right: -2.2em; top: 4%; width: 19em; height: 19em; border-radius: 50%; background: var(--pv-accent3, var(--pv-accent2)); opacity: 0.16; }
+  .pv-pr-pitch-orb2 { left: 1.2em; right: auto; top: auto; bottom: 2%; width: 7em; height: 7em; background: var(--pv-accent2, var(--pv-accent)); opacity: 0.2; }
+  .pv-pr-pitch-mock { position: relative; width: 13em; height: 100%; max-height: 27em; padding: 1.1em 1.0em 1.0em; display: flex; flex-direction: column; gap: 0.6em; border: 0.1em solid var(--pv-line); border-radius: 1.5em; background: var(--pv-card); box-shadow: var(--pv-card-shadow, none); overflow: hidden; }
+  .pv-pr-pitch-mock::before { content: ""; display: block; width: 34%; height: 0.46em; margin: 0 auto 0.15em; border-radius: 99em; background: var(--pv-line); }
+  .pv-pr-pitch-mock-bar { display: block; height: 1.15em; width: 72%; border-radius: 0.45em; background: var(--pv-soft); }
+  .pv-pr-pitch-mock-bar2 { position: relative; width: 100%; height: auto; flex: 1; min-height: 0; border-radius: 0.8em; background: var(--pv-soft2); border: 0.07em solid var(--pv-line); }
+  .pv-pr-pitch-mock-bar2::before { content: ""; position: absolute; left: 9%; right: 24%; top: 13%; height: 0.62em; border-radius: 99em; background: var(--pv-card); }
+  .pv-pr-pitch-mock-bar2::after { content: ""; position: absolute; left: 9%; right: 42%; top: 27%; height: 0.62em; border-radius: 99em; background: var(--pv-card); }
+  .pv-pr-pitch-mock-btn { display: block; height: 2.0em; border-radius: 0.6em; background: var(--pv-accent); }
+  .pv-pr-pitch-mock-dot { position: absolute; right: 1.0em; top: 1.15em; width: 1.45em; height: 1.45em; border-radius: 50%; background: var(--pv-accent2, var(--pv-accent)); }
+  .pv-pr-pitch-road { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.8em; padding-top: 0.85em; border-top: 0.09em solid var(--pv-line); font-size: 1.0em; color: var(--pv-muted); font-weight: 600; }
+  .pv-pr-pitch-road span { display: flex; flex-direction: column; gap: 0.4em; min-width: 0; white-space: nowrap; }
+  .pv-pr-pitch-road i { display: block; width: 100%; height: 0.36em; border-radius: 99em; background: var(--pv-line); }
+  .pv-pr-pitch-road .pv-on { color: var(--pv-accent-dark, var(--pv-accent)); font-weight: 800; }
+  .pv-pr-pitch-road .pv-on i { background: var(--pv-accent); }
+
   </style>
 </head>
 <body>
@@ -3512,178 +3541,87 @@
            v2.2 · 포트폴리오 2종 — 케이스 스터디 에디토리얼 · 벤토 그리드 쇼케이스
            (2027 공개 트렌드 참고: 문제→접근→실행→KPI 케이스 스터디 / 한 스크롤 벤토 그리드.
             구조·색감·문구·프롬프트는 자체 설계 — 외부 템플릿 이미지 복제 없음)
+           미리보기·HTML 뼈대는 같은 마크업(SKEL_*)에서 pvify()로 pv- 접두사만 붙여 만든다.
            ================================================================ */
+        function pvify(html) {
+          return html.replace(/class="([^"]*)"/g, function (m, c) {
+            return 'class="' + c.split(/\s+/).map(function (k) { return k ? 'pv-' + k : k; }).join(' ') + '"';
+          });
+        }
+        var SKEL_PF_ED = "<div class=\"pf-ed-top\"><span class=\"pf-ed-kicker\"><i></i>PORTFOLIO · CASE STUDY 01</span><span class=\"dotline\">2026. 03 – 05 · 8주</span></div><div class=\"pf-ed-body\"><div class=\"pf-ed-main\"><p class=\"pf-ed-label\">문제 → 실행 → 성과</p><h4 class=\"pf-ed-title\">예약 이탈,<br><span class=\"hl\">38%</span> 줄였습니다</h4><p class=\"pf-ed-desc\">결제 단계를 3→1로 줄이고, 이탈이 몰리던 지점에 안내를 붙였습니다.</p><div class=\"pf-ed-meta\"><span>역할 <b>PM · UX 기획</b></span><span>기여도 <b>100%</b></span></div></div><div class=\"pf-ed-side\"><div class=\"pf-ed-kpi\"><span>예약 이탈률</span><b>−38%</b><em>Before 61% → After 38%</em></div><div class=\"pf-ed-kpi\"><span>예약 완료</span><b>2.4×</b><em>월 1,200건 → 2,880건</em></div><div class=\"pf-ed-kpi\"><span>만족도</span><b>4.8점</b><em>응답 412명 · 5점 만점</em></div></div></div><div class=\"pf-ed-foot\"><span>김지우 · 프로덕트 포트폴리오</span><span class=\"pf-ed-rule\"></span><span class=\"pagenum\">02 / 06</span></div>";
+        var CSS_PF_ED = ".page { font-size: 1.5cqw; padding: 2.1em 2.4em 1.9em; }\n.pf-ed-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.9em; border-bottom: 0.1em solid var(--line); }\n.pf-ed-kicker { display: inline-flex; align-items: center; gap: 0.6em; font-size: 0.98em; font-weight: 800; letter-spacing: 0.1em; color: var(--accent-dark, var(--accent)); }\n.pf-ed-kicker i { width: 0.62em; height: 0.62em; border-radius: 50%; background: var(--accent); }\n.pf-ed-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.22fr 1fr; gap: 1.7em; align-items: stretch; padding: 1.45em 0 1.35em; }\n.pf-ed-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; }\n.pf-ed-label { font-size: 1.1em; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 0.45em; }\n.pf-ed-title { font-size: 4.6em; line-height: 1.08; letter-spacing: -0.045em; font-weight: 800; }\n.pf-ed-title .hl { background: linear-gradient(transparent 74%, var(--soft) 74%); padding: 0 0.04em; }\n.pf-ed-desc { margin-top: 0.65em; font-size: 1.3em; line-height: 1.5; color: var(--muted); max-width: 24em; }\n.pf-ed-meta { display: flex; flex-wrap: wrap; gap: 0.45em 0.55em; margin-top: 1.0em; font-size: 1.0em; font-weight: 600; }\n.pf-ed-meta span { display: inline-flex; align-items: center; padding: 0.3em 0.85em; border-radius: 99em; background: var(--surface-2); border: 0.08em solid var(--line); color: var(--muted); white-space: nowrap; }\n.pf-ed-meta b { color: var(--ink); font-weight: 800; margin-left: 0.35em; }\n.pf-ed-side { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 0.75em; min-width: 0; min-height: 0; }\n.pf-ed-kpi { display: grid; grid-template-columns: 1fr auto; align-items: center; align-content: center; gap: 0.1em 0.8em; min-height: 0; padding: 0.6em 1.05em; border: 0.09em solid var(--line); border-left: 0.32em solid var(--accent); border-radius: calc(var(--radius, 12) * 0.0625em); background: var(--surface); }\n.pf-ed-kpi:nth-child(2) { border-left-color: var(--accent-2, var(--accent)); }\n.pf-ed-kpi:nth-child(3) { border-left-color: var(--accent-3, var(--accent-2)); }\n.pf-ed-kpi span { font-size: 1.12em; font-weight: 700; color: var(--muted); }\n.pf-ed-kpi b { font-size: 2.55em; font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; color: var(--accent-dark, var(--accent)); font-variant-numeric: tabular-nums; white-space: nowrap; }\n.pf-ed-kpi:nth-child(2) b { color: var(--accent-2-text, var(--accent-dark)); }\n.pf-ed-kpi:nth-child(3) b { color: var(--accent-3-text, var(--accent-dark)); }\n.pf-ed-kpi em { grid-column: 1 / -1; font-style: normal; font-size: 0.95em; line-height: 1.3; color: var(--muted); font-weight: 600; }\n.pf-ed-foot { display: flex; align-items: center; gap: 1.1em; padding-top: 0.9em; border-top: 0.1em solid var(--line); font-size: 1.0em; color: var(--muted); font-weight: 600; }\n.pf-ed-rule { flex: 1; height: 0.08em; background: var(--line); }\n.dotline { font-size: 0.98em; color: var(--muted); font-weight: 700; white-space: nowrap; }\n.pagenum { font-size: 1.6em; font-weight: 800; color: var(--accent-2-text, var(--muted)); font-variant-numeric: tabular-nums; }\n.hl { color: var(--accent-dark, var(--accent)); background: linear-gradient(transparent 74%, var(--soft) 74%); padding: 0 0.04em; }";
+        var SKEL_PF_BENTO = "<div class=\"pf-bento-grid\"><section class=\"pf-bento-card pf-bento-me\"><span class=\"pf-bento-eyebrow\">PORTFOLIO 2027</span><b class=\"pf-bento-name\">김지우</b><p class=\"pf-bento-role\">프로덕트 기획 · 5년</p><p class=\"pf-bento-line\">복잡한 흐름을 한 번에 읽히는 화면으로 정리합니다.</p><span class=\"pf-bento-contact\">hello@portfolio.kr ↗</span></section><section class=\"pf-bento-card pf-bento-stat pf-bento-s1\"><b>+42%</b><div class=\"pf-bento-statfoot\"><span>전환율 개선</span><em>최근 3개 프로젝트</em></div></section><section class=\"pf-bento-card pf-bento-stat pf-bento-s2\"><b>12</b><div class=\"pf-bento-statfoot\"><span>출시 프로젝트</span><em>B2B · 커머스 · 공공</em></div></section><section class=\"pf-bento-card pf-bento-feat\"><div class=\"pf-bento-thumb\"><span></span><i></i><i></i><i></i></div><div class=\"pf-bento-feat-foot\"><div class=\"pf-bento-info\"><span class=\"pf-bento-num\">01 · FEATURED</span><b>예약 앱 리뉴얼</b><span>PM · UX 기획 · 8주</span></div><em class=\"pf-bento-badge\">+38%</em></div></section><section class=\"pf-bento-card pf-bento-wide\"><div class=\"pf-bento-mini\"><i></i><i></i></div><div class=\"pf-bento-info\"><span class=\"pf-bento-num\">02</span><b>B2B 견적 자동화</b><span>기획 · PM</span></div><em class=\"pf-bento-badge\">−62%</em></section><section class=\"pf-bento-card pf-bento-small\"><div class=\"pf-bento-mini\"><i></i><i></i></div><div class=\"pf-bento-info\"><span class=\"pf-bento-num\">03</span><b>공공 예약 포털</b><span>UX 설계 · 10주</span></div></section><section class=\"pf-bento-card pf-bento-skill\"><span class=\"pf-bento-eyebrow\">핵심 역량</span><div class=\"pf-bento-chips\"><span>리서치</span><span>IA</span><span>프로토타입</span><span>데이터</span></div></section></div>";
+        var CSS_PF_BENTO = ".page { font-size: 1.55cqw; padding: 1.6em; }\n.pf-bento-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1.02fr 1fr 1fr; gap: 0.7em; }\n.pf-bento-card { min-width: 0; min-height: 0; padding: 1.0em 1.1em; border: 0.08em solid var(--line); border-radius: calc(var(--radius, 12) * 0.0625em); background: var(--surface); overflow: hidden; }\n.pf-bento-me { grid-column: 1 / 3; grid-row: 1; display: flex; flex-direction: column; }\n.pf-bento-stat { grid-row: 1; display: flex; flex-direction: column; justify-content: space-between; }\n.pf-bento-s1 { grid-column: 3; }\n.pf-bento-s2 { grid-column: 4; background: var(--accent); border-color: transparent; color: var(--accent-on, #ffffff); }\n.pf-bento-feat { grid-column: 1 / 3; grid-row: 2 / 4; display: flex; flex-direction: column; gap: 0.75em; }\n.pf-bento-wide { grid-column: 3 / 5; grid-row: 2; display: flex; align-items: center; gap: 0.85em; }\n.pf-bento-small { grid-column: 3; grid-row: 3; display: flex; flex-direction: column; justify-content: space-between; gap: 0.55em; }\n.pf-bento-skill { grid-column: 4; grid-row: 3; display: flex; flex-direction: column; justify-content: space-between; gap: 0.5em; }\n.pf-bento-eyebrow { font-size: 0.85em; font-weight: 800; letter-spacing: 0.1em; color: var(--accent-dark, var(--accent)); }\n.pf-bento-name { font-size: 3.2em; font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; margin-top: 0.1em; }\n.pf-bento-role { margin-top: 0.18em; font-size: 1.05em; font-weight: 700; color: var(--accent-dark, var(--accent)); }\n.pf-bento-line { margin-top: 0.22em; font-size: 1.0em; line-height: 1.4; color: var(--muted); }\n.pf-bento-contact { margin-top: auto; align-self: flex-start; padding: 0.3em 0.8em; border-radius: 99em; background: var(--soft); color: var(--accent-dark, var(--accent)); font-size: 0.9em; font-weight: 800; white-space: nowrap; }\n.pf-bento-stat b { font-size: 3.5em; font-weight: 900; letter-spacing: -0.045em; line-height: 1.0; color: var(--accent-dark, var(--accent)); font-variant-numeric: tabular-nums; white-space: nowrap; }\n.pf-bento-statfoot { display: flex; flex-direction: column; gap: 0.1em; }\n.pf-bento-stat span { font-size: 1.1em; font-weight: 800; line-height: 1.25; }\n.pf-bento-stat em { font-style: normal; font-size: 0.9em; line-height: 1.3; font-weight: 600; color: var(--muted); }\n.pf-bento-s2 b { color: var(--accent-on, #ffffff); }\n.pf-bento-s2 em { color: var(--accent-on, #ffffff); opacity: 0.82; }\n.pf-bento-thumb { position: relative; flex: 1; min-height: 0; border-radius: calc(var(--radius, 12) * 0.0625em); background: var(--soft); border: 0.08em solid var(--line); overflow: hidden; }\n.pf-bento-thumb span { position: absolute; left: 11%; right: 11%; top: 14%; bottom: -10%; border-radius: 0.8em 0.8em 0 0; background: var(--surface); border: 0.08em solid var(--line); }\n.pf-bento-thumb span::after { content: \"\"; position: absolute; left: 10%; right: 10%; bottom: 22%; height: 1.5em; border-radius: 0.5em; background: var(--accent); opacity: 0.92; }\n.pf-bento-thumb i { position: absolute; left: 19%; height: 0.55em; border-radius: 99em; background: var(--accent); }\n.pf-bento-thumb i:nth-of-type(1) { top: 27%; width: 40%; }\n.pf-bento-thumb i:nth-of-type(2) { top: 37%; width: 26%; background: var(--accent-2, var(--accent)); }\n.pf-bento-thumb i:nth-of-type(3) { top: 47%; width: 48%; background: var(--line); }\n.pf-bento-mini { position: relative; flex: none; width: 6.8em; height: 6.8em; border-radius: calc(var(--radius, 12) * 0.0625em); background: var(--soft-2); border: 0.08em solid var(--line); overflow: hidden; }\n.pf-bento-mini i { position: absolute; left: 18%; right: 18%; border-radius: 0.4em; background: var(--surface); border: 0.08em solid var(--line); }\n.pf-bento-mini i:nth-child(1) { top: 20%; height: 2.1em; }\n.pf-bento-mini i:nth-child(2) { top: 58%; height: 1.15em; background: var(--accent-2, var(--accent)); border-color: transparent; }\n.pf-bento-small .pf-bento-mini { width: 100%; height: 4.2em; }\n.pf-bento-small .pf-bento-mini i:nth-child(1) { top: 18%; height: 1.7em; }\n.pf-bento-small .pf-bento-mini i:nth-child(2) { top: 60%; height: 0.85em; }\n.pf-bento-info { min-width: 0; display: flex; flex-direction: column; gap: 0.08em; flex: 1; }\n.pf-bento-info .pf-bento-num { font-size: 0.85em; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-2-text, var(--accent-dark)); }\n.pf-bento-info b { font-size: 1.35em; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }\n.pf-bento-info span { font-size: 0.95em; line-height: 1.3; color: var(--muted); font-weight: 600; }\n.pf-bento-small .pf-bento-info b { font-size: 1.2em; }\n.pf-bento-badge { flex: none; font-style: normal; font-size: 1.15em; font-weight: 800; padding: 0.28em 0.62em; border-radius: 0.5em; background: var(--soft); color: var(--accent-dark, var(--accent)); white-space: nowrap; }\n.pf-bento-feat-foot { display: flex; align-items: center; gap: 0.8em; }\n.pf-bento-feat-foot .pf-bento-info { flex: 1; }\n.pf-bento-feat-foot .pf-bento-info b { font-size: 1.6em; }\n.pf-bento-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4em; }\n.pf-bento-chips span { padding: 0.28em 0.5em; border-radius: 99em; background: var(--soft); color: var(--accent-dark, var(--accent)); font-size: 0.9em; font-weight: 800; white-space: nowrap; text-align: center; }";
+        var SKEL_PR_BIZ = "<div class=\"pr-biz-head\"><div class=\"pr-biz-headrow\"><span class=\"badge badge-accent\">B2B 제안서 · EXECUTIVE SUMMARY</span><div class=\"pr-biz-meta\"><span><b>제안 대상</b>㈜한빛리테일</span><span><b>제안일</b>2027. 01. 12</span></div></div><h4 class=\"pr-biz-title\">신규 채널 매출, 6개월에 <span class=\"hl\">+18%</span></h4></div><div class=\"pr-biz-body\"><section class=\"pr-biz-problem\"><span class=\"pr-biz-k\">현황 · 문제</span><ul><li><span>신규 채널 매출 비중이 <b>11%</b>로 정체</span></li><li><span>상품 등록·운영에 주당 <b>14시간</b> 소요</span></li><li><span>채널마다 성과 기준이 제각각</span></li></ul></section><section class=\"pr-biz-plan\"><span class=\"pr-biz-k\">해결 전략 · 3단계 실행과 예산</span><div class=\"pr-biz-steps\"><div class=\"pr-biz-step\"><em>01</em><div><b>진단</b><span>1~2월 · 채널·상품 현황 점검, 우선순위 확정</span></div><strong>300만</strong></div><div class=\"pr-biz-step\"><em>02</em><div><b>실행</b><span>3~4월 · 등록 자동화, 콘텐츠·상세페이지 개선</span></div><strong>600만</strong></div><div class=\"pr-biz-step\"><em>03</em><div><b>확장</b><span>5~6월 · 광고 운영·리포팅 정착</span></div><strong>300만</strong></div></div></section></div><div class=\"pr-biz-foot\"><div class=\"pr-biz-gains\"><span>기대효과</span><span class=\"pr-biz-chip pr-biz-chip1\">매출 +18%</span><span class=\"pr-biz-chip pr-biz-chip2\">운영시간 −60%</span><span class=\"pr-biz-chip pr-biz-chip3\">ROAS 3.2×</span></div><span class=\"pagenum\">04</span></div>";
+        var CSS_PR_BIZ = ".page { font-size: 1.5cqw; padding: 1.9em 2.2em 1.8em; }\n.pr-biz-head { display: flex; flex-direction: column; gap: 0.5em; padding: 0.9em 1.25em 1.0em; border-radius: calc(var(--radius, 12) * 0.0625em); background: var(--ink); color: var(--bg); }\n.pr-biz-headrow { display: flex; align-items: center; justify-content: space-between; gap: 1.2em; }\n.pr-biz .badge { font-size: 1.12em; padding: 0.3em 0.85em; }\n.pr-biz-title { font-size: 4.0em; line-height: 1.12; letter-spacing: -0.04em; font-weight: 800; }\n.pr-biz-title .hl { display: inline-block; padding: 0 0.2em; border-radius: 0.16em; background: var(--accent); color: var(--accent-on, #ffffff); line-height: 1.08; }\n.pr-biz-meta { flex: none; display: flex; align-items: center; gap: 1.2em; font-size: 1.0em; line-height: 1.3; font-weight: 600; white-space: nowrap; }\n.pr-biz-meta b { font-weight: 800; margin-right: 0.4em; }\n.pr-biz-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 0.9fr 1.4fr; gap: 1.3em; align-items: stretch; padding: 1.15em 0 1.0em; }\n.pr-biz-problem { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 0.95em 1.15em; border: 0.08em solid var(--line); border-radius: calc(var(--radius, 12) * 0.0625em); background: var(--surface); }\n.pr-biz-plan { min-width: 0; min-height: 0; display: flex; flex-direction: column; padding: 0.95em 1.15em; border: 0.08em solid var(--line); border-radius: calc(var(--radius, 12) * 0.0625em); background: var(--surface-2); }\n.pr-biz-k { display: block; flex: none; font-size: 1.05em; font-weight: 800; letter-spacing: 0.05em; color: var(--accent-dark, var(--accent)); padding-bottom: 0.45em; margin-bottom: 0.6em; border-bottom: 0.09em solid var(--line); }\n.pr-biz-problem ul { flex: 1; min-height: 0; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 0.3em; }\n.pr-biz-problem li { position: relative; display: flex; align-items: center; padding-left: 1.05em; font-size: 1.2em; line-height: 1.4; color: var(--ink); font-weight: 600; }\n.pr-biz-problem li + li { border-top: 0.06em solid var(--line); }\n.pr-biz-problem li::before { content: \"\"; position: absolute; left: 0; top: 50%; margin-top: -0.24em; width: 0.48em; height: 0.48em; border-radius: 50%; background: var(--accent-2, var(--accent)); }\n.pr-biz-problem li b { font-weight: 800; color: var(--accent-dark, var(--accent)); font-variant-numeric: tabular-nums; }\n.pr-biz-steps { flex: 1; min-height: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 0.55em; }\n.pr-biz-step { display: flex; align-items: center; gap: 0.8em; min-height: 0; padding: 0.45em 0.9em; border: 0.08em solid var(--line); border-radius: calc(var(--radius, 12) * 0.0625em); background: var(--surface); }\n.pr-biz-step em { flex: none; width: 2.0em; height: 2.0em; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: var(--accent-on, #ffffff); font-style: normal; font-size: 1.12em; font-weight: 900; line-height: 1; }\n.pr-biz-step:nth-child(2) em { background: var(--accent-2, var(--accent)); color: var(--accent-2-on, #ffffff); }\n.pr-biz-step:nth-child(3) em { background: var(--accent-3, var(--accent-2)); color: var(--accent-3-on, #ffffff); }\n.pr-biz-step div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.05em; }\n.pr-biz-step div b { font-size: 1.3em; font-weight: 800; line-height: 1.25; }\n.pr-biz-step div span { font-size: 0.92em; color: var(--muted); line-height: 1.35; font-weight: 600; }\n.pr-biz-step strong { flex: none; font-size: 1.4em; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }\n.pr-biz-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 0.55em 1.15em; border: 0.08em solid var(--line); border-radius: calc(var(--radius, 12) * 0.0625em); background: var(--surface-2); }\n.pr-biz-gains { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4em 0.55em; }\n.pr-biz-gains > span:first-child { font-size: 0.95em; font-weight: 800; letter-spacing: 0.05em; color: var(--muted); margin-right: 0.3em; }\n.pr-biz-chip { display: inline-flex; align-items: center; padding: 0.28em 0.8em; border-radius: 99em; font-size: 1.02em; font-weight: 800; white-space: nowrap; }\n.pr-biz-chip1 { background: var(--accent); color: var(--accent-on, #ffffff); }\n.pr-biz-chip2 { background: var(--soft-2); color: var(--accent-2-text, var(--accent-dark)); }\n.pr-biz-chip3 { background: var(--surface); color: var(--accent-3-text, var(--accent-dark)); border: 0.08em solid var(--line); }\n.pr-biz .pagenum { font-size: 1.3em; }\n.badge { display: inline-flex; align-items: center; justify-content: center; border-radius: 99em; font-weight: 800; line-height: 1.25; white-space: nowrap; background: var(--soft-2, var(--soft)); color: var(--accent-2-text, var(--accent-dark, var(--accent))); font-size: 1.12em; padding: 0.3em 0.8em; }\n.badge-accent { background: var(--accent-2, var(--accent)); color: var(--accent-2-on, var(--accent-on, #ffffff)); }\n.pagenum { font-size: 1.3em; font-weight: 800; color: var(--accent-2-text, var(--muted)); font-variant-numeric: tabular-nums; }";
+        var SKEL_PR_PITCH = "<div class=\"pr-pitch-top\"><span class=\"pr-pitch-logo\"><i></i>LOOP</span><span class=\"dotline\">SEED PITCH · 2027</span></div><div class=\"pr-pitch-mid\"><div class=\"pr-pitch-copy\"><h4 class=\"pr-pitch-title\">다시 찾게 만드는<br><span class=\"hl\">예약 경험</span>을 만듭니다</h4><p class=\"pr-pitch-sub\">로컬 매장의 빈 시간을 채우는 예약 구독 서비스</p><div class=\"pr-pitch-stat\"><b>1.2조</b><span>로컬 예약 시장 · 연 34%↑</span></div><div class=\"pr-pitch-next\"><span>NEXT STEP</span><b>3월 파일럿 5개 매장 →</b></div></div><div class=\"pr-pitch-visual\"><span class=\"pr-pitch-orb\"></span><span class=\"pr-pitch-orb pr-pitch-orb2\"></span><div class=\"pr-pitch-mock\"><span class=\"pr-pitch-mock-bar\"></span><span class=\"pr-pitch-mock-bar pr-pitch-mock-bar2\"></span><i class=\"pr-pitch-mock-dot\"></i><span class=\"pr-pitch-mock-btn\"></span></div></div></div><div class=\"pr-pitch-road\"><span class=\"on\"><i></i>01 문제</span><span class=\"on\"><i></i>02 솔루션</span><span><i></i>03 시장</span><span><i></i>04 로드맵</span><span><i></i>05 팀</span></div>";
+        var CSS_PR_PITCH = ".page { font-size: 1.5cqw; padding: 2.0em 2.4em 1.9em; }\n.pr-pitch-top { display: flex; align-items: center; justify-content: space-between; }\n.pr-pitch-logo { display: inline-flex; align-items: center; gap: 0.45em; font-size: 1.15em; font-weight: 900; letter-spacing: 0.1em; }\n.pr-pitch-logo i { width: 0.9em; height: 0.9em; border-radius: 50%; background: var(--accent); display: inline-block; }\n.pr-pitch-mid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.6em; align-items: center; }\n.pr-pitch-copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }\n.pr-pitch-title { font-size: 4.0em; line-height: 1.1; letter-spacing: -0.045em; font-weight: 800; }\n.pr-pitch-title .hl { background: linear-gradient(transparent 72%, var(--soft) 72%); padding: 0 0.05em; }\n.pr-pitch-sub { margin-top: 0.6em; font-size: 1.3em; line-height: 1.45; color: var(--muted); }\n.pr-pitch-stat { display: flex; align-items: baseline; gap: 0.7em; margin-top: 0.85em; padding: 0.4em 1.0em 0.45em 0.9em; border: 0.08em solid var(--line); border-left: 0.32em solid var(--accent); border-radius: calc(var(--radius, 12) * 0.0625em); background: var(--surface); }\n.pr-pitch-stat b { font-size: 3.2em; font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; color: var(--accent-dark, var(--accent)); white-space: nowrap; }\n.pr-pitch-stat span { font-size: 1.1em; font-weight: 600; color: var(--muted); white-space: nowrap; }\n.pr-pitch-next { display: inline-flex; align-items: center; gap: 0.65em; margin-top: 0.85em; padding: 0.5em 1.15em 0.5em 0.55em; border-radius: 99em; background: var(--accent); color: var(--accent-on, #ffffff); font-size: 1.1em; }\n.pr-pitch-next span { padding: 0.26em 0.65em; border-radius: 99em; background: rgba(255, 255, 255, 0.24); font-size: 0.72em; font-weight: 800; letter-spacing: 0.1em; }\n.pr-pitch-next b { font-weight: 800; white-space: nowrap; }\n.pr-pitch-visual { position: relative; height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }\n.pr-pitch-orb { position: absolute; right: -2.2em; top: 4%; width: 19em; height: 19em; border-radius: 50%; background: var(--accent-3, var(--accent-2)); opacity: 0.16; }\n.pr-pitch-orb2 { left: 1.2em; right: auto; top: auto; bottom: 2%; width: 7em; height: 7em; background: var(--accent-2, var(--accent)); opacity: 0.2; }\n.pr-pitch-mock { position: relative; width: 13em; height: 100%; max-height: 27em; padding: 1.1em 1.0em 1.0em; display: flex; flex-direction: column; gap: 0.6em; border: 0.1em solid var(--line); border-radius: 1.5em; background: var(--surface); overflow: hidden; }\n.pr-pitch-mock::before { content: \"\"; display: block; width: 34%; height: 0.46em; margin: 0 auto 0.15em; border-radius: 99em; background: var(--line); }\n.pr-pitch-mock-bar { display: block; height: 1.15em; width: 72%; border-radius: 0.45em; background: var(--soft); }\n.pr-pitch-mock-bar2 { position: relative; width: 100%; height: auto; flex: 1; min-height: 0; border-radius: 0.8em; background: var(--soft-2); border: 0.07em solid var(--line); }\n.pr-pitch-mock-bar2::before { content: \"\"; position: absolute; left: 9%; right: 24%; top: 13%; height: 0.62em; border-radius: 99em; background: var(--surface); }\n.pr-pitch-mock-bar2::after { content: \"\"; position: absolute; left: 9%; right: 42%; top: 27%; height: 0.62em; border-radius: 99em; background: var(--surface); }\n.pr-pitch-mock-btn { display: block; height: 2.0em; border-radius: 0.6em; background: var(--accent); }\n.pr-pitch-mock-dot { position: absolute; right: 1.0em; top: 1.15em; width: 1.45em; height: 1.45em; border-radius: 50%; background: var(--accent-2, var(--accent)); }\n.pr-pitch-road { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.8em; padding-top: 0.85em; border-top: 0.09em solid var(--line); font-size: 1.0em; color: var(--muted); font-weight: 600; }\n.pr-pitch-road span { display: flex; flex-direction: column; gap: 0.4em; min-width: 0; white-space: nowrap; }\n.pr-pitch-road i { display: block; width: 100%; height: 0.36em; border-radius: 99em; background: var(--line); }\n.pr-pitch-road .on { color: var(--accent-dark, var(--accent)); font-weight: 800; }\n.pr-pitch-road .on i { background: var(--accent); }\n.dotline { font-size: 0.98em; color: var(--muted); font-weight: 700; white-space: nowrap; }\n.hl { color: var(--accent-dark, var(--accent)); background: linear-gradient(transparent 72%, var(--soft) 72%); padding: 0 0.05em; }";
+
         var TPL_PORTFOLIO = [
           T({
-            id: 'pf-case-editorial', cat: 'portfolio', name: '케이스 스터디 에디토리얼', ratio: '16:9', ratioCss: '16 / 9', ratioClass: 'pv-16-9',
-            size: '1920 × 1080 px', modalW: 580, maxW: 1600,
-            situation: '문제→실행→성과 KPI 흐름을 한 장에 보여 주는 취업·이직용 포트폴리오',
-            audience: '기획자 · PM · 프로덕트 디자이너 · 마케터',
+            id: "pf-case-editorial", cat: "portfolio", name: "케이스 스터디 에디토리얼", ratio: "16:9", ratioCss: "16 / 9", ratioClass: "pv-16-9",
+            size: "1920 × 1080 px", modalW: 580, maxW: 1600,
+            situation: "문제→실행→성과 KPI 흐름을 한 장에 보여 주는 취업·이직용 포트폴리오",
+            audience: "기획자 · PM · 프로덕트 디자이너 · 마케터",
             rec: {
-              font: 'Pretendard 본문 + Noto Serif KR 제목(선택)',
-              colors: [{ n: '바탕', h: '#F6F3EE' }, { n: '먹색', h: '#1A1A18' }, { n: '포인트', h: '#C8553D' }, { n: '보조', h: '#8C857B' }]
+              font: "Pretendard 본문 + Noto Serif KR 제목(선택)",
+              colors: [{ n: "바탕", h: "#F6F3EE" }, { n: "먹색", h: "#1A1A18" }, { n: "포인트", h: "#C8553D" }, { n: "보조", h: "#8C857B" }]
             },
-            specs: ['16:9', '문제→성과 KPI', '오프화이트+먹색', '숫자 1개 강조'],
+            specs: ["16:9", "문제→성과 KPI", "오프화이트+먹색", "숫자 1개 강조"],
             structure: [
-              '1장 표지 — 프로젝트명·역할·기간·한 줄 요약 (오프화이트 바탕 + 먹색 타이포)',
-              '2장 문제 — 사용자가 겪던 문제를 한 문장 + 근거 수치 1개',
-              '3장 접근 — 내가 맡은 역할과 핵심 가설 3개',
-              '4장 실행 — 리서치 → 구조 → 디자인 → 검증 4단계를 가로 타임라인으로',
-              '5장 성과 — Before → After KPI 3개(숫자 크게, 단위 작게)와 한 줄 해석',
-              '6장 배운 점 — 다음 프로젝트에 가져갈 개선점 2줄 + 연락처'
+              "1장 표지 — 프로젝트명·역할·기간·한 줄 요약 (오프화이트 바탕 + 먹색 타이포)",
+              "2장 문제 — 사용자가 겪던 문제를 한 문장 + 근거 수치 1개",
+              "3장 접근 — 내가 맡은 역할과 핵심 가설 3개",
+              "4장 실행 — 리서치 → 구조 → 디자인 → 검증 4단계를 가로 타임라인으로",
+              "5장 성과 — Before → After KPI 3개(숫자 크게, 단위 작게)와 한 줄 해석",
+              "6장 배운 점 — 다음 프로젝트에 가져갈 개선점 2줄 + 연락처"
             ],
-            space: '바깥 여백 64px, 섹션 간 48px, 모든 텍스트 왼쪽 기준선 하나로 정렬',
-            typo: '제목 70px / 700, 라벨 16px / 600, 본문 19px / 400, KPI 숫자 34px / 700',
-            keyPoint: '장식·아이콘 없이 타이포와 여백만으로 위계를 만들고, 포인트 컬러는 KPI 숫자와 현재 단계에만 쓴다',
+            space: "바깥 여백 55~69px(1920 기준), 좌 55%·우 45% 두 열, 좌우 카드 높이 맞춤, 모든 텍스트 왼쪽 기준선 하나로 정렬",
+            typo: "제목 132px / 800, 라벨 32px / 700, 요약 37px / 400, KPI 숫자 73px / 900, KPI 설명 27px / 600",
+            keyPoint: "장식·아이콘 없이 타이포와 여백만으로 위계를 만들고, 포인트 컬러는 KPI 숫자와 현재 단계에만 쓴다",
             guide: {
-              title: '프로젝트명 12~24자, 문제 한 문장 30~50자',
-              body: '핵심 가설 3개(각 18~30자) · 실행 4단계 · KPI 3개(Before/After)',
-              tips: ['숫자는 "무엇을 → 어떻게 → 얼마나" 순서로: 결과 KPI 1개를 가장 크게 둔다', '과정 사진 대신 단계 타임라인으로 실행을 압축해 16:9 한 장에 담는다', '제목은 결론형으로 쓴다 — "예약 이탈, 38% 줄였습니다"'],
-              ideas: ['같은 레이아웃에서 색과 숫자만 바꿔 프로젝트 3개를 시리즈로 묶는다', '표지를 빼고 문제 장부터 시작하면 5장 요약 버전으로 줄어든다']
+              title: "프로젝트명 12~24자, 문제 한 문장 30~50자",
+              body: "핵심 가설 3개(각 18~30자) · 실행 4단계 · KPI 3개(Before/After)",
+              tips: ["숫자는 \"무엇을 → 어떻게 → 얼마나\" 순서로: 결과 KPI 1개를 가장 크게 둔다", "과정 사진 대신 단계 타임라인으로 실행을 압축해 16:9 한 장에 담는다", "제목은 결론형으로 쓴다 — \"예약 이탈, 38% 줄였습니다\""],
+              ideas: ["같은 레이아웃에서 색과 숫자만 바꿔 프로젝트 3개를 시리즈로 묶는다", "표지를 빼고 문제 장부터 시작하면 5장 요약 버전으로 줄어든다"]
             },
             preview: function () {
-              return '' +
-              '<div class="pv-inner pv-pf-ed">' +
-                '<div class="pv-pf-ed-top"><span class="pv-pf-ed-kicker"><i></i>PORTFOLIO · CASE STUDY 01</span><span class="pv-dotline">2026. 03 – 05 · 8주</span></div>' +
-                '<div class="pv-pf-ed-body">' +
-                '<div class="pv-pf-ed-main"><p class="pv-pf-ed-label">문제 → 실행 → 성과</p><h4 class="pv-pf-ed-title">예약 이탈,<br><span class="pv-hl">38%</span> 줄였습니다</h4><p class="pv-pf-ed-desc">결제 단계를 3→1로 줄이고, 이탈이 몰리던 지점에 안내를 붙였습니다.</p><div class="pv-pf-ed-meta"><span>역할 <b>PM · UX 기획</b></span><span>기여도 <b>100%</b></span></div></div>' +
-                '<div class="pv-pf-ed-side"><div class="pv-pf-ed-kpi"><span>예약 이탈률</span><b>−38%</b><em>Before 61% → After 38%</em></div><div class="pv-pf-ed-kpi"><span>예약 완료</span><b>2.4×</b><em>월 1,200건 → 2,880건</em></div><div class="pv-pf-ed-kpi"><span>만족도</span><b>4.8점</b><em>응답 412명 · 5점 만점</em></div></div>' +
-                '</div>' +
-                '<div class="pv-pf-ed-foot"><span>김지우 · 프로덕트 포트폴리오</span><span class="pv-pf-ed-rule"></span><span class="pv-pagenum">02 / 06</span></div>' +
-              '</div>';
+              return '<div class="pv-inner pv-pf-ed">' + pvify(SKEL_PF_ED) + '</div>';
             },
-            skelCss: [
-              '.page { padding: 3.4em 4em 2.8em; }',
-              '.pf-ed-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 1.1em; border-bottom: 0.09em solid var(--line); }',
-              '.pf-ed-kicker { display: inline-flex; align-items: center; gap: 0.6em; font-size: 0.98em; font-weight: 800; letter-spacing: 0.1em; color: var(--accent-dark, var(--accent)); }',
-              '.pf-ed-kicker i { width: 0.62em; height: 0.62em; border-radius: 50%; background: var(--accent); }',
-              '.pf-ed-body { flex: 1; display: grid; grid-template-columns: 1.32fr 0.95fr; gap: 2.4em; align-items: center; min-height: 0; padding: 1.4em 0 1.2em; }',
-              '.pf-ed-main { min-width: 0; }',
-              '.pf-ed-label { font-size: 1em; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.55em; }',
-              '.pf-ed-title { font-size: 4.35em; line-height: 1.1; letter-spacing: -0.045em; }',
-              '.pf-ed-title .hl { background: linear-gradient(transparent 76%, var(--soft) 76%); padding: 0 0.04em; }',
-              '.pf-ed-desc { margin-top: 0.85em; font-size: 1.18em; line-height: 1.55; color: var(--muted); max-width: 23em; }',
-              '.pf-ed-meta { display: flex; gap: 1.8em; margin-top: 1.3em; font-size: 0.98em; color: var(--muted); font-weight: 600; }',
-              '.pf-ed-meta b { color: var(--ink); font-weight: 800; margin-left: 0.3em; }',
-              '.pf-ed-side { display: grid; gap: 0.7em; align-content: center; min-width: 0; }',
-              '.pf-ed-kpi { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0.1em 0.8em; padding: 0.85em 1.05em; border: 0.09em solid var(--line); border-left: 0.3em solid var(--accent); border-radius: calc(var(--radius) * 0.0625em); background: var(--surface); }',
-              '.pf-ed-kpi:nth-child(2) { border-left-color: var(--accent-2, var(--accent)); }',
-              '.pf-ed-kpi:nth-child(3) { border-left-color: var(--accent-3, var(--accent-2)); }',
-              '.pf-ed-kpi span { font-size: 0.98em; font-weight: 700; color: var(--muted); }',
-              '.pf-ed-kpi b { font-size: 2.15em; font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; color: var(--accent-dark, var(--accent)); font-variant-numeric: tabular-nums; white-space: nowrap; }',
-              '.pf-ed-kpi:nth-child(2) b { color: var(--accent-2-text, var(--accent-dark)); }',
-              '.pf-ed-kpi:nth-child(3) b { color: var(--accent-3-text, var(--accent-dark)); }',
-              '.pf-ed-kpi em { grid-column: 1 / -1; font-style: normal; font-size: 0.82em; color: var(--muted); font-weight: 600; }',
-              '.pf-ed-foot { display: flex; align-items: center; gap: 1.1em; padding-top: 1em; border-top: 0.09em solid var(--line); font-size: 0.98em; color: var(--muted); font-weight: 600; }',
-              '.pf-ed-rule { flex: 1; height: 0.08em; background: var(--line); }',
-              '.hl{color:var(--accent-dark);background:linear-gradient(transparent 76%,var(--soft) 76%);padding:0 .04em}',
-              '.dotline{font-size:.98em;color:var(--muted);font-weight:700;white-space:nowrap}',
-              '.pagenum{font-size:1.6em;font-weight:800;color:var(--accent-2-text,var(--muted));font-variant-numeric:tabular-nums}',
-              ''
-            ].join('\n'),
-            skelHtml: '' +
-              '<div class="pf-ed-top"><span class="pf-ed-kicker"><i></i>PORTFOLIO · CASE STUDY 01</span><span class="dotline">2026. 03 – 05 · 8주</span></div>' +
-              '<div class="pf-ed-body">' +
-              '<div class="pf-ed-main"><p class="pf-ed-label">문제 → 실행 → 성과</p><h4 class="pf-ed-title">예약 이탈,<br><span class="hl">38%</span> 줄였습니다</h4><p class="pf-ed-desc">결제 단계를 3→1로 줄이고, 이탈이 몰리던 지점에 안내를 붙였습니다.</p><div class="pf-ed-meta"><span>역할 <b>PM · UX 기획</b></span><span>기여도 <b>100%</b></span></div></div>' +
-              '<div class="pf-ed-side"><div class="pf-ed-kpi"><span>예약 이탈률</span><b>−38%</b><em>Before 61% → After 38%</em></div><div class="pf-ed-kpi"><span>예약 완료</span><b>2.4×</b><em>월 1,200건 → 2,880건</em></div><div class="pf-ed-kpi"><span>만족도</span><b>4.8점</b><em>응답 412명 · 5점 만점</em></div></div>' +
-              '</div>' +
-              '<div class="pf-ed-foot"><span>김지우 · 프로덕트 포트폴리오</span><span class="pf-ed-rule"></span><span class="pagenum">02 / 06</span></div>'
+            skelCss: CSS_PF_ED,
+            skelHtml: SKEL_PF_ED
           }),
           T({
-            id: 'pf-bento-showcase', cat: 'portfolio', name: '벤토 그리드 쇼케이스', ratio: '16:10', ratioCss: '16 / 10', ratioClass: 'pv-16-10',
-            size: '1600 × 1000 px', modalW: 560, maxW: 1400,
-            situation: '프로필·역량·대표작 3개·수치 배지·연락처를 1페이지 벤토 그리드로 보여 주는 포트폴리오',
-            audience: '디자이너 · 마케터 · 프리랜서 (원페이지 웹·표지 겸용)',
+            id: "pf-bento-showcase", cat: "portfolio", name: "벤토 그리드 쇼케이스", ratio: "16:10", ratioCss: "16 / 10", ratioClass: "pv-16-10",
+            size: "1600 × 1000 px", modalW: 560, maxW: 1400,
+            situation: "프로필·역량·대표작 3개·수치 배지·연락처를 1페이지 벤토 그리드로 보여 주는 포트폴리오",
+            audience: "디자이너 · 마케터 · 프리랜서 (원페이지 웹·표지 겸용)",
             rec: {
-              font: 'Pretendard (굵기 600~700 위주) · 숫자는 tabular-nums',
-              colors: [{ n: '바탕', h: '#F4F1EC' }, { n: '카드', h: '#FFFFFF' }, { n: '잉크', h: '#17181C' }, { n: '포인트', h: '#2F6BFF' }, { n: '보조', h: '#9A7B4F' }]
+              font: "Pretendard (굵기 600~700 위주) · 숫자는 tabular-nums",
+              colors: [{ n: "바탕", h: "#F4F1EC" }, { n: "카드", h: "#FFFFFF" }, { n: "잉크", h: "#17181C" }, { n: "포인트", h: "#2F6BFF" }, { n: "보조", h: "#9A7B4F" }]
             },
-            specs: ['16:10', '벤토 그리드', '프로필+대표작 3', '수치 배지'],
+            specs: ["16:10", "벤토 그리드", "프로필+대표작 3", "수치 배지"],
             structure: [
-              '1행 — 왼쪽 2칸: 이름·직무·한 줄 소개·연락처 / 오른쪽 2칸: 핵심 수치 배지 2개',
-              '2~3행 왼쪽 큰 칸 — 대표작 1순위: 목업 썸네일 + 번호·제목·역할·성과 배지',
-              '2행 오른쪽 — 대표작 2순위 가로 카드(썸네일 + 제목 + 성과)',
-              '3행 오른쪽 — 대표작 3순위 카드 + 핵심 역량 태그 4개',
-              '카드 안쪽 16px, 카드 사이 12px, 라운드 12px로 통일하고 첫 대표작만 2배 크게'
+              "1행 — 왼쪽 2칸: 이름·직무·한 줄 소개·연락처 / 오른쪽 2칸: 핵심 수치 배지 2개",
+              "2~3행 왼쪽 큰 칸 — 대표작 1순위: 목업 썸네일 + 번호·제목·역할·성과 배지",
+              "2행 오른쪽 — 대표작 2순위 가로 카드(썸네일 + 제목 + 성과)",
+              "3행 오른쪽 — 대표작 3순위 카드 + 핵심 역량 태그 4개",
+              "카드 안쪽 25px, 카드 사이 17px, 라운드 12px로 통일하고 첫 대표작만 2배 크게"
             ],
-            space: '바깥 여백 32px, 카드 사이 12px, 카드 안쪽 16px',
-            typo: '이름 36px / 700, 카드 제목 18px / 600, 수치 배지 38px / 700, 설명 13px / 400',
-            keyPoint: '카드 크기를 2:1 비율로 비대칭 배치하고, 첫 번째 대표작에만 가장 큰 칸을 쓴다',
+            space: "바깥 여백 40px, 카드 사이 17px, 카드 안쪽 25px (1600×1000 기준)",
+            typo: "이름 79px / 900, 카드 제목 33~40px / 800, 수치 배지 87px / 900, 설명 22~27px / 600",
+            keyPoint: "카드 크기를 2:1 비율로 비대칭 배치하고, 각 카드 안은 위·아래를 균형 있게 채우며 첫 번째 대표작에만 가장 큰 칸을 쓴다",
             guide: {
-              title: '이름 2~4자, 한 줄 소개 20~30자, 대표작 제목 6~14자',
-              body: '대표작 3개(번호·제목·역할·성과 1개) · 수치 배지 2개 · 역량 태그 4개 · 연락처 1줄',
-              tips: ['대표작은 3개만 — 첫 번째에 가장 자신 있는 작업을 큰 칸으로 둔다', '수치 배지는 "+42%"처럼 결과 숫자 하나만 크게 쓰고 설명은 한 줄로', '모바일에서는 큰 칸 → 나머지 순서로 세로 스택이 되게 배치 순서를 정한다'],
-              ideas: ['표지를 따로 두지 않고 이 한 장을 표지·요약으로 그대로 쓴다', '역량 태그 칸을 "수상·자격"이나 "협업 툴"로 바꿔도 같은 그리드가 된다']
+              title: "이름 2~4자, 한 줄 소개 20~30자, 대표작 제목 6~14자",
+              body: "대표작 3개(번호·제목·역할·성과 1개) · 수치 배지 2개 · 역량 태그 4개 · 연락처 1줄",
+              tips: ["대표작은 3개만 — 첫 번째에 가장 자신 있는 작업을 큰 칸으로 둔다", "수치 배지는 \"+42%\"처럼 결과 숫자 하나만 크게 쓰고 설명은 한 줄로", "모바일에서는 큰 칸 → 나머지 순서로 세로 스택이 되게 배치 순서를 정한다"],
+              ideas: ["표지를 따로 두지 않고 이 한 장을 표지·요약으로 그대로 쓴다", "역량 태그 칸을 \"수상·자격\"이나 \"협업 툴\"로 바꿔도 같은 그리드가 된다"]
             },
             preview: function () {
-              return '' +
-              '<div class="pv-inner pv-pf-bento">' +
-                '<div class="pv-pf-bento-grid">' +
-                '<section class="pv-pf-bento-card pv-pf-bento-me"><span class="pv-pf-bento-eyebrow">PORTFOLIO 2027</span><b class="pv-pf-bento-name">김지우</b><p class="pv-pf-bento-role">프로덕트 기획 · 5년</p><p class="pv-pf-bento-line">복잡한 흐름을 한 번에 읽히는 화면으로 정리합니다.</p><span class="pv-pf-bento-contact">hello@portfolio.kr ↗</span></section>' +
-                '<section class="pv-pf-bento-card pv-pf-bento-stat pv-pf-bento-s1"><b>+42%</b><span>전환율 개선</span><em>최근 3개 프로젝트</em></section>' +
-                '<section class="pv-pf-bento-card pv-pf-bento-stat pv-pf-bento-s2"><b>12</b><span>출시 프로젝트</span><em>B2B · 커머스 · 공공</em></section>' +
-                '<section class="pv-pf-bento-card pv-pf-bento-feat"><div class="pv-pf-bento-thumb"><span></span><i></i><i></i><i></i></div><div class="pv-pf-bento-feat-foot"><div class="pv-pf-bento-info"><span class="pv-pf-bento-num">01 · FEATURED</span><b>예약 앱 리뉴얼</b><span>PM · UX 기획 · 8주</span></div><em class="pv-pf-bento-badge">+38%</em></div></section>' +
-                '<section class="pv-pf-bento-card pv-pf-bento-wide"><div class="pv-pf-bento-mini"><i></i><i></i></div><div class="pv-pf-bento-info"><span class="pv-pf-bento-num">02</span><b>B2B 견적 자동화</b><span>기획 · PM</span></div><em class="pv-pf-bento-badge">−62%</em></section>' +
-                '<section class="pv-pf-bento-card pv-pf-bento-small"><div class="pv-pf-bento-mini"><i></i><i></i></div><div class="pv-pf-bento-info"><span class="pv-pf-bento-num">03</span><b>공공 예약 포털</b><span>UX 설계 · 10주</span></div></section>' +
-                '<section class="pv-pf-bento-card pv-pf-bento-skill"><span class="pv-pf-bento-eyebrow">핵심 역량</span><div class="pv-pf-bento-chips"><span>리서치</span><span>IA</span><span>프로토타입</span><span>데이터</span></div></section>' +
-                '</div>' +
-              '</div>';
+              return '<div class="pv-inner pv-pf-bento">' + pvify(SKEL_PF_BENTO) + '</div>';
             },
-            skelCss: [
-              '.page { padding: 2.4em; }',
-              '.pf-bento-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1.05fr 1fr 1fr; gap: 0.8em; }',
-              '.pf-bento-card { min-width: 0; min-height: 0; padding: 1.1em 1.2em; border: 0.08em solid var(--line); border-radius: calc(var(--radius) * 0.0625em); background: var(--surface); overflow: hidden; }',
-              '.pf-bento-me { grid-column: 1 / 3; grid-row: 1; display: flex; flex-direction: column; }',
-              '.pf-bento-stat { grid-row: 1; display: flex; flex-direction: column; justify-content: center; }',
-              '.pf-bento-s1 { grid-column: 3; }',
-              '.pf-bento-s2 { grid-column: 4; background: var(--accent); border-color: transparent; color: var(--accent-on, #ffffff); }',
-              '.pf-bento-feat { grid-column: 1 / 3; grid-row: 2 / 4; display: flex; flex-direction: column; gap: 0.8em; }',
-              '.pf-bento-wide { grid-column: 3 / 5; grid-row: 2; display: flex; align-items: center; gap: 0.9em; }',
-              '.pf-bento-small { grid-column: 3; grid-row: 3; display: flex; flex-direction: column; gap: 0.7em; }',
-              '.pf-bento-skill { grid-column: 4; grid-row: 3; display: flex; flex-direction: column; gap: 0.6em; }',
-              '.pf-bento-eyebrow { font-size: 0.74em; font-weight: 800; letter-spacing: 0.1em; color: var(--accent-dark, var(--accent)); }',
-              '.pf-bento-name { font-size: 2.9em; font-weight: 900; letter-spacing: -0.04em; line-height: 1.1; margin-top: 0.14em; }',
-              '.pf-bento-role { margin-top: 0.28em; font-size: 0.98em; font-weight: 700; color: var(--accent-dark, var(--accent)); }',
-              '.pf-bento-line { margin-top: 0.32em; font-size: 0.92em; line-height: 1.45; color: var(--muted); }',
-              '.pf-bento-contact { margin-top: auto; align-self: flex-start; padding: 0.34em 0.8em; border-radius: 99em; background: var(--soft); color: var(--accent-dark, var(--accent)); font-size: 0.82em; font-weight: 800; white-space: nowrap; }',
-              '.pf-bento-stat b { font-size: 2.9em; font-weight: 900; letter-spacing: -0.045em; line-height: 1.1; color: var(--accent-dark, var(--accent)); font-variant-numeric: tabular-nums; white-space: nowrap; }',
-              '.pf-bento-stat span { margin-top: 0.25em; font-size: 0.95em; font-weight: 800; }',
-              '.pf-bento-stat em { margin-top: 0.2em; font-style: normal; font-size: 0.76em; font-weight: 600; color: var(--muted); }',
-              '.pf-bento-s2 b { color: var(--accent-on, #ffffff); }',
-              '.pf-bento-s2 em { color: var(--accent-on, #ffffff); opacity: 0.82; }',
-              '.pf-bento-thumb { position: relative; flex: 1; min-height: 0; border-radius: calc(var(--radius) * 0.0625em); background: var(--soft); border: 0.08em solid var(--line); overflow: hidden; }',
-              '.pf-bento-thumb span { position: absolute; left: 12%; right: 12%; top: 16%; bottom: -12%; border-radius: 0.7em 0.7em 0 0; background: var(--surface); border: 0.08em solid var(--line); }',
-              '.pf-bento-thumb i { position: absolute; left: 20%; height: 0.5em; border-radius: 99em; background: var(--accent); }',
-              '.pf-bento-thumb i:nth-of-type(1) { top: 30%; width: 34%; }',
-              '.pf-bento-thumb i:nth-of-type(2) { top: 40%; width: 22%; background: var(--accent-2, var(--accent)); }',
-              '.pf-bento-thumb i:nth-of-type(3) { top: 50%; width: 42%; background: var(--line); }',
-              '.pf-bento-mini { position: relative; flex: none; width: 7.2em; height: 7.2em; border-radius: calc(var(--radius) * 0.0625em); background: var(--soft-2); border: 0.08em solid var(--line); overflow: hidden; }',
-              '.pf-bento-mini i { position: absolute; left: 22%; right: 22%; border-radius: 0.4em; background: var(--surface); border: 0.08em solid var(--line); }',
-              '.pf-bento-mini i:nth-child(1) { top: 24%; height: 2.1em; }',
-              '.pf-bento-mini i:nth-child(2) { top: 56%; height: 1.1em; background: var(--accent-2, var(--accent)); border-color: transparent; }',
-              '.pf-bento-small .pf-bento-mini { width: 100%; height: 5.4em; }',
-              '.pf-bento-info { min-width: 0; display: flex; flex-direction: column; gap: 0.12em; flex: 1; }',
-              '.pf-bento-info .pf-bento-num { font-size: 0.74em; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-2-text, var(--accent-dark)); }',
-              '.pf-bento-info b { font-size: 1.12em; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }',
-              '.pf-bento-info span { font-size: 0.8em; color: var(--muted); font-weight: 600; }',
-              '.pf-bento-badge { flex: none; font-style: normal; font-size: 1.05em; font-weight: 800; padding: 0.28em 0.62em; border-radius: 0.5em; background: var(--soft); color: var(--accent-dark, var(--accent)); white-space: nowrap; }',
-              '.pf-bento-feat-foot { display: flex; align-items: center; gap: 0.8em; }',
-              '.pf-bento-feat-foot .pf-bento-info { flex: 1; }',
-              '.pf-bento-feat-foot .pf-bento-info b { font-size: 1.3em; }',
-              '.pf-bento-chips { display: flex; flex-wrap: wrap; gap: 0.4em; }',
-              '.pf-bento-chips span { padding: 0.28em 0.66em; border-radius: 99em; background: var(--soft); color: var(--accent-dark, var(--accent)); font-size: 0.82em; font-weight: 800; white-space: nowrap; }',
-              ''
-            ].join('\n'),
-            skelHtml: '' +
-              '<div class="pf-bento-grid">' +
-              '<section class="pf-bento-card pf-bento-me"><span class="pf-bento-eyebrow">PORTFOLIO 2027</span><b class="pf-bento-name">김지우</b><p class="pf-bento-role">프로덕트 기획 · 5년</p><p class="pf-bento-line">복잡한 흐름을 한 번에 읽히는 화면으로 정리합니다.</p><span class="pf-bento-contact">hello@portfolio.kr ↗</span></section>' +
-              '<section class="pf-bento-card pf-bento-stat pf-bento-s1"><b>+42%</b><span>전환율 개선</span><em>최근 3개 프로젝트</em></section>' +
-              '<section class="pf-bento-card pf-bento-stat pf-bento-s2"><b>12</b><span>출시 프로젝트</span><em>B2B · 커머스 · 공공</em></section>' +
-              '<section class="pf-bento-card pf-bento-feat"><div class="pf-bento-thumb"><span></span><i></i><i></i><i></i></div><div class="pf-bento-feat-foot"><div class="pf-bento-info"><span class="pf-bento-num">01 · FEATURED</span><b>예약 앱 리뉴얼</b><span>PM · UX 기획 · 8주</span></div><em class="pf-bento-badge">+38%</em></div></section>' +
-              '<section class="pf-bento-card pf-bento-wide"><div class="pf-bento-mini"><i></i><i></i></div><div class="pf-bento-info"><span class="pf-bento-num">02</span><b>B2B 견적 자동화</b><span>기획 · PM</span></div><em class="pf-bento-badge">−62%</em></section>' +
-              '<section class="pf-bento-card pf-bento-small"><div class="pf-bento-mini"><i></i><i></i></div><div class="pf-bento-info"><span class="pf-bento-num">03</span><b>공공 예약 포털</b><span>UX 설계 · 10주</span></div></section>' +
-              '<section class="pf-bento-card pf-bento-skill"><span class="pf-bento-eyebrow">핵심 역량</span><div class="pf-bento-chips"><span>리서치</span><span>IA</span><span>프로토타입</span><span>데이터</span></div></section>' +
-              '</div>'
+            skelCss: CSS_PF_BENTO,
+            skelHtml: SKEL_PF_BENTO
           })
         ];
 
@@ -3694,177 +3632,70 @@
            ================================================================ */
         var TPL_PROPOSAL = [
           T({
-            id: 'proposal-b2b-impact', cat: 'proposal', name: '비즈니스 임팩트 제안서', ratio: '16:9', ratioCss: '16 / 9', ratioClass: 'pv-16-9',
-            size: '1920 × 1080 px', modalW: 580, maxW: 1600,
-            situation: '거래처·임원 보고용 B2B 제안 — 요약→문제→3단계 실행·예산→기대효과를 한 장에',
-            audience: '기획 · 마케팅 · 영업 · 컨설팅 (B2B 제안·입찰·보고)',
+            id: "proposal-b2b-impact", cat: "proposal", name: "비즈니스 임팩트 제안서", ratio: "16:9", ratioCss: "16 / 9", ratioClass: "pv-16-9",
+            size: "1920 × 1080 px", modalW: 580, maxW: 1600,
+            situation: "거래처·임원 보고용 B2B 제안 — 요약→문제→3단계 실행·예산→기대효과를 한 장에",
+            audience: "기획 · 마케팅 · 영업 · 컨설팅 (B2B 제안·입찰·보고)",
             rec: {
-              font: 'Pretendard · 제목 700 · 표와 숫자는 tabular-nums',
-              colors: [{ n: '딥네이비', h: '#0E2440' }, { n: '화이트', h: '#FFFFFF' }, { n: '신뢰 블루', h: '#1F5EFF' }, { n: '보조 그레이', h: '#5B6B82' }]
+              font: "Pretendard · 제목 700 · 표와 숫자는 tabular-nums",
+              colors: [{ n: "딥네이비", h: "#0E2440" }, { n: "화이트", h: "#FFFFFF" }, { n: "신뢰 블루", h: "#1F5EFF" }, { n: "보조 그레이", h: "#5B6B82" }]
             },
-            specs: ['16:9', 'Executive Summary', '3단계·예산', '기대효과 배지'],
+            specs: ["16:9", "Executive Summary", "3단계·예산", "기대효과 배지"],
             structure: [
-              '상단 — 왼쪽: 배지 + 결론형 한 줄 제목(핵심 숫자 포인트 컬러) / 오른쪽: 제안 대상·제안일',
-              '본문 왼쪽 1/3 — 현황·문제 3줄 (각 줄에 근거 숫자 1개)',
-              '본문 오른쪽 2/3 — 1단계 진단 → 2단계 실행 → 3단계 확장: 단계별 기간·액션·예산(금액은 오른쪽 정렬)',
-              '하단 — 기대효과 배지 3개(매출·비용·효율) + 페이지 번호',
-              '색은 딥네이비 + 화이트 바탕 + 신뢰 블루 포인트 하나만 쓰고, 표처럼 정렬을 맞춘다',
-              '부록 장: Q&A · 회사 소개 · 유사 사례(같은 표와 배지 구조 재사용)'
+              "상단 — 딥네이비 밴드: 배지 + 제안 대상·제안일 / 결론형 한 줄 제목(핵심 숫자는 포인트 컬러 칩)",
+              "본문 왼쪽 1/3 — 현황·문제 카드 3줄 (각 줄에 근거 숫자 1개, 오른쪽 3단계 카드와 높이 맞춤)",
+              "본문 오른쪽 2/3 — 1단계 진단 → 2단계 실행 → 3단계 확장: 단계별 기간·액션·예산(금액은 오른쪽 정렬)",
+              "하단 — 전체 너비 기대효과 바: 배지 3개(매출·비용·효율) + 페이지 번호",
+              "색은 딥네이비 + 화이트 바탕 + 신뢰 블루 포인트 하나만 쓰고, 표처럼 정렬을 맞춘다",
+              "부록 장: Q&A · 회사 소개 · 유사 사례(같은 표와 배지 구조 재사용)"
             ],
-            space: '바깥 여백 64px, 블록 사이 24px, 제안서는 왼쪽 정렬 기준선을 맞춘다',
-            typo: '제목 62px / 700, 섹션 라벨 16px / 600, 본문 18px / 400, 예산 22px / 700',
-            keyPoint: '첫 장에서 "무엇을·얼마에·언제까지"를 다 보여 준다. 예산은 표 안에 숨기지 말고 오른쪽에 정렬해 놓는다',
+            space: "바깥 여백 52~63px(1920 기준), 헤더 밴드 안쪽 26~36px, 블록 사이 17px, 왼쪽 문제 카드와 오른쪽 3단계 카드 높이 동일",
+            typo: "제목 115px / 800, 섹션 라벨 30px / 800, 문제 35px / 600, 단계 제목 37px / 800, 예산 40px / 800",
+            keyPoint: "첫 장에서 \"무엇을·얼마에·언제까지\"를 다 보여 준다. 예산은 표 안에 숨기지 말고 오른쪽에 정렬해 놓는다",
             guide: {
-              title: '결론형 제목 14~24자, 제안 대상·제안일 각 1줄',
-              body: '문제 3줄 · 3단계(기간·액션·예산) · 기대효과 3개',
-              tips: ['제목에는 결과 숫자를 넣는다 — "신규 채널 매출, 6개월에 +18%"', '3단계는 기간·액션·예산 3열을 맞춰 표처럼 정렬한다', '기대효과는 배지 3개로 끊고, 근거와 세부 산정은 Q&A 장에 따로 둔다'],
-              ideas: ['예산 합계 행을 추가해 총액을 오른쪽 숫자 하나로 보여 준다', '같은 3단계 카드를 일정 간트로 늘려 5장 로드맵 슬라이드로 응용']
+              title: "결론형 제목 14~24자, 제안 대상·제안일 각 1줄",
+              body: "문제 3줄 · 3단계(기간·액션·예산) · 기대효과 3개",
+              tips: ["제목에는 결과 숫자를 넣는다 — \"신규 채널 매출, 6개월에 +18%\"", "3단계는 기간·액션·예산 3열을 맞춰 표처럼 정렬한다", "기대효과는 배지 3개로 끊고, 근거와 세부 산정은 Q&A 장에 따로 둔다"],
+              ideas: ["예산 합계 행을 추가해 총액을 오른쪽 숫자 하나로 보여 준다", "같은 3단계 카드를 일정 간트로 늘려 5장 로드맵 슬라이드로 응용"]
             },
             preview: function () {
-              return '' +
-              '<div class="pv-inner pv-pr-biz">' +
-                '<div class="pv-pr-biz-head">' +
-                '<div><span class="pv-badge pv-badge-accent">B2B 제안서 · EXECUTIVE SUMMARY</span><h4 class="pv-pr-biz-title">신규 채널 매출, 6개월에 <span class="pv-hl">+18%</span></h4></div>' +
-                '<div class="pv-pr-biz-meta"><b>제안 대상</b>㈜한빛리테일<br><b>제안일</b>2027. 01. 12</div>' +
-                '</div>' +
-                '<div class="pv-pr-biz-body">' +
-                '<div class="pv-pr-biz-problem"><span class="pv-pr-biz-k">현황 · 문제</span><ul><li>신규 채널 매출 비중이 <b>11%</b>로 정체</li><li>상품 등록·운영에 주당 <b>14시간</b> 소요</li><li>채널마다 성과 기준이 제각각</li></ul></div>' +
-                '<div class="pv-pr-biz-plan"><span class="pv-pr-biz-k">해결 전략 · 3단계 실행과 예산</span><div class="pv-pr-biz-steps">' +
-                '<div class="pv-pr-biz-step"><em>01</em><div><b>진단</b><span>1~2월 · 채널·상품 현황 점검, 우선순위 확정</span></div><strong>300만</strong></div>' +
-                '<div class="pv-pr-biz-step"><em>02</em><div><b>실행</b><span>3~4월 · 등록 자동화, 콘텐츠·상세페이지 개선</span></div><strong>600만</strong></div>' +
-                '<div class="pv-pr-biz-step"><em>03</em><div><b>확장</b><span>5~6월 · 광고 운영·리포팅 정착</span></div><strong>300만</strong></div>' +
-                '</div></div>' +
-                '</div>' +
-                '<div class="pv-pr-biz-foot"><div class="pv-pr-biz-gains"><span>기대효과</span><span class="pv-pr-biz-chip pv-pr-biz-chip1">매출 +18%</span><span class="pv-pr-biz-chip pv-pr-biz-chip2">운영시간 −60%</span><span class="pv-pr-biz-chip pv-pr-biz-chip3">ROAS 3.2×</span></div><span class="pv-pagenum">04</span></div>' +
-              '</div>';
+              return '<div class="pv-inner pv-pr-biz">' + pvify(SKEL_PR_BIZ) + '</div>';
             },
-            skelCss: [
-              '.page { padding: 3.2em 4em 2.6em; }',
-              '.pr-biz-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.6em; padding-bottom: 1.3em; border-bottom: 0.11em solid var(--ink); }',
-              '.pr-biz-title { margin-top: 0.32em; font-size: 3.55em; line-height: 1.13; letter-spacing: -0.04em; }',
-              '.pr-biz-title .hl { color: var(--accent-dark, var(--accent)); }',
-              '.pr-biz-meta { flex: none; padding-top: 0.2em; font-size: 0.92em; line-height: 1.65; color: var(--muted); font-weight: 600; text-align: right; white-space: nowrap; }',
-              '.pr-biz-meta b { color: var(--ink); font-weight: 800; margin-right: 0.45em; }',
-              '.pr-biz-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 0.86fr 1.4fr; gap: 2em; padding: 1.25em 0 1.15em; align-content: center; }',
-              '.pr-biz-k { display: block; font-size: 0.88em; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-dark, var(--accent)); padding-bottom: 0.5em; margin-bottom: 0.65em; border-bottom: 0.09em solid var(--line); }',
-              '.pr-biz-problem ul { margin: 0; padding: 0; display: grid; gap: 0.62em; }',
-              '.pr-biz-problem li { position: relative; padding-left: 1em; font-size: 1.02em; line-height: 1.45; color: var(--ink); font-weight: 500; }',
-              '.pr-biz-problem li::before { content: ""; position: absolute; left: 0; top: 0.5em; width: 0.34em; height: 0.34em; border-radius: 50%; background: var(--accent-2, var(--accent)); }',
-              '.pr-biz-problem li b { font-weight: 800; color: var(--accent-dark, var(--accent)); font-variant-numeric: tabular-nums; }',
-              '.pr-biz-steps { display: grid; gap: 0.5em; }',
-              '.pr-biz-step { display: flex; align-items: center; gap: 0.85em; padding: 0.7em 0.95em; border: 0.08em solid var(--line); border-radius: calc(var(--radius) * 0.0625em); background: var(--surface); }',
-              '.pr-biz-step em { flex: none; width: 1.85em; height: 1.85em; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: var(--accent-on, #ffffff); font-style: normal; font-size: 0.95em; font-weight: 900; line-height: 1; }',
-              '.pr-biz-step:nth-child(2) em { background: var(--accent-2, var(--accent)); color: var(--accent-2-on, #ffffff); }',
-              '.pr-biz-step:nth-child(3) em { background: var(--accent-3, var(--accent-2)); color: var(--accent-3-on, #ffffff); }',
-              '.pr-biz-step div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.08em; }',
-              '.pr-biz-step div b { font-size: 1.12em; font-weight: 800; line-height: 1.3; }',
-              '.pr-biz-step div span { font-size: 0.84em; color: var(--muted); line-height: 1.4; font-weight: 600; }',
-              '.pr-biz-step strong { flex: none; font-size: 1.22em; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }',
-              '.pr-biz-foot { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding-top: 1.05em; border-top: 0.09em solid var(--line); }',
-              '.pr-biz-gains { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em 0.6em; }',
-              '.pr-biz-gains > span:first-child { font-size: 0.88em; font-weight: 800; letter-spacing: 0.06em; color: var(--muted); margin-right: 0.3em; }',
-              '.pr-biz-chip { display: inline-flex; align-items: center; padding: 0.3em 0.78em; border-radius: 99em; font-size: 0.88em; font-weight: 800; white-space: nowrap; }',
-              '.pr-biz-chip1 { background: var(--accent); color: var(--accent-on, #ffffff); }',
-              '.pr-biz-chip2 { background: var(--soft-2); color: var(--accent-2-text, var(--accent-dark)); }',
-              '.pr-biz-chip3 { background: var(--surface-2); color: var(--accent-3-text, var(--accent-dark)); border: 0.08em solid var(--line); }',
-              '.badge{display:inline-flex;align-items:center;padding:.3em .8em;border-radius:99em;background:var(--accent-2);color:var(--accent-2-on);font-size:1.02em;font-weight:800;line-height:1.25;white-space:nowrap}',
-              '.hl{color:var(--accent-dark)}',
-              '.pagenum{font-size:1.6em;font-weight:800;color:var(--accent-2-text,var(--muted));font-variant-numeric:tabular-nums}',
-              ''
-            ].join('\n'),
-            skelHtml: '' +
-              '<div class="pr-biz-head">' +
-              '<div><span class="badge badge-accent">B2B 제안서 · EXECUTIVE SUMMARY</span><h4 class="pr-biz-title">신규 채널 매출, 6개월에 <span class="hl">+18%</span></h4></div>' +
-              '<div class="pr-biz-meta"><b>제안 대상</b>㈜한빛리테일<br><b>제안일</b>2027. 01. 12</div>' +
-              '</div>' +
-              '<div class="pr-biz-body">' +
-              '<div class="pr-biz-problem"><span class="pr-biz-k">현황 · 문제</span><ul><li>신규 채널 매출 비중이 <b>11%</b>로 정체</li><li>상품 등록·운영에 주당 <b>14시간</b> 소요</li><li>채널마다 성과 기준이 제각각</li></ul></div>' +
-              '<div class="pr-biz-plan"><span class="pr-biz-k">해결 전략 · 3단계 실행과 예산</span><div class="pr-biz-steps">' +
-              '<div class="pr-biz-step"><em>01</em><div><b>진단</b><span>1~2월 · 채널·상품 현황 점검, 우선순위 확정</span></div><strong>300만</strong></div>' +
-              '<div class="pr-biz-step"><em>02</em><div><b>실행</b><span>3~4월 · 등록 자동화, 콘텐츠·상세페이지 개선</span></div><strong>600만</strong></div>' +
-              '<div class="pr-biz-step"><em>03</em><div><b>확장</b><span>5~6월 · 광고 운영·리포팅 정착</span></div><strong>300만</strong></div>' +
-              '</div></div>' +
-              '</div>' +
-              '<div class="pr-biz-foot"><div class="pr-biz-gains"><span>기대효과</span><span class="pr-biz-chip pr-biz-chip1">매출 +18%</span><span class="pr-biz-chip pr-biz-chip2">운영시간 −60%</span><span class="pr-biz-chip pr-biz-chip3">ROAS 3.2×</span></div><span class="pagenum">04</span></div>'
+            skelCss: CSS_PR_BIZ,
+            skelHtml: SKEL_PR_BIZ
           }),
           T({
-            id: 'proposal-modern-pitch', cat: 'proposal', name: '모던 피치덱 스토리', ratio: '16:9', ratioCss: '16 / 9', ratioClass: 'pv-16-9',
-            size: '1920 × 1080 px', modalW: 580, maxW: 1600,
-            situation: '스타트업·신규 브랜드 제안 — 강한 한 줄 카피→시장 기회 숫자→솔루션 목업→로드맵·Next Step',
-            audience: '스타트업 · 신사업 · 브랜드 기획 (투자·제휴·런칭 피치)',
+            id: "proposal-modern-pitch", cat: "proposal", name: "모던 피치덱 스토리", ratio: "16:9", ratioCss: "16 / 9", ratioClass: "pv-16-9",
+            size: "1920 × 1080 px", modalW: 580, maxW: 1600,
+            situation: "스타트업·신규 브랜드 제안 — 강한 한 줄 카피→시장 기회 숫자→솔루션 목업→로드맵·Next Step",
+            audience: "스타트업 · 신사업 · 브랜드 기획 (투자·제휴·런칭 피치)",
             rec: {
-              font: 'Pretendard ExtraBold 제목 + Regular 본문 (영문 라벨은 자간 넓게)',
-              colors: [{ n: '바탕', h: '#FAFAF7' }, { n: '잉크', h: '#101114' }, { n: '포인트', h: '#FF5A2E' }, { n: '틴트', h: '#FFE9E2' }]
+              font: "Pretendard ExtraBold 제목 + Regular 본문 (영문 라벨은 자간 넓게)",
+              colors: [{ n: "바탕", h: "#FAFAF7" }, { n: "잉크", h: "#101114" }, { n: "포인트", h: "#FF5A2E" }, { n: "틴트", h: "#FFE9E2" }]
             },
-            specs: ['16:9', '한 줄 카피', '큰 시장 숫자', '목업+로드맵'],
+            specs: ["16:9", "한 줄 카피", "큰 시장 숫자", "목업+로드맵"],
             structure: [
-              '상단 — 왼쪽 브랜드 로고 / 오른쪽 · SEED PITCH · 2027',
-              '왼쪽 — 한 줄 카피(2줄, 핵심 단어만 포인트 컬러 + 형광 밑줄) → 한 줄 설명 → NEXT STEP 알약 버튼',
-              '오른쪽 — 솔루션 목업 카드 + 앞에 겹친 시장 기회 숫자 배지(예: 1.2조, 연 34%↑)',
-              '하단 — 01 문제 · 02 솔루션 · 03 시장 · 04 로드맵 · 05 팀 진행 막대(현재 장 강조)',
-              '다음 장부터 로드맵·팀을 같은 여백과 단계 표시로 이어 붙인다',
-              '여백은 크게, 강조 컬러는 한 가지 색만 쓴다'
+              "상단 — 왼쪽 브랜드 로고 / 오른쪽 · SEED PITCH · 2027",
+              "왼쪽 60% — 한 줄 카피(2줄, 핵심 단어만 포인트 컬러 + 형광 밑줄) → 한 줄 설명 → 시장 기회 숫자(1.2조·연 34%↑) → NEXT STEP 알약 버튼",
+              "오른쪽 40% — 배경 원과 겹쳐 세로를 꽉 채운 솔루션 폰 목업",
+              "하단 — 01 문제 · 02 솔루션 · 03 시장 · 04 로드맵 · 05 팀 5칸 진행 막대(현재 장까지 포인트 컬러)",
+              "다음 장부터 로드맵·팀을 같은 여백과 단계 표시로 이어 붙인다",
+              "여백은 크게, 강조 컬러는 한 가지 색만 쓴다"
             ],
-            space: '바깥 여백 64px, 카피와 목업 사이 40px, 요소 사이 최소 16px',
-            typo: '카피 62px / 700, 시장 숫자 28px / 700, 설명 19px / 400, 단계 라벨 15px / 600',
-            keyPoint: '한 장에 메시지 하나. 큰 카피·큰 숫자·목업 하나만 두고 나머지는 다음 장으로 넘긴다',
+            space: "바깥 여백 55~69px(1920 기준), 카피와 목업 사이 46px, 블록 사이 17~26px",
+            typo: "카피 115px / 800, 시장 숫자 92px / 900, 설명 37px / 400, CTA 32px / 800, 단계 라벨 28px / 600",
+            keyPoint: "한 장에 메시지 하나. 큰 카피·큰 숫자·목업 하나만 두고 나머지는 다음 장으로 넘긴다",
             guide: {
-              title: '한 줄 카피 16~26자(2줄), 설명 16~26자',
-              body: '시장 숫자 1개 + 근거 한 줄 · 목업 1개 · NEXT STEP 1줄 · 단계 5개',
-              tips: ['카피는 기능이 아니라 결과를 말한다 — "다시 찾게 만드는 예약 경험"', '시장 숫자는 배지 하나에만 크게 쓰고, 단위와 기준 연도를 함께 적는다', '현재 장의 단계만 포인트 컬러로 강조해 지금 어디인지 보여 준다'],
-              ideas: ['NEXT STEP 버튼 문구만 바꿔 투자·제휴·런칭 버전 3종으로 나눈다', '목업 카드 안을 실제 제품 스크린샷으로 교체하면 발표용으로 그대로 쓴다']
+              title: "한 줄 카피 16~26자(2줄), 설명 16~26자",
+              body: "시장 숫자 1개 + 근거 한 줄 · 목업 1개 · NEXT STEP 1줄 · 단계 5개",
+              tips: ["카피는 기능이 아니라 결과를 말한다 — \"다시 찾게 만드는 예약 경험\"", "시장 숫자는 배지 하나에만 크게 쓰고, 단위와 기준 연도를 함께 적는다", "현재 장의 단계만 포인트 컬러로 강조해 지금 어디인지 보여 준다"],
+              ideas: ["NEXT STEP 버튼 문구만 바꿔 투자·제휴·런칭 버전 3종으로 나눈다", "목업 카드 안을 실제 제품 스크린샷으로 교체하면 발표용으로 그대로 쓴다"]
             },
             preview: function () {
-              return '' +
-              '<div class="pv-inner pv-pr-pitch">' +
-                '<div class="pv-pr-pitch-top"><span class="pv-pr-pitch-logo"><i></i>LOOP</span><span class="pv-dotline">SEED PITCH · 2027</span></div>' +
-                '<div class="pv-pr-pitch-mid">' +
-                '<div class="pv-pr-pitch-copy"><h4 class="pv-pr-pitch-title">다시 찾게 만드는<br><span class="pv-hl">예약 경험</span>을 만듭니다</h4><p class="pv-pr-pitch-sub">로컬 매장의 빈 시간을 채우는 예약 구독 서비스</p><div class="pv-pr-pitch-next"><span>NEXT STEP</span><b>3월 파일럿 5개 매장 →</b></div></div>' +
-                '<div class="pv-pr-pitch-visual"><span class="pv-pr-pitch-orb"></span><div class="pv-pr-pitch-mock"><span class="pv-pr-pitch-mock-bar"></span><span class="pv-pr-pitch-mock-bar pv-pr-pitch-mock-bar2"></span><i class="pv-pr-pitch-mock-dot"></i><span class="pv-pr-pitch-mock-btn"></span></div><div class="pv-pr-pitch-stat"><b>1.2조</b><span>로컬 예약 시장 · 연 34%↑</span></div></div>' +
-                '</div>' +
-                '<div class="pv-pr-pitch-road"><span class="on"><i></i>01 문제</span><span class="on"><i></i>02 솔루션</span><span><i></i>03 시장</span><span><i></i>04 로드맵</span><span><i></i>05 팀</span></div>' +
-              '</div>';
+              return '<div class="pv-inner pv-pr-pitch">' + pvify(SKEL_PR_PITCH) + '</div>';
             },
-            skelCss: [
-              '.page { padding: 3.1em 4em 2.5em; }',
-              '.pr-pitch-top { display: flex; align-items: center; justify-content: space-between; }',
-              '.pr-pitch-logo { display: inline-flex; align-items: center; gap: 0.45em; font-size: 1.08em; font-weight: 900; letter-spacing: 0.1em; }',
-              '.pr-pitch-logo i { width: 0.9em; height: 0.9em; border-radius: 50%; background: var(--accent); display: inline-block; }',
-              '.pr-pitch-mid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.14fr 0.86fr; gap: 2.2em; align-items: center; }',
-              '.pr-pitch-copy { min-width: 0; }',
-              '.pr-pitch-title { font-size: 3.85em; line-height: 1.12; letter-spacing: -0.045em; }',
-              '.pr-pitch-title .hl { background: linear-gradient(transparent 74%, var(--soft) 74%); padding: 0 0.05em; }',
-              '.pr-pitch-sub { margin-top: 0.9em; font-size: 1.15em; line-height: 1.55; color: var(--muted); }',
-              '.pr-pitch-next { display: inline-flex; align-items: center; gap: 0.7em; margin-top: 1.35em; padding: 0.56em 1.05em 0.56em 0.62em; border-radius: 99em; background: var(--accent); color: var(--accent-on, #ffffff); font-size: 1em; }',
-              '.pr-pitch-next span { padding: 0.26em 0.6em; border-radius: 99em; background: rgba(255, 255, 255, 0.24); font-size: 0.7em; font-weight: 800; letter-spacing: 0.1em; }',
-              '.pr-pitch-next b { font-weight: 800; white-space: nowrap; }',
-              '.pr-pitch-visual { position: relative; height: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; }',
-              '.pr-pitch-orb { position: absolute; right: -1.6em; top: 12%; width: 17em; height: 17em; border-radius: 50%; background: var(--accent-3, var(--accent-2)); opacity: 0.15; }',
-              '.pr-pitch-mock { position: relative; width: 14em; height: 78%; max-height: 24.5em; padding: 1em 0.95em; display: flex; flex-direction: column; gap: 0.55em; border: 0.1em solid var(--line); border-radius: 1.3em; background: var(--surface); overflow: hidden; }',
-              '.pr-pitch-mock::before { content: ""; display: block; width: 34%; height: 0.46em; margin: 0 auto 0.25em; border-radius: 99em; background: var(--line); }',
-              '.pr-pitch-mock-bar { display: block; height: 1.05em; width: 78%; border-radius: 0.4em; background: var(--soft); }',
-              '.pr-pitch-mock-bar2 { width: 52%; background: var(--soft-2); }',
-              '.pr-pitch-mock-btn { display: block; margin-top: auto; height: 1.65em; border-radius: 0.55em; background: var(--accent); }',
-              '.pr-pitch-mock-dot { position: absolute; right: 0.9em; top: 1.1em; width: 1.45em; height: 1.45em; border-radius: 50%; background: var(--accent-2, var(--accent)); }',
-              '.pr-pitch-stat { position: absolute; left: 0; bottom: 7%; display: flex; flex-direction: column; gap: 0.1em; padding: 0.66em 0.92em; border: 0.08em solid var(--line); border-left: 0.3em solid var(--accent); border-radius: calc(var(--radius) * 0.0625em); background: var(--surface); }',
-              '.pr-pitch-stat b { font-size: 1.75em; font-weight: 900; letter-spacing: -0.04em; line-height: 1.15; color: var(--accent-dark, var(--accent)); }',
-              '.pr-pitch-stat span { font-size: 0.78em; font-weight: 600; color: var(--muted); white-space: nowrap; }',
-              '.pr-pitch-road { display: flex; align-items: center; gap: 1.5em; padding-top: 1em; border-top: 0.09em solid var(--line); font-size: 0.92em; color: var(--muted); font-weight: 600; }',
-              '.pr-pitch-road span { display: inline-flex; align-items: center; gap: 0.42em; white-space: nowrap; }',
-              '.pr-pitch-road i { display: inline-block; width: 0.6em; height: 0.6em; border-radius: 50%; background: var(--line); }',
-              '.pr-pitch-road .on { color: var(--accent-dark, var(--accent)); font-weight: 800; }',
-              '.pr-pitch-road .on i { background: var(--accent); }',
-              '.hl{color:var(--accent-dark);background:linear-gradient(transparent 74%,var(--soft) 74%);padding:0 .05em}',
-              '.dotline{font-size:.98em;color:var(--muted);font-weight:700;white-space:nowrap}',
-              ''
-            ].join('\n'),
-            skelHtml: '' +
-              '<div class="pr-pitch-top"><span class="pr-pitch-logo"><i></i>LOOP</span><span class="dotline">SEED PITCH · 2027</span></div>' +
-              '<div class="pr-pitch-mid">' +
-              '<div class="pr-pitch-copy"><h4 class="pr-pitch-title">다시 찾게 만드는<br><span class="hl">예약 경험</span>을 만듭니다</h4><p class="pr-pitch-sub">로컬 매장의 빈 시간을 채우는 예약 구독 서비스</p><div class="pr-pitch-next"><span>NEXT STEP</span><b>3월 파일럿 5개 매장 →</b></div></div>' +
-              '<div class="pr-pitch-visual"><span class="pr-pitch-orb"></span><div class="pr-pitch-mock"><span class="pr-pitch-mock-bar"></span><span class="pr-pitch-mock-bar pr-pitch-mock-bar2"></span><i class="pr-pitch-mock-dot"></i><span class="pr-pitch-mock-btn"></span></div><div class="pr-pitch-stat"><b>1.2조</b><span>로컬 예약 시장 · 연 34%↑</span></div></div>' +
-              '</div>' +
-              '<div class="pr-pitch-road"><span class="on"><i></i>01 문제</span><span class="on"><i></i>02 솔루션</span><span><i></i>03 시장</span><span><i></i>04 로드맵</span><span><i></i>05 팀</span></div>'
+            skelCss: CSS_PR_PITCH,
+            skelHtml: SKEL_PR_PITCH
           })
         ];
 
