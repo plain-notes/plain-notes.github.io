@@ -153,7 +153,7 @@
   .notice li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--line-strong); }
   .notice li b { color: var(--ink-soft); font-weight: 600; }
 
-  .toc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 32px; }
+  .toc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 32px; }
   .toc a {
     display: flex; align-items: center; gap: 8px; min-width: 0;
     padding: 12px 16px;
@@ -274,11 +274,45 @@
   .dl-btn:hover { filter: brightness(1.06); }
   .dl-btn:active { transform: translateY(1px); }
 
+  .skill-card.is-new { border-color: var(--accent); box-shadow: var(--shadow-lift); }
+  .badge-new { margin-left: auto; background: var(--ok-soft); color: var(--ok); }
+
+  .ex-grid { display: grid; gap: 12px; margin: 0 0 20px; }
+  .ex-card {
+    min-width: 0; padding: 16px 20px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); box-shadow: var(--shadow);
+  }
+  .ex-card.is-new { border-left: 3px solid var(--accent); }
+  .ex-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 12px; min-width: 0; }
+  .ex-no {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 32px; height: 32px; border-radius: var(--radius-sm);
+    background: var(--accent-soft); color: var(--accent-dark);
+    font-size: 0.78rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .ex-title { margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4; color: var(--ink); }
+  .ex-skill { font-family: var(--mono); font-size: 0.76rem; }
+  .ex-rows { margin: 0; display: grid; gap: 10px; }
+  .ex-row { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .ex-row dt { color: var(--muted); font-size: 0.8rem; font-weight: 600; line-height: 1.9; }
+  .ex-row dd { margin: 0; min-width: 0; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.7; overflow-wrap: anywhere; }
+  .ex-req { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .ex-text {
+    display: block; flex: 1 1 240px; min-width: 0;
+    padding: 8px 12px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius-sm);
+    background: var(--surface-2); color: var(--ink); font-size: 0.9rem; font-weight: 600; line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .copy-btn-sm { min-height: 40px; padding: 6px 12px; font-size: 0.82rem; }
+
   .callout {
     margin: 0 0 16px; padding: 16px 20px; min-width: 0;
     border: 1px solid var(--line); border-radius: var(--radius);
     background: var(--surface); box-shadow: var(--shadow);
   }
+  .callout p { margin: 0; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.75; }
+  .callout p + p { margin-top: 8px; }
   .callout-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
   .callout-head h3 { margin: 0; font-size: 1.02rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4; }
   .badge {
@@ -334,7 +368,8 @@
     .specs dt { flex: none; }
     .prompt-head { padding: 12px 16px; }
     .prompt-code { padding: 16px; font-size: 0.82rem; line-height: 1.7; }
-    .skill-card, .callout, .notice { padding: 16px; }
+    .skill-card, .callout, .notice, .ex-card { padding: 16px; }
+    .ex-row { grid-template-columns: 1fr; gap: 2px; }
     .theme-btn .label { display: none; }
     .theme-btn { width: 40px; padding: 0; justify-content: center; }
   }
@@ -361,7 +396,7 @@
       <section class="hero" aria-label="페이지 안내">
         <p class="eyebrow"><span aria-hidden="true">🔒</span> 비공개 개인 전용 · 검색 노출 차단</p>
         <h1>AI 설정 프롬프트 · 스킬 다운로드</h1>
-        <p class="lead">Claude와 ChatGPT에 한 번 붙여 넣어 두고 쓰는 <b>최종 설정 프롬프트 2종</b>과, Claude에 바로 올려 쓰는 <b>스킬 ZIP 3종</b>을 한곳에 모았습니다. 프롬프트는 복사 버튼 한 번으로, 스킬은 다운로드 버튼으로 가져갑니다.</p>
+        <p class="lead">Claude와 ChatGPT에 한 번 붙여 넣어 두고 쓰는 <b>최종 설정 프롬프트 2종</b>과, Claude에 바로 올려 쓰는 <b>스킬 ZIP 5종</b>, 그리고 스킬마다 <b>상황별 실무 예시</b>를 한곳에 모았습니다. 프롬프트·예시는 복사 버튼 한 번으로, 스킬은 다운로드 버튼으로 가져갑니다.</p>
         <div class="hero-links">
           <a class="btn btn-primary" href="./index.html">← 허브로 돌아가기</a>
           <a class="btn" href="./design-vault.html">🎨 디자인 보관함</a>
@@ -380,7 +415,8 @@
       <nav class="toc" aria-label="섹션 바로가기">
         <a href="#claude"><span class="toc-no" aria-hidden="true">01</span> Claude 최종 설정 프롬프트</a>
         <a href="#chatgpt"><span class="toc-no" aria-hidden="true">02</span> ChatGPT 최종 설정 프롬프트</a>
-        <a href="#skills"><span class="toc-no" aria-hidden="true">03</span> Claude 스킬 ZIP 3종 다운로드</a>
+        <a href="#skills"><span class="toc-no" aria-hidden="true">03</span> Claude 스킬 ZIP 5종 다운로드</a>
+        <a href="#examples"><span class="toc-no" aria-hidden="true">04</span> 상황별 실무 예시 (그대로 따라 하기)</a>
       </nav>
 
       <!-- ========== 01 Claude ========== -->
@@ -396,7 +432,7 @@
             <div><dt>설정 경로</dt><dd>좌측 하단 이니셜 → <code>Settings</code> → <code>Your Claude</code> → <code>Instructions</code> (<code>Instructions for Claude</code>)</dd></div>
             <div><dt>글자수 제한</dt><dd>공식 미공개 — 매 대화마다 읽히므로 짧게 유지합니다. 아래 본문은 <b>844자</b>(공백 포함)입니다.</dd></div>
             <div><dt>주의</dt><dd>시크릿 채팅(Incognito)에서도 적용됩니다. 특정 프로젝트 전용 규칙은 <code>Project 지침</code>에 별도로 입력하세요.</dd></div>
-            <div><dt>연동 스킬(선택)</dt><dd>아래 <a href="#skills">3번 섹션</a>의 ZIP 3종을 <code>Customize</code> → <code>Skills</code> → <code>Add</code> → <code>Upload skill</code>로 한 번만 업로드하고 <b>ON</b>으로 켜 두세요. 이 프롬프트의 스킬 활용 규칙이 함께 동작합니다.</dd></div>
+            <div><dt>연동 스킬(선택)</dt><dd>아래 <a href="#skills">3번 섹션</a>의 ZIP 5종을 <code>Customize</code> → <code>Skills</code> → <code>Add</code> → <code>Upload skill</code>로 한 번만 업로드하고 <b>ON</b>으로 켜 두세요. 이 프롬프트의 스킬 활용 규칙이 함께 동작합니다.</dd></div>
           </dl>
         </div>
 
@@ -485,9 +521,9 @@
       <section class="sec" id="skills" aria-labelledby="skills-title">
         <div class="sec-head">
           <span class="sec-no" aria-hidden="true">03</span>
-          <h2 id="skills-title">Claude 스킬 ZIP 3종 다운로드</h2>
+          <h2 id="skills-title">Claude 스킬 ZIP 5종 다운로드</h2>
         </div>
-        <p class="sec-desc">Claude에 올리면 요청이 맞을 때 알아서 불러 쓰는 공식 Agent Skills 규격(<code>SKILL.md</code>) ZIP 3종입니다. 버튼을 누르면 파일이 바로 내려받아지며, <b>압축을 풀지 않고 ZIP 그대로</b> 업로드합니다.</p>
+        <p class="sec-desc">Claude에 올리면 요청이 맞을 때 알아서 불러 쓰는 공식 Agent Skills 규격(<code>SKILL.md</code>) ZIP 5종입니다. 기존 3종에 이번에 <b>ppt-polish-ko</b>(발표자료 테마·웹 슬라이드·최종 마감)와 <b>diagram-explainer-ko</b>(다이어그램·한 장 설명 HTML) 2종을 더했습니다. 버튼을 누르면 파일이 바로 내려받아지며, <b>압축을 풀지 않고 ZIP 그대로</b> 업로드합니다.</p>
 
         <div class="skill-grid">
         <article class="skill-card" aria-labelledby="skill-work-design-guide">
@@ -576,6 +612,68 @@
             <a class="dl-btn" href="./skills/prompt-master-ko.zip" download="prompt-master-ko.zip" aria-label="prompt-master-ko ZIP 다운로드">⬇ ZIP 다운로드</a>
           </div>
         </article>
+
+        <article class="skill-card is-new" aria-labelledby="skill-ppt-polish-ko">
+          <div class="skill-id">
+            <span class="skill-mark" aria-hidden="true">PP</span>
+            <h3 class="skill-name" id="skill-ppt-polish-ko">ppt-polish-ko</h3>
+            <span class="badge badge-new">NEW</span>
+          </div>
+          <p class="skill-role">발표자료(PPT·PPTX) 덱을 웹 슬라이드로 바꾸거나 테마·색감·폰트를 한 벌로 통일하고, 납품 전 최종 마감·검수할 때 자동 적용</p>
+          <div class="skill-block">
+            <span class="mini-label">자동 발동 예시</span>
+            <div class="chips">
+            <span class="chip">“이 PPTX를 웹 슬라이드로 바꿔 줘”</span>
+            <span class="chip">“발표자료 색·폰트를 통일해 줘”</span>
+            <span class="chip">“납품 전에 덱 최종 검수해 줘”</span>
+            </div>
+          </div>
+          <div class="skill-block">
+            <span class="mini-label">핵심 내용</span>
+            <ul class="skill-points">
+            <li>테마 정하기 — 색 팔레트 1세트 + 한글 폰트 조합(Paperlogy·SUIT·Wanted Sans·Asta Sans) + 여백·슬라이드당 1메시지</li>
+            <li>PPTX→웹 슬라이드 — 16:9 고정 무대, 키보드 이동, 화면 크기에 맞춘 확대·축소, 발표자 노트</li>
+            <li>최종 마감·검수 — 정렬·4.5:1 대비·중복 강조·가짜 수치·AI 클리셰 제거</li>
+            <li>실무 요청·출력 예시 3개 수록(변환·테마 통일·최종 검수)</li>
+            </ul>
+          </div>
+          <p class="skill-src">참고: anthropics/skills theme-factory (Apache 2.0) · zarazhangrui/frontend-slides (MIT) · pbakaus/impeccable (Apache 2.0)</p>
+          <div class="skill-foot">
+            <span class="file-meta"><code>ppt-polish-ko.zip</code><span>9,359 B · 9.1 KB</span></span>
+            <a class="dl-btn" href="./skills/ppt-polish-ko.zip" download="ppt-polish-ko.zip" aria-label="ppt-polish-ko ZIP 다운로드">⬇ ZIP 다운로드</a>
+          </div>
+        </article>
+
+        <article class="skill-card is-new" aria-labelledby="skill-diagram-explainer-ko">
+          <div class="skill-id">
+            <span class="skill-mark" aria-hidden="true">DE</span>
+            <h3 class="skill-name" id="skill-diagram-explainer-ko">diagram-explainer-ko</h3>
+            <span class="badge badge-new">NEW</span>
+          </div>
+          <p class="skill-role">복잡한 업무 절차·프로젝트 구조·기획안 흐름·시스템 관계를 다이어그램·흐름도·한 장짜리 설명 HTML로 시각화할 때 자동 적용</p>
+          <div class="skill-block">
+            <span class="mini-label">자동 발동 예시</span>
+            <div class="chips">
+            <span class="chip">“이 업무 절차를 흐름도로 그려 줘”</span>
+            <span class="chip">“프로젝트 구조를 한 장 HTML로 정리해 줘”</span>
+            <span class="chip">“A안·B안·C안 비교표를 한 장으로”</span>
+            </div>
+          </div>
+          <div class="skill-block">
+            <span class="mini-label">핵심 내용</span>
+            <ul class="skill-points">
+            <li>유형 선택 — 플로우차트·단계 프로세스·아키텍처 박스·타임라인·비교 매트릭스</li>
+            <li>1화면 레이아웃 — 화살표·범례 명확, 4.5:1+ 대비, 8px 간격, SUIT·Asta Sans 숫자·라벨, 단독 HTML</li>
+            <li>노드·텍스트 절제 — 박스당 1~2줄, 한 화면 5~9개 노드</li>
+            <li>실무 요청·출력 구조 예시 3개 수록(흐름도·구조도·비교표)</li>
+            </ul>
+          </div>
+          <p class="skill-src">참고: tt-a1i/archify (Apache 2.0) · 한글 폰트 4종 (SIL OFL 1.1)</p>
+          <div class="skill-foot">
+            <span class="file-meta"><code>diagram-explainer-ko.zip</code><span>8,464 B · 8.3 KB</span></span>
+            <a class="dl-btn" href="./skills/diagram-explainer-ko.zip" download="diagram-explainer-ko.zip" aria-label="diagram-explainer-ko ZIP 다운로드">⬇ ZIP 다운로드</a>
+          </div>
+        </article>
         </div>
 
         <div class="callout" id="upload">
@@ -586,7 +684,7 @@
           <ol class="steps">
             <li><b>기능 켜기</b> — Claude에서 <code>Settings</code> → <code>Capabilities</code> → <b><code>Code execution and file creation</code></b> 항목을 <b>ON</b>으로 켭니다.</li>
             <li><b>업로드 화면 열기</b> — <code>Customize</code> → <code>Skills</code> → <code>Add</code> → <b><code>Upload skill</code></b>을 누릅니다.</li>
-            <li><b>파일 고르기</b> — 위 ZIP 3종 중 필요한 것을 고릅니다. <b>한 번에 하나씩</b> 올립니다.</li>
+            <li><b>파일 고르기</b> — 위 ZIP 5종 중 필요한 것을 고릅니다. <b>한 번에 하나씩</b> 올립니다.</li>
             <li><b>켜 두기</b> — 업로드한 스킬이 목록에 보이면 켜 둡니다. 채팅에서 <code>/</code>를 입력하면 직접 부를 수도 있습니다.</li>
             <li><b>자동 적용</b> — 평소에는 이름과 <code>description</code>만 보고 있다가, 요청이 설명에 맞으면 스킬을 자동으로 불러 적용합니다.</li>
           </ol>
@@ -599,11 +697,11 @@
             <h3>안전하게 쓰는 규칙</h3>
           </div>
           <ul class="checks">
-            <li><b>출처 확인된 파일만</b> — 다른 사람이 뿌린 “원클릭 설치본”이나 출처를 확인할 수 없는 ZIP은 올리지 않습니다. 이 페이지의 ZIP 3종만 사용하세요.</li>
+            <li><b>출처 확인된 파일만</b> — 다른 사람이 뿌린 “원클릭 설치본”이나 출처를 확인할 수 없는 ZIP은 올리지 않습니다. 이 페이지의 ZIP 5종만 사용하세요.</li>
             <li><b>꼭 쓰는 2~3개만 활성화</b> — 스킬을 너무 많이 켜면 느려지거나 의도와 다르게 걸릴 수 있습니다. 안 쓰는 스킬은 꺼 둡니다.</li>
-            <li><b>비밀번호·개인정보 미포함</b> — 스킬에 비밀번호·개인정보·회사 내부 자료를 넣지 않습니다. 이 ZIP 3종에는 이미 0건입니다.</li>
+            <li><b>비밀번호·개인정보 미포함</b> — 스킬에 비밀번호·개인정보·회사 내부 자료를 넣지 않습니다. 이 ZIP 5종에는 이미 0건입니다.</li>
             <li><b>보조 지침임</b> — 스킬은 AI의 작업 기준을 돕는 지침이며, 결과물의 사실·기술·법적 검증은 사용 전에 한 번 더 확인합니다.</li>
-            <li><b>라이선스</b> — 스킬 본문은 공개 오픈소스의 개념을 참고해 한국어로 새로 쓴 것이며(원문 복사 아님), 출처·라이선스·확인일(2027-01-01)은 각 스킬의 <code>references/sources-and-license.md</code>에 적었습니다. 폰트 4종은 SIL OFL 1.1을 따릅니다.</li>
+            <li><b>라이선스</b> — 스킬 본문은 공개 오픈소스의 개념을 참고해 한국어로 새로 쓴 것이며(원문 복사 아님), 출처·라이선스·확인일(기존 3종 2027-01-01 · 신규 2종 2027-01-02)은 각 스킬의 <code>references/sources-and-license.md</code>에 적었습니다. 폰트 4종은 SIL OFL 1.1을 따릅니다.</li>
           </ul>
         </div>
 
@@ -617,6 +715,171 @@
             <li><b>ChatGPT</b> — <code>Settings</code> → <code>Data controls</code> → <code>Improve the model for everyone</code> OFF</li>
           </ul>
           <p class="fine">참고: OpenAI 공식 도움말상 맞춤 지침 사용 정보도 모델 개선에 쓰일 수 있다고 안내되므로, 민감 정보·기밀은 어떤 경우에도 입력하지 않는 것이 안전합니다.</p>
+        </div>
+      </section>
+
+      <!-- ========== 04 Examples ========== -->
+      <section class="sec" id="examples" aria-labelledby="examples-title">
+        <div class="sec-head">
+          <span class="sec-no" aria-hidden="true">04</span>
+          <h2 id="examples-title">상황별 실무 예시 (그대로 따라 하기)</h2>
+        </div>
+        <p class="sec-desc">스킬 5종을 언제 꺼내 쓰면 되는지, 그대로 복사해 붙여 넣을 요청 한 줄과 돌아오는 결과물 형태를 한눈에 정리했습니다. <b>예시 복사</b> 버튼을 누르고 Claude 대화창에 붙여 넣으면 바로 시험해 볼 수 있습니다.</p>
+
+        <div class="ex-grid">
+        <article class="ex-card" aria-labelledby="ex-work-design-guide">
+          <div class="ex-head">
+            <span class="ex-no" aria-hidden="true">01</span>
+            <h3 class="ex-title" id="ex-work-design-guide">업무용 페이지·문서 만들기</h3>
+            <code class="ex-skill">work-design-guide</code>
+          </div>
+          <dl class="ex-rows">
+            <div class="ex-row">
+              <dt>언제 쓰나</dt>
+              <dd>제안서·안내 페이지·대시보드처럼 업무용 HTML 산출물을 새로 만들거나 다듬을 때</dd>
+            </div>
+            <div class="ex-row">
+              <dt>복붙 예시</dt>
+              <dd>
+                <div class="ex-req">
+                  <span class="ex-text" id="exReq-work-design-guide">기획전 안내 페이지를 HTML로 만들어 줘. 상단 요약, 일정표, 문의 안내를 넣고 모바일에서도 한 화면으로 보이게 해 줘.</span>
+                  <button class="copy-btn copy-btn-sm" type="button" data-copy="exReq-work-design-guide" data-kind="example" data-label="예시 복사" aria-label="업무용 페이지·문서 만들기 요청 예시 복사">
+                    <span aria-hidden="true">📋</span><span class="copy-label">예시 복사</span>
+                  </button>
+                </div>
+              </dd>
+            </div>
+            <div class="ex-row">
+              <dt>결과물 형태</dt>
+              <dd>단일 HTML 파일 + DESIGN.md 토큰 뼈대(색·글자·간격), 1440·390 실측 검수 결과</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="ex-card" aria-labelledby="ex-grill-me-ko">
+          <div class="ex-head">
+            <span class="ex-no" aria-hidden="true">02</span>
+            <h3 class="ex-title" id="ex-grill-me-ko">모호한 기획은 질문으로 합의</h3>
+            <code class="ex-skill">grill-me-ko</code>
+          </div>
+          <dl class="ex-rows">
+            <div class="ex-row">
+              <dt>언제 쓰나</dt>
+              <dd>방향이 여러 갈래인 기획·설계·전략 요청을 바로 만들지 않고, 결정 사항부터 맞추고 싶을 때</dd>
+            </div>
+            <div class="ex-row">
+              <dt>복붙 예시</dt>
+              <dd>
+                <div class="ex-req">
+                  <span class="ex-text" id="exReq-grill-me-ko">신규 서비스 기획서 만들어 줘.</span>
+                  <button class="copy-btn copy-btn-sm" type="button" data-copy="exReq-grill-me-ko" data-kind="example" data-label="예시 복사" aria-label="모호한 기획은 질문으로 합의 요청 예시 복사">
+                    <span aria-hidden="true">📋</span><span class="copy-label">예시 복사</span>
+                  </button>
+                </div>
+              </dd>
+            </div>
+            <div class="ex-row">
+              <dt>결과물 형태</dt>
+              <dd>한 라운드 번호·제목·배경·추천 답 질문 → 결정 표 요약 → 확인 후 착수</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="ex-card" aria-labelledby="ex-prompt-master-ko">
+          <div class="ex-head">
+            <span class="ex-no" aria-hidden="true">03</span>
+            <h3 class="ex-title" id="ex-prompt-master-ko">한 줄 요청을 프롬프트로 다듬기</h3>
+            <code class="ex-skill">prompt-master-ko</code>
+          </div>
+          <dl class="ex-rows">
+            <div class="ex-row">
+              <dt>언제 쓰나</dt>
+              <dd>짧게 쓴 요청을 ChatGPT·Claude·Gemini 등 다른 AI에 넣을 프롬프트로 정리할 때</dd>
+            </div>
+            <div class="ex-row">
+              <dt>복붙 예시</dt>
+              <dd>
+                <div class="ex-req">
+                  <span class="ex-text" id="exReq-prompt-master-ko">이 한 줄 요청을 ChatGPT에 넣을 프롬프트로 다듬어 줘: 주간 보고 메일 요약해 줘</span>
+                  <button class="copy-btn copy-btn-sm" type="button" data-copy="exReq-prompt-master-ko" data-kind="example" data-label="예시 복사" aria-label="한 줄 요청을 프롬프트로 다듬기 요청 예시 복사">
+                    <span aria-hidden="true">📋</span><span class="copy-label">예시 복사</span>
+                  </button>
+                </div>
+              </dd>
+            </div>
+            <div class="ex-row">
+              <dt>결과물 형태</dt>
+              <dd>복사용 프롬프트 블록 1개 + 다듬은 이유 1줄 (+ 빠진 핵심만 최대 3개 질문)</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="ex-card is-new" aria-labelledby="ex-ppt-polish-ko">
+          <div class="ex-head">
+            <span class="ex-no" aria-hidden="true">04</span>
+            <h3 class="ex-title" id="ex-ppt-polish-ko">발표자료 통일·변환·최종 검수</h3>
+            <code class="ex-skill">ppt-polish-ko</code> <span class="badge badge-new">NEW</span>
+          </div>
+          <dl class="ex-rows">
+            <div class="ex-row">
+              <dt>언제 쓰나</dt>
+              <dd>PPTX를 웹 슬라이드로 옮기거나, 덱의 색·폰트를 한 벌로 맞추거나, 납품 전에 마감·검수할 때</dd>
+            </div>
+            <div class="ex-row">
+              <dt>복붙 예시</dt>
+              <dd>
+                <div class="ex-req">
+                  <span class="ex-text" id="exReq-ppt-polish-ko">이 발표자료 PPTX를 16:9 웹 슬라이드 HTML로 바꿔 줘. 키보드로 넘기고 발표자 노트도 남겨 줘.</span>
+                  <button class="copy-btn copy-btn-sm" type="button" data-copy="exReq-ppt-polish-ko" data-kind="example" data-label="예시 복사" aria-label="발표자료 통일·변환·최종 검수 요청 예시 복사">
+                    <span aria-hidden="true">📋</span><span class="copy-label">예시 복사</span>
+                  </button>
+                </div>
+              </dd>
+            </div>
+            <div class="ex-row">
+              <dt>결과물 형태</dt>
+              <dd>단일 HTML 슬라이드(←/→ 이동, 3/12 표시, N키 노트 패널) + 테마 1벌 + 검수 결과</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="ex-card is-new" aria-labelledby="ex-diagram-explainer-ko">
+          <div class="ex-head">
+            <span class="ex-no" aria-hidden="true">05</span>
+            <h3 class="ex-title" id="ex-diagram-explainer-ko">절차·구조를 한 장 다이어그램으로</h3>
+            <code class="ex-skill">diagram-explainer-ko</code> <span class="badge badge-new">NEW</span>
+          </div>
+          <dl class="ex-rows">
+            <div class="ex-row">
+              <dt>언제 쓰나</dt>
+              <dd>업무 절차·프로젝트 구조·기획안 흐름·시스템 관계를 한눈에 보여 줘야 할 때</dd>
+            </div>
+            <div class="ex-row">
+              <dt>복붙 예시</dt>
+              <dd>
+                <div class="ex-req">
+                  <span class="ex-text" id="exReq-diagram-explainer-ko">지출 결의 절차를 흐름도로 그려 줘. 반려되면 어디로 돌아가는지도 표시해 줘.</span>
+                  <button class="copy-btn copy-btn-sm" type="button" data-copy="exReq-diagram-explainer-ko" data-kind="example" data-label="예시 복사" aria-label="절차·구조를 한 장 다이어그램으로 요청 예시 복사">
+                    <span aria-hidden="true">📋</span><span class="copy-label">예시 복사</span>
+                  </button>
+                </div>
+              </dd>
+            </div>
+            <div class="ex-row">
+              <dt>결과물 형태</dt>
+              <dd>한 화면 단독 HTML 다이어그램(플로우차트·구조도·타임라인·비교표) + 화살표 라벨·범례·각주</dd>
+            </div>
+          </dl>
+        </article>
+        </div>
+
+        <div class="callout" id="example-tip">
+          <div class="callout-head">
+            <span class="badge">팁</span>
+            <h3>역할을 겹치지 않게 나눠 둔 이유 — 평소엔 토큰을 거의 쓰지 않습니다</h3>
+          </div>
+          <p>Claude는 스킬 본문을 미리 읽지 않고 <b>이름과 <code>description</code>(설명)만</b> 짧게 들고 있다가, 요청이 설명에 맞을 때 그 스킬 1개만 불러옵니다. 5종의 <code>description</code>을 역할별로 겹치지 않게 나눠 둔 덕에 요청 하나에 여러 스킬이 딸려 오지 않고, 본문은 실제로 불릴 때만 읽힙니다.</p>
+          <p>그래도 켜 둔 스킬의 설명은 늘 읽히므로, 자주 쓰는 2~3개만 켜 두고 안 쓰는 스킬은 꺼 두는 편이 좋습니다.</p>
         </div>
       </section>
     </main>
@@ -706,6 +969,14 @@
     Array.prototype.forEach.call(copyButtons, function (button) {
       var textLabel = button.querySelector('.copy-label');
       var resetTimer = null;
+      var kind = button.getAttribute('data-kind') || 'prompt';
+      var resetText = button.getAttribute('data-label') || '전문 복사';
+      var okMsg = kind === 'example'
+        ? '예시 요청을 복사했어요. AI 대화창에 붙여 넣으세요.'
+        : '프롬프트를 복사했어요. 설정 칸에 붙여 넣으세요.';
+      var failMsg = kind === 'example'
+        ? '복사에 실패했어요. 예시 문장을 길게 눌러 직접 복사해 주세요.'
+        : '복사에 실패했어요. 프롬프트를 길게 눌러 직접 복사해 주세요.';
       button.addEventListener('click', function () {
         var target = document.getElementById(button.getAttribute('data-copy'));
         if (!target) return;
@@ -713,15 +984,15 @@
         var done = function () {
           button.classList.add('copied');
           if (textLabel) textLabel.textContent = '복사됨 ✓';
-          showToast('프롬프트를 복사했어요. 설정 칸에 붙여 넣으세요.');
+          showToast(okMsg);
           if (resetTimer) clearTimeout(resetTimer);
           resetTimer = setTimeout(function () {
             button.classList.remove('copied');
-            if (textLabel) textLabel.textContent = '전문 복사';
+            if (textLabel) textLabel.textContent = resetText;
           }, 1800);
         };
         var fail = function () {
-          showToast('복사에 실패했어요. 프롬프트를 길게 눌러 직접 복사해 주세요.');
+          showToast(failMsg);
         };
         if (navigator.clipboard && window.isSecureContext) {
           navigator.clipboard.writeText(text).then(done, function () {
