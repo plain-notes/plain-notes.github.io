@@ -694,6 +694,11 @@
   .callout p.git-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--ink); font-size: 0.88rem; font-weight: 600; line-height: 1.6; }
   .git-flow-label { padding: 0 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 0.76rem; font-weight: 600; }
   .git-flow-arrow { color: var(--muted); font-weight: 400; }
+  /* Stitch Design Skills(비-MCP 핵심) 카드 */
+  .stitch-skills-card code { font-family: var(--mono); font-size: 0.92em; padding: 0 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); overflow-wrap: anywhere; }
+  .stitch-skills-card .note-box { margin-top: 16px; }
+  .stitch-skills-card .note-box b { font-weight: 600; color: var(--ink); }
+  .stitch-skills-card .note-box code { background: var(--surface); }
   .inspo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 16px; margin: 16px 0 8px; align-items: stretch; }
   .inspo-card {
     display: flex; flex-direction: column; gap: 8px; min-width: 0;
@@ -1623,6 +1628,33 @@
         </article>
       </div>
       <p class="fine">※ 각 저장소의 라이선스·설치 방법·명령 이름은 원문 저장소가 기준입니다. 스킬을 설치하면 내 컴퓨터의 파일을 수정할 수 있으니, 작업 전 커밋·백업을 해 두세요.</p>
+
+      <div class="callout small unslop-card stitch-skills-card" id="stitchSkillsCard">
+        <div class="callout-head">
+          <span class="badge badge-official">공식 GitHub</span>
+          <span class="badge">한국어 재정리 · 복사 3종</span>
+          <h3 id="stitchSkillsTitle">Stitch Design Skills (비-MCP 핵심) — AI 클리셰 금지 기준 · 프롬프트 구조화 · DESIGN.md</h3>
+        </div>
+        <p>Google Labs의 공개 저장소 <b>google-labs-code/stitch-skills</b>(Apache License 2.0)에는 스킬 16개가 있는데, 그중 <b>API 키·MCP 서버 없이 규칙과 문서만으로 쓸 수 있는 4가지</b>의 핵심 규칙을 이 페이지용으로 한국어 재정리했습니다(원문 복사 아님 · 2027-01-01 저장소 확인). Stitch 화면 생성 기능은 쓰지 않고, 디자인 기준·프롬프트 정리·DESIGN.md 양식만 가져와 씁니다.</p>
+        <ol class="checklist">
+          <li><b>taste-design — AI 클리셰 금지·프리미엄 기준</b> — 강조색은 1개·채도 80% 미만, 순수 검정(<code>#000000</code>) 대신 짙은 먹색, AI 보라·네온 글로우·과한 그라데이션 글자 금지. Inter와 일반 세리프(Times·Georgia 등) 대신 개성이 있는 폰트, 3열 똑같은 카드·가운데 정렬 히어로·이모지 남발·상투 문구·지어낸 수치 금지. 모바일 768px 미만 1열 접힘, 가로 스크롤 0, 터치 영역 44px 이상, 움직임은 <code>transform</code>·<code>opacity</code>만.</li>
+          <li><b>enhance-prompt — 막연한 UI 요청을 구조화 프롬프트로</b> — 한 줄짜리 요청을 ① 플랫폼·페이지 종류 ② 번호를 붙인 페이지 구조 ③ 분위기 형용사 ④ 색은 &quot;설명 이름 (#hex) + 역할&quot; ⑤ 정확한 컴포넌트 이름 ⑥ DESIGN.md가 있으면 &quot;DESIGN SYSTEM (REQUIRED)&quot; 블록으로 바꿔 줍니다. 수정 요청은 새로 만들지 말고 바꿀 것만 한 번에 하나씩.</li>
+          <li><b>design-md · extract-design-md — 기존 HTML/CSS에서 DESIGN.md 뽑기</b> — CSS 변수·토큰·미디어쿼리에서 색·폰트·라운드·간격을 읽어 ① 분위기 ② 색 이름(#hex)+역할 ③ 타이포 규칙 ④ 컴포넌트 ⑤ 레이아웃 ⑥ 움직임 ⑦ 금지 목록 순서의 DESIGN.md로 정리합니다. 소스 코드 모드는 API 키 없이 동작하고, 정적 HTML은 CSS 변수와 인라인 스타일을 훑는 방식으로 충분합니다(라이브 URL 자동 추출 모드만 로컬 Puppeteer 필요).</li>
+          <li><b>이 페이지에는 어떻게 적용했나</b> — 새 프로젝트의 색·타이포 취향 기준은 ①을, DESIGN.md 양식은 ③을 쓰면 됩니다. 다만 이 페이지 자체는 <b>최종 8원칙</b>(8·4px 간격, 8·12px 모서리, 400/600 굵기, 4.5:1 대비, 가로 오버플로 0)이 우선이라, ①의 큰 라운드(2.5rem)·상시 반복 모션·비대칭 히어로 권장은 이 페이지에 적용하지 않았습니다.</li>
+        </ol>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" data-skill-copy="design-md-template">DESIGN.md 표준 템플릿 복사</button>
+          <button type="button" class="btn" data-skill-copy="enhance-prompt-guide">UI 프롬프트 강화 지시문 복사</button>
+          <button type="button" class="btn" data-skill-copy="taste-design-rules">AI 클리셰 금지 기준 복사</button>
+        </div>
+        <details class="preview-box">
+          <summary>복사될 템플릿·지시문 미리보기</summary>
+          <pre id="stitchSkillsPreview"></pre>
+        </details>
+        <div class="note-box">
+          <b>주의사항</b> — ① Stitch는 Google Labs의 실험 프로젝트입니다(저장소 README에 &quot;공식 지원 Google 제품 아님&quot;이라고 명시). ② 스킬 16개 중 <b>11개는 Stitch MCP 서버나 별도 MCP 연동 + API 키</b>가 필요해 여기서는 쓰지 않았습니다(Stitch MCP 10개 + shadcn MCP 1개). ③ API 키를 쓰게 되더라도 저장소·코드·프롬프트에 붙여 넣지 말고 환경변수나 개인 설정에만 두세요. ④ 원 저장소 예시는 React·Tailwind 중심이라 Vue·Svelte·일반 CSS는 참고 문서 수준이며, 이 카드에는 원문을 복사하지 않고 핵심 규칙만 한국어로 다시 썼습니다. <a href="https://github.com/google-labs-code/stitch-skills" target="_blank" rel="noopener noreferrer">공식 GitHub 열기 ↗</a>
+        </div>
+      </div>
 
       <h2 class="h2" id="designInspo">영감 사이트 5곳 <span class="muted-note">— 구성·움직임 레퍼런스 · 무료/일부 유료</span></h2>
       <p class="section-desc">포트폴리오·제안서 같은 화면을 만들기 전에 섹션 구성과 움직임을 눈으로 고르는 참고 사이트입니다. 인스타 <b>@ux_superplanning</b>·<b>@homepaetion_</b> 게시물에서 소개된 곳을 포함했고, 2027-01-01 직접 접속해 제목·구성을 확인했습니다.</p>
@@ -4981,6 +5013,106 @@
           ].join('\n'),
           'git-guide-line': '이 이미지를 참고해 결과물의 구조·스타일·여백·검수 기준을 적용하세요.',
           'git-standard-prompt': '작업 전 pull로 status.md·done/을 먼저 확인하고, 불일치 시 멈춘 뒤 보고하세요.',
+          'design-md-template': [
+            '# Design System: [프로젝트 이름]',
+            '',
+            '## 1. 분위기 & 무드 (Visual Theme & Atmosphere)',
+            '- 밀도: [여유 1-3 / 균형 4-7 / 빽빽 8-10] · 변주: [대칭 1-3 / 비대칭 4-7 / 자유 8-10] · 움직임: [절제 1-3 / 부드러움 4-7 / 화려 8-10]',
+            '- 한두 문장으로 분위기 설명 (예: "밝은 회색 바탕에 단일 파랑 포인트, 여백 넉넉한 차분한 업무용 화면")',
+            '',
+            '## 2. 색 팔레트 & 역할 (Color Palette & Roles)',
+            '- Canvas [바탕 이름] (#hex) — 페이지 배경',
+            '- Surface [표면 이름] (#hex) — 카드·패널',
+            '- Surface-2 [보조 표면] (#hex) — 박스·입력 배경',
+            '- Ink [본문 잉크] (#hex) — 제목·본문 (순수 #000000 대신 짙은 먹색)',
+            '- Muted [보조 글자] (#hex) — 설명·메타 (본문 대비 4.5:1 이상)',
+            '- Line [선] (#hex) — 1px 테두리',
+            '- Accent [강조색 이름] (#hex) — 핵심 버튼·활성 상태에만 (강조색 1개, 채도 80% 미만)',
+            '- Accent-ink (#hex) — 강조색 위에 올리는 글자색',
+            '',
+            '## 3. 타이포그래피 규칙 (Typography Rules)',
+            '- 본문: [폰트 스택] — 16px, 줄간격 1.6-1.7, 한 줄 65자 이하',
+            '- 제목: [폰트 스택] — 5단계 크기(24·20·16·14·12px), 굵기 400/600',
+            '- 숫자·코드: [고정폭 폰트] — 표·시각·코드에만',
+            '- 금지: 개성이 필요한 곳의 Inter, Times·Georgia 같은 일반 세리프, 과한 자간',
+            '',
+            '## 4. 컴포넌트 (Component Stylings)',
+            '- 버튼: 모서리 8px, 기본(강조색 채움)·보조(테두리만), 누를 때 1px 내려가는 피드백, 네온 글로우 금지',
+            '- 카드: 모서리 12px, 1px 선 + 옅은 그림자, 안쪽 여백 16·24px',
+            '- 입력: 라벨 위·오류 아래, 강조색 포커스 링, 높이 44px 이상',
+            '- 배지·칩: 알약(999px), 작은 글자 600 굵기',
+            '- 빈 상태·로딩: 레이아웃과 같은 크기의 뼈대, 동그란 스피너 금지',
+            '',
+            '## 5. 레이아웃 (Layout Principles)',
+            '- 간격: 8px 배수(8·16·24·32·40), 좁은 인라인·배지만 4px 배수 허용',
+            '- 그리드: CSS Grid, 최대 폭 [1020px] 가운데 정렬, 왼쪽 줄 맞춤',
+            '- 반응형: 768px 미만 1열 접힘, 가로 오버플로 0, 터치 영역 44px 이상',
+            '',
+            '## 6. 움직임 (Motion & Interaction)',
+            '- transform·opacity만 사용, 0.15-0.2초 절제된 전환, 상시 반복 애니메이션은 쓰지 않음',
+            '- 움직임 줄이기(prefers-reduced-motion) 설정을 존중',
+            '',
+            '## 7. 금지 목록 (Anti-Patterns)',
+            '- AI 보라·네온 그라데이션, 과한 그림자·글로우, 이모지 남발',
+            '- 3열 똑같은 카드 나열, 가운데 정렬 히어로(변주가 높을 때)',
+            '- 지어낸 수치·통계, "Elevate/Seamless" 류 상투 문구, "Scroll to explore" 같은 채움 문구',
+            '- 옅은 회색 본문 글씨(대비 4.5:1 미만), 가로 스크롤',
+            '',
+            '[프로젝트 설명과 참고 화면을 여기에 붙여 넣고, 위 항목을 실제 값으로 채워 DESIGN.md로 저장해 줘.]'
+          ].join('\n'),
+          'enhance-prompt-guide': [
+            '[UI 프롬프트 강화 지시문]',
+            '내 UI 요청을 아래 형식의 구조화된 프롬프트 1개로 다시 써 줘. 코드는 아직 만들지 말고, 바꾼 이유는 마지막에 3줄로만 정리해 줘.',
+            '',
+            '점검할 6가지 (빠진 것은 문맥에 맞게 채우고, 추측한 값은 "[추측]"으로 표시):',
+            '1. 플랫폼: 웹/모바일, 데스크톱 우선/모바일 우선',
+            '2. 페이지 종류: 랜딩·대시보드·폼·설정 등',
+            '3. 페이지 구조: 번호를 붙인 섹션 목록',
+            '4. 분위기: 형용사 2-3개 (예: "차분한, 여백 넉넉한, 신뢰감 있는")',
+            '5. 색: "설명 이름 (#hex) + 역할" 형식으로만',
+            '6. 컴포넌트: 모호한 말 대신 정확한 이름(상단 내비게이션 바, 카드 그리드 등)',
+            '',
+            '출력 형식:',
+            '- 첫 줄: 페이지 목적과 분위기 한 줄 요약',
+            '- **DESIGN SYSTEM (REQUIRED):** 플랫폼 · 테마 · 배경 · 표면 · 강조색(역할) · 본문 글자색 · 모서리 · 버튼/카드 규칙',
+            '- **Page Structure:** 1. **섹션:** 설명 … 번호 목록',
+            '- 프로젝트에 DESIGN.md가 있으면 색·폰트·컴포넌트 규칙을 그 블록에 그대로 옮겨 적고, 없으면 마지막에 "DESIGN.md를 만들면 여러 화면의 톤이 같아진다"는 안내를 한 줄 붙여 줘.',
+            '- 수정 요청이면 새로 만들지 말고 "Specific changes"로 바꿀 위치·스타일·동작만 한 가지씩 적어 줘.',
+            '',
+            '[내 요청]'
+          ].join('\n'),
+          'taste-design-rules': [
+            '[AI 클리셰 금지 · 프리미엄 UI 기준 체크리스트]',
+            '아래 기준으로 화면(HTML/CSS·이미지·문서)을 점검하고, 어긋난 항목만 고쳐 줘. 이 보관함 페이지가 아니라 새로 만드는 화면에 적용하는 기준이야.',
+            '',
+            '색',
+            '- 강조색은 1개만, 채도 80% 미만. AI 보라·네온 글로우·과한 그라데이션 글자 금지',
+            '- 순수 검정(#000000) 대신 짙은 먹색·차콜. 중성색은 한 계열로 끝까지 유지',
+            '- 색은 "설명 이름 (#hex) — 역할"로 적기 (예: "잉크 차콜 (#111827) — 본문")',
+            '',
+            '글자',
+            '- 제목은 자간을 살짝 좁히고, 크기보다 굵기·색으로 위계. 본문은 65자 이하 폭·넉넉한 줄간격',
+            '- 개성이 필요하면 Inter·일반 세리프(Times·Georgia·Garamond) 대신 개성 있는 폰트',
+            '- 대시보드·업무 UI에는 세리프 금지, 숫자는 고정폭으로',
+            '',
+            '레이아웃',
+            '- 겹치는 요소·절대 위치 남용 금지. 요소마다 제 영역을 갖게',
+            '- 3열 똑같은 카드 나열 금지 → 2열 지그재그·비대칭 그리드·가로 스크롤',
+            '- 768px 미만 1열 접힘, 가로 스크롤 0, 터치 영역 44px 이상, 본문 최소 14px',
+            '',
+            '컴포넌트·움직임',
+            '- 누를 때 확실한 피드백, 네온 글로우·커스텀 마우스 커서 금지',
+            '- 로딩은 레이아웃 크기에 맞춘 뼈대(동그란 스피너 금지), 빈 상태·오류는 제자리에서 설명',
+            '- 애니메이션은 transform·opacity만. 상시 반복 모션은 절제해서 필요할 때만',
+            '',
+            '피해야 할 AI 티',
+            '- 이모지 남발, "Elevate·Seamless·Unleash" 류 상투 문구',
+            '- 지어낸 통계·수치·"BY THE NUMBERS" 카드 (자료에 없는 숫자 금지)',
+            '- "Scroll to explore" 같은 채움 문구, 가짜 이름(John Doe·Acme)',
+            '- 깨진 이미지 링크',
+            '',
+            '※ 이 보관함의 기존 화면을 고칠 때는 최종 8원칙(8·4px 간격, 8·12px 모서리, 400/600, 4.5:1 대비, 가로 오버플로 0)이 우선.'
+          ].join('\n'),
           'impeccable': [
             '[UI 감사·다듬기 — Impeccable (pbakaus/impeccable)]',
             'pbakaus/impeccable(impeccable.style)의 방식으로 현재 화면(HTML/CSS)을 점검하고 다듬어 줘.',
@@ -4998,10 +5130,14 @@
           'frontend-slides': 'Frontend Slides 프롬프트',
           'impeccable': 'Impeccable 감사·다듬기 프롬프트',
           'git-guide-line': 'AI 디자인 가이드 첨부용 한 줄',
-          'git-standard-prompt': 'Git 연동 표준 프롬프트'
+          'git-standard-prompt': 'Git 연동 표준 프롬프트',
+          'design-md-template': 'DESIGN.md 표준 템플릿',
+          'enhance-prompt-guide': 'UI 프롬프트 강화 지시문',
+          'taste-design-rules': 'AI 클리셰 금지 기준 체크리스트'
         };
         if ($('unslopPromptPreview')) $('unslopPromptPreview').textContent = SKILL_PROMPTS['unslop-prompt'];
         if ($('gitRulesPreview')) $('gitRulesPreview').textContent = '① AI 디자인 가이드 첨부용 한 줄\n' + SKILL_PROMPTS['git-guide-line'] + '\n\n② Git 연동 표준 프롬프트\n' + SKILL_PROMPTS['git-standard-prompt'];
+        if ($('stitchSkillsPreview')) $('stitchSkillsPreview').textContent = '① DESIGN.md 표준 템플릿\n' + SKILL_PROMPTS['design-md-template'] + '\n\n② UI 프롬프트 강화 지시문\n' + SKILL_PROMPTS['enhance-prompt-guide'] + '\n\n③ AI 클리셰 금지 기준 체크리스트\n' + SKILL_PROMPTS['taste-design-rules'];
         document.addEventListener('click', function (e) {
           var b = e.target.closest('[data-skill-copy]');
           if (!b) return;
