@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>연말정산 월세·기부금 세액공제 계산기 — 2026년 귀속 월세 17%·15%, 기부금 15%·30% | 담백한 노트</title>
+  <meta name="description" content="2026년 귀속 연말정산의 월세액 세액공제와 기부금 세액공제를 계산합니다. 총급여에 따른 월세 공제율 17%·15%와 연 1,000만 원 한도, 근로소득금액에서 계산한 기부금 한도와 15%·30% 세액공제, 고향사랑·정치자금기부금, 지방소득세 포함 절세 효과까지 국세청 신고안내 기준으로 보여줍니다.">
+  <meta name="robots" content="index,follow">
+  <meta name="naver-site-verification" content="63dff27089b797ad1bc1ec5f6de086199a63a12e" />
+  <link rel="canonical" href="https://plain-notes.github.io/year-end-rent-gift-calc.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="담백한 노트">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="연말정산 월세·기부금 세액공제 계산기 — 2026년 귀속 월세 17%·15%, 기부금 15%·30% | 담백한 노트">
+  <meta property="og:description" content="총급여와 월세·기부금을 넣으면 2026년 귀속 월세액 세액공제(17%·15%, 연 1,000만 원 한도)와 기부금 세액공제(15%·30%), 고향사랑·정치자금기부금 공제액을 계산합니다.">
+  <meta property="og:url" content="https://plain-notes.github.io/year-end-rent-gift-calc.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="연말정산 월세·기부금 세액공제 계산기 | 담백한 노트">
+  <meta name="twitter:description" content="2026년 귀속 월세 세액공제 17%·15%(연 1,000만 원 한도)와 기부금 세액공제 15%·30%를 국세청 신고안내 기준으로 계산합니다.">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google AdSense: 승인 후 사이트 소유 확인 스크립트와 광고 단위 코드를 이 자리에 추가하세요. (가짜 ID 넣지 않음) -->
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1C1713NPSQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1C1713NPSQ');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "연말정산 월세·기부금 세액공제 계산기",
+    "url": "https://plain-notes.github.io/year-end-rent-gift-calc.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko",
+    "description": "총급여와 월세·기부금 지급액을 입력해 2026년 귀속 연말정산의 월세액 세액공제(17%·15%, 연 1,000만 원 한도)와 기부금 세액공제(15%·30%), 고향사랑·정치자금기부금 세액공제를 계산합니다.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "월세 세액공제는 얼마나 돌려받나요?", "acceptedAnswer": { "@type": "Answer", "text": "총급여 5,500만 원 이하(종합소득금액 4,500만 원 이하)면 월세액의 17%, 총급여 5,500만 원 초과 8,000만 원 이하(종합소득금액 7,000만 원 이하)면 15%를 종합소득산출세액에서 뺍니다. 월세액은 연 1,000만 원까지 공제 대상입니다. 예를 들어 총급여 4,500만 원, 연간 월세 720만 원이면 720만 원 × 17% = 122만 4,000원입니다." } },
+      { "@type": "Question", "name": "어떤 월세가 세액공제 대상인가요?", "acceptedAnswer": { "@type": "Answer", "text": "과세기간 종료일(12월 31일) 현재 무주택 세대의 세대주(세대주가 주택 관련 공제를 받지 않으면 세대원) 또는 세대주의 배우자로서 총급여 8,000만 원(종합소득금액 7,000만 원) 이하 근로자가 국민주택규모(85㎡, 3자녀 이상 다자녀는 100㎡) 이하 또는 기준시가 4억 원 이하 주택(주거용 오피스텔·고시원 포함)을 임차하고, 임대차계약서 주소지에 실제 거주(전입신고)하며 낸 월세가 대상입니다. 월세 세액공제를 받은 월세는 신용카드 등 사용금액 소득공제에서 제외됩니다." } },
+      { "@type": "Question", "name": "2026년 귀속부터 맞벌이 부부는 월세 세액공제를 각각 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 2026년 귀속부터 세대주와 배우자의 주소지가 각기 다른 시·군·구에 있고 직계존비속·형제자매가 무주택인 등 요건을 갖춘 무주택 맞벌이 부부는 세대주와 배우자가 각각 월세액 세액공제를 받을 수 있습니다. 다만 부부의 월세액을 합쳐 연 1,000만 원이 한도입니다." } },
+      { "@type": "Question", "name": "기부금 세액공제는 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "공제한도 안의 기부금은 1,000만 원 이하분 15%, 1,000만 원 초과분 30%를 세액공제합니다. 일반기부금(종교단체 외 지정기부금) 한도는 근로소득금액의 30%이고, 종교단체 기부금이 있으면 근로소득금액의 10%까지는 종교단체 기부금, 나머지는 근로소득금액의 20%까지 종교단체 외 기부금을 공제합니다. 한도를 넘은 일반기부금은 다음 해부터 10년 이내에 이월해 공제할 수 있습니다." } },
+      { "@type": "Question", "name": "고향사랑기부금과 정치자금기부금은 공제율이 다른가요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 고향사랑기부금은 10만 원 이하분 100/110, 10만 원 초과 20만 원 이하분 40%, 20만 원 초과 2,000만 원 이하분 15%(특별재난지역 30%)를 공제합니다. 정치자금기부금은 10만 원 이하분 100/110, 10만 원 초과 3,000만 원 이하분 15%, 3,000만 원 초과분 25%입니다. 둘 다 한도는 근로소득금액 범위(고향사랑은 연간 2,000만 원 한도)이고 이월공제는 되지 않습니다." } },
+      { "@type": "Question", "name": "월세·기부금 세액공제를 받으면 표준세액공제는 못 받나요?", "acceptedAnswer": { "@type": "Answer", "text": "월세액 세액공제나 기부금 세액공제(일반기부금 등 특별세액공제)를 하나라도 받으면 표준세액공제 13만 원은 함께 받을 수 없습니다. 다만 정치자금기부금·고향사랑기부금만 받는 경우에는 특별세액공제가 아니어서 표준세액공제가 배제되지 않습니다." } }
+    ]
+  }
+  </script>
+  <script src="/protect.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">담</span>담백한 노트</a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="salary.html">연봉 실수령액</a>
+        <a href="severance.html">퇴직금</a>
+        <a href="weekly-holiday.html">주휴수당</a>
+        <a href="annual-leave.html">연차수당</a>
+        <a href="rent.html">전월세</a>
+        <a href="index.html#guides">가이드</a>
+        <a href="about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-head">
+        <nav class="crumbs" aria-label="현재 위치"><a href="index.html">홈</a><span>/</span><span>연말정산 월세·기부금 세액공제 계산기</span></nav>
+        <h1>연말정산 월세·기부금 세액공제 계산기</h1>
+        <p class="lead">2026년에 낸 <strong>월세</strong>와 <strong>기부금</strong>은 세금에서 바로 빼주는 <strong>세액공제</strong> 대상입니다. 총급여에 따라 월세는 <strong>17% 또는 15%</strong>(연 1,000만 원 한도), 기부금은 한도 안에서 <strong>1,000만 원 이하 15%·초과분 30%</strong>를 종합소득산출세액에서 뺍니다. 국세청 「2026년 연말정산 신고안내」(2026.12.23.) 기준으로 계산합니다.</p>
+      </div>
+
+      <section class="section" aria-label="월세·기부금 세액공제 계산">
+        <div class="calc-grid">
+          <div class="panel">
+            <h2>내 조건 입력</h2>
+            <p class="panel-desc">입력하면 결과가 바로 바뀝니다. 숫자는 서버로 전송되지 않습니다.</p>
+
+            <div class="field">
+              <label for="salary">총급여 (비과세 제외, 연간)</label>
+              <div class="input-unit">
+                <input id="salary" type="number" inputmode="numeric" min="1" max="1000000000" step="1000000" value="45000000" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">근로소득만 있는 직장인을 가정합니다. 총급여 8,000만 원을 넘으면 월세 세액공제 대상에서 빠지고, 기부금 한도 계산에는 근로소득금액이 쓰입니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="rentAnnual">2026년에 낸 월세 (연간 합계)</label>
+              <div class="input-unit">
+                <input id="rentAnnual" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="7200000" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">월 60만 원 × 12개월 = 720만 원. 연 1,000만 원까지만 공제 대상입니다. 월세 세액공제를 받은 월세는 신용카드 등 사용금액 소득공제에서 빠집니다.</span>
+            </div>
+
+            <p class="panel-desc" style="margin-top:16px"><strong>기부금 (없으면 비워 두세요)</strong> — 기본공제 대상 부양가족(나이 제한 없음) 명의로 낸 기부금도 합산할 수 있습니다.</p>
+
+            <div class="field">
+              <label for="generalDonation">일반기부금 — 종교단체 외 지정기부금</label>
+              <div class="input-unit">
+                <input id="generalDonation" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="" placeholder="0" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">사회복지공동모금회·재단·학교 등 지정기부금단체에 낸 금액. 한도는 근로소득금액의 30%이고, 종교단체 기부금이 있으면 20%로 줄어듭니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="religionDonation">종교단체 기부금</label>
+              <div class="input-unit">
+                <input id="religionDonation" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="" placeholder="0" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">한도는 근로소득금액의 10%입니다. 이 금액이 있으면 일반기부금 한도가 30%에서 20%로 바뀝니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="hometownDonation">고향사랑기부금</label>
+              <div class="input-unit">
+                <input id="hometownDonation" type="number" inputmode="numeric" min="0" max="20000000" step="10000" value="" placeholder="0" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">지방자치단체에 낸 고향사랑기부금(연 2,000만 원 한도). 10만 원 이하 100/110, 10만 원 초과~20만 원 40%, 20만 원 초과 15%.</span>
+            </div>
+
+            <div class="field">
+              <label for="politicalDonation">정치자금기부금</label>
+              <div class="input-unit">
+                <input id="politicalDonation" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="" placeholder="0" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">정당·후원회 등에 낸 기부금. 10만 원 이하 100/110, 10만 원 초과~3,000만 원 15%, 3,000만 원 초과 25%.</span>
+            </div>
+
+            <div class="preset-row" role="group" aria-label="조건 예시 빠른 선택" style="margin-top:12px">
+              <button type="button" class="preset" data-salary="45000000" data-rent="7200000">총급여 4,500만 · 월세 연 720만</button>
+              <button type="button" class="preset" data-salary="55000000" data-rent="7200000">총급여 5,500만 (17% 경계)</button>
+              <button type="button" class="preset" data-salary="60000000" data-rent="12000000">총급여 6,000만 · 월세 연 1,200만</button>
+              <button type="button" class="preset" data-salary="80000000" data-rent="7200000">총급여 8,000만 (대상 경계)</button>
+              <button type="button" class="preset" data-salary="90000000" data-rent="7200000">총급여 9,000만 (월세 대상 아님)</button>
+            </div>
+          </div>
+
+          <div class="panel result-panel" aria-live="polite">
+            <p class="result-label" id="resultLabel">2026년 귀속 세액공제 합계 (소득세)</p>
+            <p class="result-value" id="totalCredit">—<small>원</small></p>
+            <p class="result-sub" id="resultSub">총급여와 월세·기부금을 입력하면 계산됩니다.</p>
+            <div class="result-stats">
+              <div class="stat"><span class="stat-label">월세 세액공제</span><span class="stat-value" id="statRentCredit">—</span></div>
+              <div class="stat"><span class="stat-label">월세 공제율</span><span class="stat-value" id="statRentRate">—</span></div>
+              <div class="stat"><span class="stat-label">기부금 세액공제</span><span class="stat-value" id="statDonCredit">—</span></div>
+              <div class="stat"><span class="stat-label">기부금 공제대상액</span><span class="stat-value" id="statDonEligible">—</span></div>
+              <div class="stat"><span class="stat-label">근로소득금액</span><span class="stat-value" id="statEarnedIncome">—</span></div>
+              <div class="stat"><span class="stat-label">지방소득세 포함 절세 효과</span><span class="stat-value" id="statTotalWithLocal">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout warn" id="invalidNotice" style="margin-top:16px" hidden>
+          <strong>입력값을 확인해 주세요.</strong> 총급여는 1원 이상 10억 원 이하, 월세·기부금은 0원 이상의 숫자로 입력하면 계산됩니다.
+        </div>
+        <div class="callout warn" id="rentIneligibleNotice" style="margin-top:16px" hidden>
+          <strong>월세 세액공제 대상이 아닙니다:</strong> <span id="rentIneligibleText">—</span>
+        </div>
+        <div class="callout" id="rentCapNotice" style="margin-top:16px" hidden>
+          <strong>월세액 한도 적용:</strong> <span id="rentCapText">—</span>
+        </div>
+        <div class="callout" id="religionNotice" style="margin-top:16px" hidden>
+          <strong>종교단체 기부금 한도:</strong> <span id="religionText">—</span>
+        </div>
+        <div class="callout" id="donationCapNotice" style="margin-top:16px" hidden>
+          <strong>기부금 한도 적용:</strong> <span id="donationCapText">—</span>
+        </div>
+        <div class="callout" id="standardNotice" style="margin-top:16px">
+          <strong>표준세액공제 13만 원:</strong> <span id="standardText">—</span>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <h2>세액공제 계산 내역</h2>
+          <p class="panel-desc">2026년 귀속 기준입니다. 월세액은 연 1,000만 원 한도, 기부금은 근로소득금액(총급여 − 근로소득공제)에서 계산한 한도 안에서 공제합니다. 금액은 원 미만 버렸습니다.</p>
+          <div class="table-wrap">
+            <table class="breakdown">
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">계산</th>
+                  <th scope="col" class="num">금액</th>
+                </tr>
+              </thead>
+              <tbody id="breakdownBody"></tbody>
+            </table>
+          </div>
+          <p class="disclaimer"><strong>참고용 모의 계산입니다.</strong> 세액공제는 결정세액(내야 할 소득세)을 넘을 수 없고, 실제 공제액은 부양가족·다른 세액공제·소득 요건에 따라 달라질 수 있습니다. 지방소득세는 소득세 세액공제액의 10%로 함께 줄어드는 것을 가정해 표시했습니다.</p>
+        </div>
+      </section>
+
+      <section class="section notes" aria-labelledby="basis-title">
+        <div class="panel">
+          <h2 id="basis-title">2026년 귀속 월세·기부금 세액공제 기준</h2>
+
+          <h3>1) 월세액 세액공제 (조세특례제한법 제95조의2)</h3>
+          <div class="table-wrap">
+            <table class="breakdown">
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">내용</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>대상자</td><td>과세기간 종료일(12월 31일) 현재 무주택 세대의 세대주(세대주가 주택 관련 공제를 받지 않으면 세대원)와 세대주의 배우자. 총급여 <strong>8,000만 원 이하</strong>(종합소득금액 7,000만 원 초과자는 제외) 근로자</td></tr>
+                <tr><td>공제율</td><td>총급여 <strong>5,500만 원 이하</strong>(종합소득금액 4,500만 원 이하) <strong>17%</strong> · 총급여 5,500만 원 초과~8,000만 원 이하 <strong>15%</strong></td></tr>
+                <tr><td>한도</td><td>월세액 연 <strong>1,000만 원</strong> (세대주와 배우자의 월세액 합계 기준)</td></tr>
+                <tr><td>대상 주택</td><td>국민주택규모(85㎡) 이하 또는 기준시가 4억 원 이하 주택(주거용 오피스텔·고시원 포함). 2026년 귀속부터 3자녀 이상 다자녀 가구는 주거전용면적 100㎡ 이하까지 완화</td></tr>
+                <tr><td>주소 요건</td><td>임대차계약서 주소지와 주민등록표 등본 주소지가 같아야 하고 실제 거주해야 함. 계약은 근로자 본인 또는 기본공제 대상자(배우자 등) 명의 가능</td></tr>
+                <tr><td>2026년 개정</td><td>주소지를 달리하는 무주택 맞벌이 부부(세대주·배우자의 주소지가 다른 시·군·구 등 요건 충족)는 <strong>각각</strong> 월세액 세액공제 가능. 부부 합산 연 1,000만 원 한도</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2) 기부금 세액공제 (소득세법 제59조의4, 제61조 · 조세특례제한법 제58조·제76조)</h3>
+          <div class="table-wrap">
+            <table class="breakdown">
+              <thead>
+                <tr>
+                  <th scope="col">기부금 종류</th>
+                  <th scope="col">공제한도</th>
+                  <th scope="col">세액공제율</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>정치자금기부금</td><td>근로소득금액 × 100%</td><td>10만 원 이하 100/110 · 10만 원 초과~3,000만 원 15% · 3,000만 원 초과 25%</td></tr>
+                <tr><td>고향사랑기부금</td><td>(근로소득금액 − 정치자금기부금) × 100%, 연간 2,000만 원 한도</td><td>10만 원 이하 100/110 · 10만 원 초과~20만 원 40% · 20만 원 초과~2,000만 원 15%(특별재난지역 30%)</td></tr>
+                <tr><td>일반기부금 (종교단체 기부금이 없는 경우)</td><td>근로소득금액 × 30%</td><td rowspan="2">한도 안의 기부금 합계 <strong>1,000만 원 이하 15% · 1,000만 원 초과분 30%</strong></td></tr>
+                <tr><td>일반기부금 (종교단체 기부금이 있는 경우)</td><td>종교단체 기부금: 근로소득금액 × 10% · 종교단체 외: 근로소득금액 × 20%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>근로소득금액 = 총급여 − 근로소득공제.</strong> 근로소득공제(소득세법 제47조, 한도 2,000만 원)는 500만 원 이하 70%, 500만~1,500만 원 350만 원 + 초과분 40%, 1,500만~4,500만 원 750만 원 + 초과분 15%, 4,500만~1억 원 1,200만 원 + 초과분 5%, 1억 원 초과 1,475만 원 + 초과분 2%입니다.</li>
+            <li>기부금은 거주자와 기본공제 대상 부양가족(나이 제한 없음)이 그 과세기간에 낸 기부금 영수증 금액이 대상입니다. 정치자금·고향사랑기부금은 근로자 본인이 낸 것만 공제합니다.</li>
+            <li>한도를 넘은 일반기부금은 다음 과세기간 개시일부터 10년 이내에 이월해 공제할 수 있습니다. 정치자금·고향사랑기부금은 이월공제가 되지 않습니다.</li>
+            <li>기부금 세액공제는 보험료·의료비·교육비 세액공제와 합쳐 종합소득산출세액을 넘는 금액은 공제하지 못합니다(일반기부금 한도 초과분은 이월).</li>
+            <li>이 계산기는 특례기부금(국가·지자체 무상 기증, 국방헌금 등)과 우리사주조합기부금, 이월된 기부금은 반영하지 않았습니다.</li>
+          </ul>
+
+          <h3>계산 예시 — 총급여 4,500만 원, 월세 연 720만 원, 일반기부금 100만 원</h3>
+          <div class="table-wrap">
+            <table class="breakdown">
+              <thead>
+                <tr><th scope="col">항목</th><th scope="col">계산</th><th scope="col" class="num">금액</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>근로소득금액</td><td>4,500만 원 − 근로소득공제 1,200만 원</td><td class="num">3,300만 원</td></tr>
+                <tr><td>월세 세액공제</td><td>720만 원 × 17% (총급여 5,500만 원 이하)</td><td class="num">1,224,000원</td></tr>
+                <tr><td>일반기부금 한도</td><td>3,300만 원 × 30% = 990만 원 → 낸 100만 원 전액 공제대상</td><td class="num">100만 원</td></tr>
+                <tr><td>기부금 세액공제</td><td>100만 원 × 15%</td><td class="num">150,000원</td></tr>
+                <tr class="total"><td>세액공제 합계 (소득세)</td><td>1,224,000원 + 150,000원</td><td class="num">1,374,000원</td></tr>
+                <tr><td>지방소득세 포함 절세 효과</td><td>소득세 공제 1,374,000원 + 지방소득세 137,400원</td><td class="num">1,511,400원</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>반영하지 않은 것·주의점</h3>
+          <ul>
+            <li>근로소득만 있는 거주자를 가정했습니다. 종합소득금액이 총급여 기준을 넘는 경우(예: 총급여 5,500만 원 이하라도 종합소득금액 4,500만 원 초과)에는 월세 공제율·대상이 달라질 수 있습니다.</li>
+            <li>월세 세액공제는 12월 31일 기준 무주택 세대주 등 요건, 주택 면적·기준시가(계약 체결일 기준), 전입신고 주소 일치 여부를 직접 확인해야 합니다. 지자체·공공기관에서 지원받은 월세는 공제 대상 월세액에서 뺍니다.</li>
+            <li>월세 세액공제를 받은 월세는 신용카드 등 사용금액 소득공제 대상에서 제외됩니다. 카드 소득공제와 함께 계산하려면 <a href="year-end-card-calc.html">연말정산 신용카드·체크카드 소득공제 계산기</a>를 이용하세요.</li>
+            <li>월세·기부금(일반기부금) 세액공제를 받으면 표준세액공제 13만 원은 함께 받을 수 없습니다. 정치자금·고향사랑기부금만 받는 경우에는 표준세액공제가 배제되지 않습니다.</li>
+            <li>세액공제는 결정세액 한도 안에서만 돌려받습니다. 소득세가 적어 공제액이 남으면 그만큼은 환급되지 않습니다(일반기부금 한도 초과분은 이월).</li>
+            <li>근로소득에 대한 개인지방소득세는 소득세액의 10%를 특별징수하므로(지방세법 제103조의13), 소득세 세액공제액의 10%만큼 지방소득세도 함께 줄어드는 것으로 계산했습니다. 지방자치단체 조례에 따른 세율 가감과 농어촌특별세 등은 미반영했습니다.</li>
+          </ul>
+
+          <p>2026년 귀속 연말정산 일정(간소화 서비스 2027.1.15. 개통 예정, 일괄제공 동의 1.19.까지)은 <a href="guides/year-end-tax-2026.html">일괄제공 서비스 일정 가이드</a>, 다른 공제 항목은 <a href="guides/year-end-tax-deduction-tips.html">연말정산 소득·세액공제 체크리스트</a>에서 볼 수 있습니다.</p>
+          <p class="disclaimer"><strong>면책:</strong> 이 계산기는 참고용 모의 계산이며 법적·세무적 조언이 아닙니다. 실제 공제액은 국세청 홈택스 간소화 자료와 회사 연말정산 결과로 확인하세요.</p>
+          <p style="margin-top:10px">출처: <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238938" rel="noopener">국세청 「2026년 귀속 연말정산 종합 안내」</a>(「원천징수의무자를 위한 2026년 연말정산 신고안내」 2026.12.23. — 월세액 세액공제·기부금 세액공제), <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780" rel="noopener">국세청 보도참고자료 「연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요」(2026.12.16.)</a>, <a href="https://www.law.go.kr/법령/조세특례제한법" rel="noopener">조세특례제한법</a> 제95조의2·제58조·제76조, <a href="https://www.law.go.kr/법령/소득세법" rel="noopener">소득세법</a> 제47조·제59조의4·제61조, <a href="https://www.law.go.kr/법령/지방세법" rel="noopener">지방세법</a> 제92조·제103조의13(개인지방소득세 특별징수).</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq-title">
+        <div class="section-head"><h2 id="faq-title">자주 묻는 질문</h2></div>
+        <div class="faq">
+          <details class="qa">
+            <summary>월세 세액공제는 얼마나 돌려받나요?</summary>
+            <div class="qa-body">
+              <p>총급여 5,500만 원 이하(종합소득금액 4,500만 원 이하)면 월세액의 17%, 총급여 5,500만 원 초과 8,000만 원 이하(종합소득금액 7,000만 원 이하)면 15%를 종합소득산출세액에서 뺍니다. 월세액은 연 1,000만 원까지 공제 대상입니다. 예를 들어 총급여 4,500만 원, 연간 월세 720만 원이면 720만 원 × 17% = 122만 4,000원입니다.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary>어떤 월세가 세액공제 대상인가요?</summary>
+            <div class="qa-body">
+              <p>과세기간 종료일(12월 31일) 현재 무주택 세대의 세대주(세대주가 주택 관련 공제를 받지 않으면 세대원) 또는 세대주의 배우자로서 총급여 8,000만 원(종합소득금액 7,000만 원) 이하 근로자가 국민주택규모(85㎡, 3자녀 이상 다자녀는 100㎡) 이하 또는 기준시가 4억 원 이하 주택(주거용 오피스텔·고시원 포함)을 임차하고, 임대차계약서 주소지에 실제 거주(전입신고)하며 낸 월세가 대상입니다. 월세 세액공제를 받은 월세는 신용카드 등 사용금액 소득공제에서 제외됩니다.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary>2026년 귀속부터 맞벌이 부부는 월세 세액공제를 각각 받을 수 있나요?</summary>
+            <div class="qa-body">
+              <p>네. 2026년 귀속부터 세대주와 배우자의 주소지가 각기 다른 시·군·구에 있고 직계존비속·형제자매가 무주택인 등 요건을 갖춘 무주택 맞벌이 부부는 세대주와 배우자가 각각 월세액 세액공제를 받을 수 있습니다. 다만 부부의 월세액을 합쳐 연 1,000만 원이 한도입니다.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary>기부금 세액공제는 어떻게 계산하나요?</summary>
+            <div class="qa-body">
+              <p>공제한도 안의 기부금은 1,000만 원 이하분 15%, 1,000만 원 초과분 30%를 세액공제합니다. 일반기부금(종교단체 외 지정기부금) 한도는 근로소득금액의 30%이고, 종교단체 기부금이 있으면 근로소득금액의 10%까지는 종교단체 기부금, 나머지는 근로소득금액의 20%까지 종교단체 외 기부금을 공제합니다. 한도를 넘은 일반기부금은 다음 해부터 10년 이내에 이월해 공제할 수 있습니다.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary>고향사랑기부금과 정치자금기부금은 공제율이 다른가요?</summary>
+            <div class="qa-body">
+              <p>네. 고향사랑기부금은 10만 원 이하분 100/110, 10만 원 초과 20만 원 이하분 40%, 20만 원 초과 2,000만 원 이하분 15%(특별재난지역 30%)를 공제합니다. 정치자금기부금은 10만 원 이하분 100/110, 10만 원 초과 3,000만 원 이하분 15%, 3,000만 원 초과분 25%입니다. 둘 다 한도는 근로소득금액 범위(고향사랑은 연간 2,000만 원 한도)이고 이월공제는 되지 않습니다.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary>월세·기부금 세액공제를 받으면 표준세액공제는 못 받나요?</summary>
+            <div class="qa-body">
+              <p>월세액 세액공제나 기부금 세액공제(일반기부금 등 특별세액공제)를 하나라도 받으면 표준세액공제 13만 원은 함께 받을 수 없습니다. 다만 정치자금기부금·고향사랑기부금만 받는 경우에는 특별세액공제가 아니어서 표준세액공제가 배제되지 않습니다.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="related-title">
+        <div class="section-head">
+          <h2 id="related-title">함께 보면 좋은 계산기·가이드</h2>
+        </div>
+        <div class="card-grid">
+          <a class="card" href="year-end-card-calc.html">
+            <h3>연말정산 신용카드·체크카드 소득공제 계산기</h3>
+            <p>총급여 25% 초과 카드·현금 사용액과 자녀 수별 한도로 소득공제액을 계산합니다.</p>
+            <span class="card-more">계산하기 →</span>
+          </a>
+          <a class="card" href="guides/year-end-tax-deduction-tips.html">
+            <h3>2026년 귀속 연말정산 소득·세액공제 체크리스트</h3>
+            <p>월세·연금저축·IRP·청약·의료비·교육비·출산·혼인세액공제를 한 장에 정리했습니다.</p>
+            <span class="card-more">가이드 읽기 →</span>
+          </a>
+          <a class="card" href="guides/year-end-tax-2026.html">
+            <h3>2026년 귀속 연말정산 일괄제공 서비스 일정</h3>
+            <p>회사 명단 등록(~1.14)·근로자 동의(~1.19)·자료 제공(1.20 예정)을 순서대로 정리.</p>
+            <span class="card-more">가이드 읽기 →</span>
+          </a>
+          <a class="card" href="salary.html">
+            <h3>연봉 실수령액 계산기</h3>
+            <p>2026년 4대보험 요율과 소득세를 반영한 월 예상 실수령액을 계산합니다.</p>
+            <span class="card-more">계산하기 →</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">담백한 노트</div>
+        <p>직장인을 위한 무료 계산기와 공식 자료 기반 생활·절세 가이드</p>
+      </div>
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        <a href="salary.html">연봉 실수령액 계산기</a>
+        <a href="severance.html">퇴직금 계산기</a>
+        <a href="weekly-holiday.html">주휴수당 계산기</a>
+        <a href="annual-leave.html">연차수당 계산기</a>
+        <a href="rent.html">전월세 전환율 계산기</a>
+        <a href="guides/year-end-tax-2026.html">연말정산 가이드</a>
+        <a href="guides/unemployment-benefit-2026.html">실업급여 가이드</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+      <p class="footer-note">© 2026 담백한 노트. 이 사이트의 계산 결과와 내용은 참고용 정보이며 법적·세무적 조언이 아닙니다. 무단 복제·재배포 금지.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var RENT_CAP = 10000000;      // 월세액 연 1,000만 원 한도
+    var DON_THRESHOLD = 10000000;  // 기부금 15% / 30% 구분 1,000만 원
+    var HOMETOWN_CAP = 20000000;   // 고향사랑기부금 연 2,000만 원
+
+    function floorWon(x) { return Math.floor(x + 1e-6); }
+    function fmt(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+    function setText(id, t) { var el = document.getElementById(id); if (el) el.textContent = t; }
+    function show(id, on) { var el = document.getElementById(id); if (el) el.hidden = !on; }
+    function num(id) {
+      var s = document.getElementById(id).value;
+      if (s === '' || s === null || s === undefined) return 0;
+      return Number(s);
+    }
+
+    // 근로소득공제 (소득세법 제47조, 한도 2,000만 원)
+    function earnedDeduction(g) {
+      var d;
+      if (g <= 5000000) d = g * 0.7;
+      else if (g <= 15000000) d = 3500000 + (g - 5000000) * 0.4;
+      else if (g <= 45000000) d = 7500000 + (g - 15000000) * 0.15;
+      else if (g <= 100000000) d = 12000000 + (g - 45000000) * 0.05;
+      else d = 14750000 + (g - 100000000) * 0.02;
+      d = Math.min(d, 20000000, g);
+      return floorWon(d);
+    }
+
+    // 정치자금기부금: 10만 원 이하 100/110, 10만 원 초과~3,000만 원 15%, 3,000만 원 초과 25%
+    function politicalCredit(e) {
+      if (e <= 0) return 0;
+      var c = floorWon(Math.min(e, 100000) * 100 / 110);
+      if (e > 100000) c += floorWon((Math.min(e, 30000000) - 100000) * 0.15);
+      if (e > 30000000) c += floorWon((e - 30000000) * 0.25);
+      return c;
+    }
+
+    // 고향사랑기부금: 10만 원 이하 100/110, 10만 원 초과~20만 원 40%, 20만 원 초과 15%
+    function hometownCredit(e) {
+      if (e <= 0) return 0;
+      var c = floorWon(Math.min(e, 100000) * 100 / 110);
+      if (e > 100000) c += floorWon((Math.min(e, 200000) - 100000) * 0.40);
+      if (e > 200000) c += floorWon((e - 200000) * 0.15);
+      return c;
+    }
+
+    // 일반기부금(특례·우리사주·이월 제외): 1,000만 원 이하 15%, 초과분 30%
+    function generalCredit(e) {
+      if (e <= 0) return 0;
+      var c = floorWon(Math.min(e, DON_THRESHOLD) * 0.15);
+      if (e > DON_THRESHOLD) c += floorWon((e - DON_THRESHOLD) * 0.30);
+      return c;
+    }
+
+    function calc(inp) {
+      var salary = inp.salary;
+      var rent = inp.rent;
+      var general = inp.general;
+      var religion = inp.religion;
+      var hometown = inp.hometown;
+      var political = inp.political;
+
+      var deduction = earnedDeduction(salary);
+      var earnedIncome = salary - deduction;
+
+      // 월세 세액공제
+      var rentRate = salary <= 55000000 ? 0.17 : (salary <= 80000000 ? 0.15 : 0);
+      var rentBase = Math.min(rent, RENT_CAP);
+      var rentCredit = floorWon(rentBase * rentRate);
+
+      // 기부금: 정치자금 → 고향사랑 → 일반기부금 순
+      var eligPolitical = Math.min(political, earnedIncome);
+      var creditPolitical = politicalCredit(eligPolitical);
+
+      var hometownLimit = Math.min(Math.max(earnedIncome - eligPolitical, 0), HOMETOWN_CAP);
+      var eligHometown = Math.min(hometown, hometownLimit);
+      var creditHometown = hometownCredit(eligHometown);
+
+      var base = Math.max(earnedIncome - eligPolitical - eligHometown, 0);
+      var capReligion = 0, capGeneral = 0, eligReligion = 0, eligGeneral = 0;
+      if (religion > 0) {
+        capReligion = floorWon(base * 0.10);
+        capGeneral = floorWon(base * 0.20);
+        eligReligion = Math.min(religion, capReligion);
+        eligGeneral = Math.min(general, capGeneral);
+      } else {
+        capGeneral = floorWon(base * 0.30);
+        eligReligion = 0;
+        eligGeneral = Math.min(general, capGeneral);
+      }
+      var eligGeneralTotal = eligReligion + eligGeneral;
+      var creditGeneral = generalCredit(eligGeneralTotal);
+
+      var donationCredit = creditPolitical + creditHometown + creditGeneral;
+      var donationEligible = eligPolitical + eligHometown + eligGeneralTotal;
+      var total = rentCredit + donationCredit;
+      var local = floorWon(total * 0.1);
+      var totalWithLocal = total + local;
+
+      return {
+        salary: salary, rent: rent, general: general, religion: religion, hometown: hometown, political: political,
+        deduction: deduction, earnedIncome: earnedIncome,
+        rentRate: rentRate, rentBase: rentBase, rentCredit: rentCredit,
+        eligPolitical: eligPolitical, creditPolitical: creditPolitical,
+        hometownLimit: hometownLimit, eligHometown: eligHometown, creditHometown: creditHometown,
+        capReligion: capReligion, capGeneral: capGeneral, eligReligion: eligReligion, eligGeneral: eligGeneral,
+        eligGeneralTotal: eligGeneralTotal, creditGeneral: creditGeneral,
+        donationCredit: donationCredit, donationEligible: donationEligible,
+        total: total, local: local, totalWithLocal: totalWithLocal,
+        eligibleAll: total > 0
+      };
+    }
+
+    function resetResult() {
+      document.getElementById('totalCredit').innerHTML = '—<small>원</small>';
+      setText('resultSub', '총급여와 월세·기부금을 입력하면 계산됩니다.');
+      ['statRentCredit', 'statRentRate', 'statDonCredit', 'statDonEligible', 'statEarnedIncome', 'statTotalWithLocal'].forEach(function (id) { setText(id, '—'); });
+      document.getElementById('breakdownBody').innerHTML = '';
+      setText('standardText', '—');
+      show('rentIneligibleNotice', false);
+      show('rentCapNotice', false);
+      show('religionNotice', false);
+      show('donationCapNotice', false);
+    }
+
+    function update() {
+      var salary = num('salary');
+      var rent = num('rentAnnual');
+      var general = num('generalDonation');
+      var religion = num('religionDonation');
+      var hometown = num('hometownDonation');
+      var political = num('politicalDonation');
+
+      var invalid = !isFinite(salary) || !isFinite(rent) || !isFinite(general) || !isFinite(religion) || !isFinite(hometown) || !isFinite(political) ||
+                    salary <= 0 || salary > 1000000000 ||
+                    rent < 0 || rent > 1000000000 ||
+                    general < 0 || general > 1000000000 ||
+                    religion < 0 || religion > 1000000000 ||
+                    hometown < 0 || hometown > 1000000000 ||
+                    political < 0 || political > 1000000000;
+      show('invalidNotice', invalid);
+      if (invalid) {
+        resetResult();
+        return;
+      }
+
+      var r = calc({ salary: salary, rent: rent, general: general, religion: religion, hometown: hometown, political: political });
+
+      document.getElementById('totalCredit').innerHTML = Math.round(r.total).toLocaleString('ko-KR') + '<small>원</small>';
+      setText('resultSub', '월세 ' + fmt(r.rentCredit) + ' + 기부금 ' + fmt(r.donationCredit) + ' · 지방소득세 포함하면 약 ' + fmt(r.totalWithLocal));
+
+      setText('statRentCredit', fmt(r.rentCredit));
+      setText('statRentRate', r.salary > 80000000 ? '대상 아님' : (r.rentRate === 0.17 ? '17%' : '15%'));
+      setText('statDonCredit', fmt(r.donationCredit));
+      setText('statDonEligible', fmt(r.donationEligible));
+      setText('statEarnedIncome', fmt(r.earnedIncome));
+      setText('statTotalWithLocal', fmt(r.totalWithLocal));
+
+      // 월세 안내
+      if (r.salary > 80000000) {
+        show('rentIneligibleNotice', true);
+        setText('rentIneligibleText', '총급여가 8,000만 원을 넘어 월세액 세액공제 대상이 아닙니다. 종합소득금액도 7,000만 원을 넘으면 대상에서 빠집니다.');
+      } else {
+        show('rentIneligibleNotice', false);
+      }
+      if (r.rent > RENT_CAP) {
+        show('rentCapNotice', true);
+        setText('rentCapText', '연간 월세 ' + fmt(r.rent) + ' 중 한도 1,000만 원까지만 공제 대상으로 보고, ' + fmt(RENT_CAP) + ' × ' + Math.round(r.rentRate * 100) + '% = ' + fmt(r.rentCredit) + '으로 계산했습니다.');
+      } else {
+        show('rentCapNotice', false);
+      }
+
+      // 종교단체 기부금 한도 안내
+      if (r.religion > 0 && r.religion > r.capReligion) {
+        show('religionNotice', true);
+        setText('religionText', '종교단체 기부금 ' + fmt(r.religion) + ' 중 한도(근로소득금액의 10%) ' + fmt(r.capReligion) + '만 공제대상입니다. 한도 초과분은 이월공제할 수 있습니다.');
+      } else {
+        show('religionNotice', false);
+      }
+
+      // 기부금 한도 초과 안내
+      var overGeneral = (r.general - r.eligGeneral);
+      if (r.general > 0 && overGeneral > 0) {
+        show('donationCapNotice', true);
+        setText('donationCapText', '일반기부금 ' + fmt(r.general) + ' 중 한도(' + (r.religion > 0 ? '근로소득금액의 20%' : '근로소득금액의 30%') + ') ' + fmt(r.eligGeneral) + '만 공제대상입니다. 한도를 넘은 ' + fmt(overGeneral) + '은 다음 해부터 10년 이내에 이월해 공제할 수 있습니다.');
+      } else if (r.hometown > 0 && r.hometown > r.eligHometown) {
+        show('donationCapNotice', true);
+        setText('donationCapText', '고향사랑기부금 ' + fmt(r.hometown) + ' 중 한도 ' + fmt(r.eligHometown) + '만 공제대상입니다. 한도 초과분은 이월되지 않습니다.');
+      } else if (r.political > 0 && r.political > r.eligPolitical) {
+        show('donationCapNotice', true);
+        setText('donationCapText', '정치자금기부금 ' + fmt(r.political) + ' 중 근로소득금액 한도 ' + fmt(r.eligPolitical) + '만 공제대상입니다.');
+      } else {
+        show('donationCapNotice', false);
+      }
+
+      // 표준세액공제 안내
+      if (r.total <= 0) {
+        setText('standardText', '세액공제를 하나도 받지 않으면 표준세액공제 13만 원을 받을 수 있는지 회사에 확인해 보세요.');
+      } else if (r.rentCredit > 0 || r.eligGeneralTotal > 0) {
+        setText('standardText', '월세·일반기부금 세액공제를 받으면 표준세액공제 13만 원은 함께 받을 수 없습니다. 이 계산기의 세액공제 합계에서 13만 원을 뺀 효과와 비교해 보세요(정치자금·고향사랑기부금만 받는 경우는 예외).');
+      } else {
+        setText('standardText', '정치자금·고향사랑기부금만 받는 경우에는 표준세액공제 13만 원이 그대로 유지됩니다.');
+      }
+
+      // 내역 표
+      var html = '';
+      function row(label, expr, amount, cls) {
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td><td>' + expr + '</td><td class="num">' + amount + '</td></tr>';
+      }
+      html += '<tr><td colspan="3"><strong>1. 월세액 세액공제</strong></td></tr>';
+      if (r.salary > 80000000) {
+        html += row('월세액 세액공제', '총급여 8,000만 원 초과 — 공제 대상 아님', '0원');
+      } else {
+        html += row('공제 대상 월세액', '연간 월세 ' + fmt(r.rent) + ' → 한도 1,000만 원 적용', fmt(r.rentBase));
+        html += row('적용 공제율', '총급여 ' + fmt(r.salary) + ' → ' + (r.rentRate === 0.17 ? '17% (총급여 5,500만 원 이하)' : '15% (총급여 5,500만 원 초과~8,000만 원 이하)'), Math.round(r.rentRate * 100) + '%');
+        html += row('월세 세액공제', fmt(r.rentBase) + ' × ' + Math.round(r.rentRate * 100) + '%', fmt(r.rentCredit));
+      }
+      html += '<tr><td colspan="3"><strong>2. 기부금 세액공제</strong></td></tr>';
+      html += row('근로소득공제', '총급여 ' + fmt(r.salary) + ' 기준 (소득세법 제47조)', fmt(r.deduction));
+      html += row('근로소득금액', '총급여 − 근로소득공제', fmt(r.earnedIncome));
+      if (r.political > 0) {
+        html += row('정치자금기부금', '공제대상 ' + fmt(r.eligPolitical) + ' (한도 근로소득금액 100%) → 10만 원 이하 100/110·초과분 15%·3천만 원 초과 25%', fmt(r.creditPolitical));
+      }
+      if (r.hometown > 0) {
+        html += row('고향사랑기부금', '공제대상 ' + fmt(r.eligHometown) + ' (한도 ' + fmt(r.hometownLimit) + ') → 10만 원 이하 100/110·10~20만 원 40%·초과분 15%', fmt(r.creditHometown));
+      }
+      if (r.general > 0 || r.religion > 0) {
+        if (r.religion > 0) {
+          html += row('종교단체 기부금', '한도 근로소득금액 × 10% = ' + fmt(r.capReligion) + ' → 공제대상 ' + fmt(r.eligReligion), '');
+          html += row('일반기부금 (종교단체 외)', '한도 근로소득금액 × 20% = ' + fmt(r.capGeneral) + ' → 공제대상 ' + fmt(r.eligGeneral), '');
+        } else {
+          html += row('일반기부금 (종교단체 외)', '한도 근로소득금액 × 30% = ' + fmt(r.capGeneral) + ' → 공제대상 ' + fmt(r.eligGeneral), '');
+        }
+        html += row('일반기부금 세액공제', '공제대상 ' + fmt(r.eligGeneralTotal) + ' → 1,000만 원 이하 15%·초과분 30%', fmt(r.creditGeneral));
+      }
+      html += row('기부금 세액공제 소계', '정치자금 + 고향사랑 + 일반기부금', fmt(r.donationCredit));
+      html += '<tr class="total"><td>세액공제 합계 (소득세)</td><td>월세 ' + fmt(r.rentCredit) + ' + 기부금 ' + fmt(r.donationCredit) + '</td><td class="num">' + fmt(r.total) + '</td></tr>';
+      html += row('지방소득세 포함 절세 효과', '세액공제 합계 + 지방소득세(소득세 공제액의 10%) ' + fmt(r.local), fmt(r.totalWithLocal));
+      document.getElementById('breakdownBody').innerHTML = html;
+    }
+
+    ['salary', 'rentAnnual', 'generalDonation', 'religionDonation', 'hometownDonation', 'politicalDonation'].forEach(function (id) {
+      var el = document.getElementById(id);
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    var presets = document.querySelectorAll('.preset');
+    for (var i = 0; i < presets.length; i++) {
+      presets[i].addEventListener('click', function () {
+        document.getElementById('salary').value = this.getAttribute('data-salary');
+        document.getElementById('rentAnnual').value = this.getAttribute('data-rent');
+        update();
+      });
+    }
+    update();
+  })();
+  </script>
+</body>
+</html>
