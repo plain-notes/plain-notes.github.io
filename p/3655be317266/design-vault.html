@@ -689,6 +689,11 @@
   .skill-card code { font-family: var(--mono); font-size: 0.94em; }
   .skill-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
   @media (max-width: 860px) { .skill-grid { grid-template-columns: 1fr; } }
+  /* Git · 다중 AI 협업 연동 규칙 카드 */
+  .git-rules-card code { font-family: var(--mono); font-size: 0.92em; padding: 0 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); white-space: nowrap; }
+  .callout p.git-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--ink); font-size: 0.88rem; font-weight: 600; line-height: 1.6; }
+  .git-flow-label { padding: 0 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 0.76rem; font-weight: 600; }
+  .git-flow-arrow { color: var(--muted); font-weight: 400; }
   .inspo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 16px; margin: 16px 0 8px; align-items: stretch; }
   .inspo-card {
     display: flex; flex-direction: column; gap: 8px; min-width: 0;
@@ -1410,6 +1415,30 @@
         <details class="preview-box">
           <summary>복사될 프롬프트 미리보기</summary>
           <pre id="unslopPromptPreview"></pre>
+        </details>
+      </div>
+
+      <div class="callout small unslop-card git-rules-card" id="gitRulesCard">
+        <div class="callout-head">
+          <span class="badge badge-self">자체 제작</span>
+          <span class="badge">범용 업무 표준 · 복사 프롬프트 2종</span>
+          <h3 id="gitRulesTitle">Git · 다중 AI 협업 연동 규칙</h3>
+        </div>
+        <p>여러 AI 도구와 사람이 같은 저장소에서 함께 작업할 때 지키는 범용 규칙입니다. 특정 도구나 서비스 이름에 기대지 않아 어떤 프로젝트에나 그대로 적용할 수 있습니다.</p>
+        <p class="git-flow"><span class="git-flow-label">핵심 흐름</span><span>작업 시작 전 <code>pull</code>·상태 확인</span><span class="git-flow-arrow" aria-hidden="true">→</span><span>요청/초안/자산 분리</span><span class="git-flow-arrow" aria-hidden="true">→</span><span>결과 기록 후 <code>push</code></span></p>
+        <ol class="checklist">
+          <li><b>폴더·역할 분리</b> — <code>status.md</code>(현재 상태 단일 기준) · <code>requests/</code>(작업 요청) · <code>drafts/</code>(원고·초안) · <code>assets/</code>(이미지·첨부) · <code>done/</code>(완료 기록)으로 나눠, 지금 상태를 볼 곳과 결과를 남길 곳을 한눈에 구분합니다.</li>
+          <li><b>충돌·중복 방지</b> — 작업 전 최신 <code>pull</code> 후 <code>status.md</code>와 대조하고, 내용이 다르면 임의로 다시 처리하지 말고 먼저 확인을 요청합니다. 완료된 건은 재실행·재발행하지 않도록 완료 표시(플래그)를 확인합니다.</li>
+          <li><b>버전·파일명 규칙</b> — 덮어쓰기 대신 <code>날짜-주제-v2</code>처럼 새 이름으로 분리합니다. 최종 유효 버전만 <code>INDEX</code>에 명시하고, 과거 버전은 삭제하지 않고 이력으로 남깁니다.</li>
+          <li><b>검증·승인·보안</b> — commit·push 전에 시크릿·개인정보·내부 자료가 섞이지 않았는지 확인하고 비공개 저장소를 씁니다. 외부 공개·발행·삭제·병합처럼 되돌릴 수 없는 작업은 사람의 승인을 받은 뒤 실행합니다.</li>
+        </ol>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" data-skill-copy="git-guide-line">AI 디자인 가이드 첨부용 한 줄 복사</button>
+          <button type="button" class="btn" data-skill-copy="git-standard-prompt">Git 연동 표준 프롬프트 복사</button>
+        </div>
+        <details class="preview-box">
+          <summary>복사될 문구 미리보기</summary>
+          <pre id="gitRulesPreview"></pre>
         </details>
       </div>
     </section>
@@ -4950,6 +4979,8 @@
             '- PPTX 파일을 첨부하면 원본 이미지와 내용을 유지하며 웹 슬라이드로 변환해 줘.',
             '[내 자료/주제]'
           ].join('\n'),
+          'git-guide-line': '이 이미지를 참고해 결과물의 구조·스타일·여백·검수 기준을 적용하세요.',
+          'git-standard-prompt': '작업 전 pull로 status.md·done/을 먼저 확인하고, 불일치 시 멈춘 뒤 보고하세요.',
           'impeccable': [
             '[UI 감사·다듬기 — Impeccable (pbakaus/impeccable)]',
             'pbakaus/impeccable(impeccable.style)의 방식으로 현재 화면(HTML/CSS)을 점검하고 다듬어 줘.',
@@ -4965,9 +4996,12 @@
           'unslop-check': '통합 디자인 규칙 8원칙 체크리스트',
           'theme-factory': 'Theme Factory 테마 프롬프트',
           'frontend-slides': 'Frontend Slides 프롬프트',
-          'impeccable': 'Impeccable 감사·다듬기 프롬프트'
+          'impeccable': 'Impeccable 감사·다듬기 프롬프트',
+          'git-guide-line': 'AI 디자인 가이드 첨부용 한 줄',
+          'git-standard-prompt': 'Git 연동 표준 프롬프트'
         };
         if ($('unslopPromptPreview')) $('unslopPromptPreview').textContent = SKILL_PROMPTS['unslop-prompt'];
+        if ($('gitRulesPreview')) $('gitRulesPreview').textContent = '① AI 디자인 가이드 첨부용 한 줄\n' + SKILL_PROMPTS['git-guide-line'] + '\n\n② Git 연동 표준 프롬프트\n' + SKILL_PROMPTS['git-standard-prompt'];
         document.addEventListener('click', function (e) {
           var b = e.target.closest('[data-skill-copy]');
           if (!b) return;
