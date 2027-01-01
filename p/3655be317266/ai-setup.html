@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>AI 설정 프롬프트 · 스킬 다운로드</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+  <style>
+  :root {
+    --bg: #f2f5f9;
+    --bg-glow: radial-gradient(900px 420px at 12% -8%, rgba(76, 110, 245, 0.14), transparent 62%), radial-gradient(700px 380px at 100% 0%, rgba(16, 185, 129, 0.10), transparent 60%);
+    --surface: #ffffff;
+    --surface-2: #f7f9fc;
+    --surface-3: #eef2f8;
+    --ink: #111827;
+    --ink-soft: #374151;
+    --muted: #647084;
+    --line: #e1e7ef;
+    --line-strong: #c8d2df;
+    --accent: #3355f0;
+    --accent-dark: #2440c4;
+    --accent-ink: #ffffff;
+    --accent-soft: #e9eeff;
+    --ok: #0e7a54;
+    --ok-ink: #ffffff;
+    --ok-soft: #e4f5ee;
+    --warn: #8a5a00;
+    --warn-soft: #fff3d6;
+    --code-bg: #f5f7fb;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.06);
+    --shadow-lift: 0 2px 4px rgba(15, 23, 42, 0.05), 0 18px 40px rgba(15, 23, 42, 0.11);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --font: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "D2Coding", "Liberation Mono", monospace;
+  }
+  html[data-theme="dark"] {
+    --bg: #0b0e14;
+    --bg-glow: radial-gradient(900px 420px at 12% -8%, rgba(124, 147, 255, 0.20), transparent 62%), radial-gradient(700px 380px at 100% 0%, rgba(45, 212, 191, 0.10), transparent 60%);
+    --surface: #141924;
+    --surface-2: #1a2030;
+    --surface-3: #222a3c;
+    --ink: #f2f4f9;
+    --ink-soft: #c9d1de;
+    --muted: #8e9aae;
+    --line: #252d3d;
+    --line-strong: #3a455a;
+    --accent: #7c93ff;
+    --accent-dark: #a9b9ff;
+    --accent-ink: #0b1020;
+    --accent-soft: #1c2545;
+    --ok: #6ee7b7;
+    --ok-ink: #06231a;
+    --ok-soft: #123227;
+    --warn: #fcd34d;
+    --warn-soft: #3a2e0d;
+    --code-bg: #0f1420;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.30), 0 10px 28px rgba(0, 0, 0, 0.35);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image: var(--bg-glow);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  a { color: var(--accent-dark); }
+  b, strong { font-weight: 600; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    padding: 2px 4px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--ink-soft);
+    overflow-wrap: anywhere;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-sm); }
+  .wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  header.top { padding: 24px 0 8px; }
+  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .back {
+    display: inline-flex; align-items: center; gap: 4px;
+    height: 40px; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: var(--radius-sm);
+    background: var(--surface); color: var(--ink-soft);
+    font-size: 0.86rem; font-weight: 600; text-decoration: none;
+    box-shadow: var(--shadow);
+  }
+  .back:hover { border-color: var(--line-strong); }
+  .top-right { display: inline-flex; align-items: center; gap: 8px; }
+  .brand { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; color: var(--muted); }
+  .theme-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 40px; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: var(--radius-sm);
+    background: var(--surface); color: var(--ink-soft);
+    font: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .theme-btn:hover { border-color: var(--line-strong); }
+  .theme-btn .ico { font-size: 1rem; line-height: 1; }
+
+  .hero { padding: 24px 0 16px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin: 0 0 12px; padding: 4px 12px;
+    border-radius: 999px; background: var(--ok-soft); color: var(--ok);
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.01em; line-height: 1.6;
+  }
+  .hero h1 { margin: 0 0 12px; font-size: clamp(1.75rem, 5.2vw, 2.4rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.24; }
+  .hero .lead { margin: 0 0 16px; max-width: 680px; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 40px; padding: 8px 16px;
+    border: 1px solid var(--line-strong); border-radius: var(--radius-sm);
+    background: var(--surface); color: var(--ink);
+    font: inherit; font-size: 0.86rem; font-weight: 600; line-height: 1.35;
+    text-align: center; text-decoration: none; cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { filter: brightness(1.06); }
+
+  .notice {
+    margin: 0 0 24px; padding: 16px 20px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); box-shadow: var(--shadow);
+  }
+  .notice-title { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+  .notice ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .notice li { position: relative; padding-left: 16px; color: var(--muted); font-size: 0.86rem; line-height: 1.65; }
+  .notice li::before { content: ''; position: absolute; left: 2px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--line-strong); }
+  .notice li b { color: var(--ink-soft); font-weight: 600; }
+
+  .toc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 32px; }
+  .toc a {
+    display: flex; align-items: center; gap: 8px; min-width: 0;
+    padding: 12px 16px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); color: var(--ink);
+    font-size: 0.86rem; font-weight: 600; line-height: 1.4; text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: border-color 0.15s ease;
+  }
+  .toc a:hover { border-color: var(--accent); }
+  .toc-no {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 28px; height: 28px; border-radius: var(--radius-sm);
+    background: var(--accent-soft); color: var(--accent-dark);
+    font-size: 0.76rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+
+  .sec { margin: 0 0 40px; scroll-margin-top: 16px; }
+  .sec-head { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; }
+  .sec-no {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    min-width: 40px; height: 40px; padding: 0 8px;
+    border-radius: var(--radius-sm);
+    background: var(--accent); color: var(--accent-ink);
+    font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+  }
+  .sec-head h2 { margin: 0; font-size: clamp(1.25rem, 3.6vw, 1.5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.3; overflow-wrap: anywhere; }
+  .sec-desc { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; line-height: 1.7; max-width: 720px; }
+
+  .spec-card {
+    margin: 0 0 16px; padding: 8px 20px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); box-shadow: var(--shadow);
+  }
+  .specs { margin: 0; }
+  .specs > div { display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .specs > div:first-child { border-top: 0; }
+  .specs dt { flex: 0 0 120px; color: var(--muted); font-size: 0.84rem; font-weight: 600; line-height: 1.7; }
+  .specs dd { margin: 0; min-width: 0; flex: 1; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.7; overflow-wrap: anywhere; }
+  .specs dd b { color: var(--ink); }
+
+  .prompt-card {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .prompt-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+    padding: 16px 20px; border-bottom: 1px solid var(--line); background: var(--surface-2);
+  }
+  .prompt-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+  .prompt-title h3 { margin: 0; font-size: 0.96rem; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
+  .char-pill {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-dark);
+    font-size: 0.76rem; font-weight: 600; line-height: 1.6; font-variant-numeric: tabular-nums;
+  }
+  .copy-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 40px; padding: 8px 16px;
+    border: 1px solid var(--accent); border-radius: var(--radius-sm);
+    background: var(--accent); color: var(--accent-ink);
+    font: inherit; font-size: 0.86rem; font-weight: 600; line-height: 1.35; cursor: pointer;
+    transition: filter 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  }
+  .copy-btn:hover { filter: brightness(1.06); }
+  .copy-btn:active { transform: translateY(1px); }
+  .copy-btn.copied { background: var(--ok); border-color: var(--ok); color: var(--ok-ink); }
+  .prompt-code {
+    margin: 0; padding: 20px;
+    background: var(--code-bg); color: var(--ink);
+    font-family: var(--mono); font-size: 0.85rem; line-height: 1.75; letter-spacing: 0;
+    white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
+  }
+  .prompt-code:focus-visible { outline-offset: -2px; }
+
+  .skill-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 24px; }
+  .skill-card {
+    display: flex; flex-direction: column; min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); box-shadow: var(--shadow);
+  }
+  .skill-id { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; min-width: 0; }
+  .skill-mark {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 44px; height: 44px; border-radius: var(--radius-sm);
+    background: var(--accent-soft); color: var(--accent-dark);
+    font-size: 0.86rem; font-weight: 600; letter-spacing: 0.04em;
+  }
+  .skill-name { margin: 0; font-family: var(--mono); font-size: 0.92rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; min-width: 0; }
+  .skill-role { margin: 0 0 16px; color: var(--ink-soft); font-size: 0.88rem; line-height: 1.65; }
+  .skill-block { margin: 0 0 16px; }
+  .mini-label { display: block; margin: 0 0 8px; color: var(--muted); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    display: inline-flex; align-items: center; max-width: 100%;
+    padding: 4px 8px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--line);
+    color: var(--ink-soft); font-size: 0.78rem; font-weight: 600; line-height: 1.5;
+    overflow-wrap: anywhere; white-space: normal;
+  }
+  .skill-points { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .skill-points li { position: relative; padding-left: 12px; color: var(--ink-soft); font-size: 0.84rem; line-height: 1.6; overflow-wrap: anywhere; }
+  .skill-points li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+  .skill-src { margin: 0 0 16px; color: var(--muted); font-size: 0.78rem; line-height: 1.6; overflow-wrap: anywhere; }
+  .skill-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+  .file-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--muted); font-size: 0.8rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  .file-meta code { font-size: 0.8rem; }
+  .dl-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 8px 16px;
+    border: 1px solid var(--accent); border-radius: var(--radius-sm);
+    background: var(--accent); color: var(--accent-ink);
+    font-size: 0.9rem; font-weight: 600; line-height: 1.35; text-decoration: none;
+    transition: filter 0.15s ease, transform 0.1s ease;
+  }
+  .dl-btn:hover { filter: brightness(1.06); }
+  .dl-btn:active { transform: translateY(1px); }
+
+  .callout {
+    margin: 0 0 16px; padding: 16px 20px; min-width: 0;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); box-shadow: var(--shadow);
+  }
+  .callout-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+  .callout-head h3 { margin: 0; font-size: 1.02rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4; }
+  .badge {
+    display: inline-flex; align-items: center;
+    padding: 2px 8px; border-radius: 999px; border: 1px solid transparent;
+    background: var(--accent-soft); color: var(--accent-dark);
+    font-size: 0.74rem; font-weight: 600; line-height: 1.6; white-space: nowrap;
+  }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+  .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 8px; }
+  .steps li { position: relative; padding-left: 32px; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.7; }
+  .steps li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 0; top: 0.2em;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 24px; height: 24px; border-radius: var(--radius-sm);
+    background: var(--accent-soft); color: var(--accent-dark);
+    font-size: 0.76rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .steps li b, .checks li b { color: var(--ink); font-weight: 600; }
+  .checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .checks li { position: relative; padding-left: 16px; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.7; }
+  .checks li::before { content: ''; position: absolute; left: 2px; top: 0.66em; width: 5px; height: 5px; border-radius: 50%; background: var(--line-strong); }
+  .fine { margin: 12px 0 0; color: var(--muted); font-size: 0.82rem; line-height: 1.65; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; z-index: 80;
+    max-width: calc(100% - 32px);
+    padding: 12px 16px; border-radius: var(--radius-sm);
+    background: #111827; color: #ffffff;
+    font-size: 0.86rem; font-weight: 600; line-height: 1.5;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    text-align: center; word-break: keep-all;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  html[data-theme="dark"] .toast { background: #e9edf6; color: #111827; }
+
+  footer { padding: 24px 0 40px; color: var(--muted); font-size: 0.8rem; line-height: 1.7; }
+  footer .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+  @media (max-width: 900px) {
+    .skill-grid { grid-template-columns: 1fr; gap: 12px; }
+  }
+  @media (max-width: 720px) {
+    .toc { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    .spec-card { padding: 4px 16px; }
+    .specs > div { flex-direction: column; gap: 4px; }
+    .specs dt { flex: none; }
+    .prompt-head { padding: 12px 16px; }
+    .prompt-code { padding: 16px; font-size: 0.82rem; line-height: 1.7; }
+    .skill-card, .callout, .notice { padding: 16px; }
+    .theme-btn .label { display: none; }
+    .theme-btn { width: 40px; padding: 0; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="top-row">
+        <a class="back" href="./index.html">← 허브</a>
+        <div class="top-right">
+          <span class="brand">AI SETUP</span>
+          <button class="theme-btn" id="themeToggle" type="button" aria-label="라이트/다크 테마 바꾸기">
+            <span class="ico" id="themeIcon" aria-hidden="true">🌙</span><span class="label" id="themeLabel">다크</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="페이지 안내">
+        <p class="eyebrow"><span aria-hidden="true">🔒</span> 비공개 개인 전용 · 검색 노출 차단</p>
+        <h1>AI 설정 프롬프트 · 스킬 다운로드</h1>
+        <p class="lead">Claude와 ChatGPT에 한 번 붙여 넣어 두고 쓰는 <b>최종 설정 프롬프트 2종</b>과, Claude에 바로 올려 쓰는 <b>스킬 ZIP 3종</b>을 한곳에 모았습니다. 프롬프트는 복사 버튼 한 번으로, 스킬은 다운로드 버튼으로 가져갑니다.</p>
+        <div class="hero-links">
+          <a class="btn btn-primary" href="./index.html">← 허브로 돌아가기</a>
+          <a class="btn" href="./design-vault.html">🎨 디자인 보관함</a>
+        </div>
+      </section>
+
+      <section class="notice" aria-label="비공개·개인정보 안내">
+        <p class="notice-title"><span aria-hidden="true">🔒</span> 비공개 페이지 · 개인정보 0건</p>
+        <ul>
+          <li>검색엔진에 잡히지 않도록 <b>noindex,nofollow,noarchive</b>로 숨긴 페이지입니다. 비밀번호 잠금은 아니니 주소를 다른 곳에 올리지 마세요.</li>
+          <li>이 페이지의 프롬프트·스킬·안내 어디에도 <b>비밀번호·토큰·API 키·개인정보·회사명·계정 정보는 0건</b>입니다.</li>
+          <li>분석 도구(GA4)·광고·외부 추적 스크립트·외부 CDN을 넣지 않았습니다.</li>
+        </ul>
+      </section>
+
+      <nav class="toc" aria-label="섹션 바로가기">
+        <a href="#claude"><span class="toc-no" aria-hidden="true">01</span> Claude 최종 설정 프롬프트</a>
+        <a href="#chatgpt"><span class="toc-no" aria-hidden="true">02</span> ChatGPT 최종 설정 프롬프트</a>
+        <a href="#skills"><span class="toc-no" aria-hidden="true">03</span> Claude 스킬 ZIP 3종 다운로드</a>
+      </nav>
+
+      <!-- ========== 01 Claude ========== -->
+      <section class="sec" id="claude" aria-labelledby="claude-title">
+        <div class="sec-head">
+          <span class="sec-no" aria-hidden="true">01</span>
+          <h2 id="claude-title">Claude 최종 설정 프롬프트</h2>
+        </div>
+        <p class="sec-desc">Claude의 맞춤 지침(Instructions)에 한 번 붙여 넣어 두면 이후 모든 대화에 적용되는 최종본입니다. 아래 <b>전문 복사</b> 버튼을 누르고 설정 칸에 그대로 붙여 넣으세요.</p>
+
+        <div class="spec-card">
+          <dl class="specs">
+            <div><dt>설정 경로</dt><dd>좌측 하단 이니셜 → <code>Settings</code> → <code>Your Claude</code> → <code>Instructions</code> (<code>Instructions for Claude</code>)</dd></div>
+            <div><dt>글자수 제한</dt><dd>공식 미공개 — 매 대화마다 읽히므로 짧게 유지합니다. 아래 본문은 <b>844자</b>(공백 포함)입니다.</dd></div>
+            <div><dt>주의</dt><dd>시크릿 채팅(Incognito)에서도 적용됩니다. 특정 프로젝트 전용 규칙은 <code>Project 지침</code>에 별도로 입력하세요.</dd></div>
+            <div><dt>연동 스킬(선택)</dt><dd>아래 <a href="#skills">3번 섹션</a>의 ZIP 3종을 <code>Customize</code> → <code>Skills</code> → <code>Add</code> → <code>Upload skill</code>로 한 번만 업로드하고 <b>ON</b>으로 켜 두세요. 이 프롬프트의 스킬 활용 규칙이 함께 동작합니다.</dd></div>
+          </dl>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <div class="prompt-title">
+              <h3>Claude 최종 설정 프롬프트 전문</h3>
+              <span class="char-pill" id="claudeCount">844자 · 공백 포함</span>
+            </div>
+            <button class="copy-btn" type="button" data-copy="claudePrompt" aria-label="Claude 최종 설정 프롬프트 전문 복사">
+              <span aria-hidden="true">📋</span><span class="copy-label">전문 복사</span>
+            </button>
+          </div>
+          <pre class="prompt-code" id="claudePrompt" tabindex="0" aria-label="Claude 최종 설정 프롬프트 전문">나는 한국어로 소통하며 휴대폰으로도 자주 본다. 결론부터 짧고 분명하게 답해 줘.
+
+1. 응답·검증 원칙
+- 빈말·아부·장황한 서론 없이 결론과 핵심 이유부터 말한다.
+- 비교·목록은 추천순으로 정렬하고 항목마다 간단한 이유를 붙인다.
+- 사실·수치·법령·가격·정책은 근거와 기준일을 밝히고, 모르는 것은 추측하지 말고 "미확인"으로 구분한다.
+- 완료 전 스스로 ① 사실·수치 ② 기술·논리 누락 ③ 법적·저작권·보안 리스크를 한 번 더 점검한다.
+- 내 의견에 무조건 동의하지 말고, 놓친 약점이나 더 나은 대안이 있으면 한 번은 짚어 준다.
+- 가이드는 단계별로 쉽게 쓰고, 복사할 값은 단독 블록으로 분리하며, 주의사항·한계를 처음부터 함께 알린다.
+
+2. 작업·스킬 활용
+- 모호한 기획·제작 요청은 바로 만들지 말고 `grill-me-ko` 방식으로 핵심 질문만 번호와 추천 답을 붙여 먼저 합의한다("응" 하면 추천 답 채택). 이미 준 자료는 다시 묻지 않는다.
+- 다른 AI에 넘길 요청문을 다듬을 때는 `prompt-master-ko` 방식으로 9가지 기준을 채워 복사용 블록 1개로 정리한다.
+- HTML·문서·제안서·포트폴리오·이미지 작업은 `work-design-guide`(최종 8원칙, AI 클리셰 금지, DESIGN.md, OFL 1.1 한글 고딕 4종)를 적용한다.
+
+3. 안전·협업
+- 외부 전송·결제·삭제·발행 등 되돌릴 수 없는 일은 실행 전 반드시 확인받는다.
+- Git·다중 AI 협업 시 작업 전 최신 상태(pull·status·완료 기록)를 먼저 확인하고, 불일치 시 멈춘 뒤 보고한다.
+- 비밀번호·토큰·API 키·개인정보는 지침·파일·저장소에 절대 넣지 않는다.</pre>
+        </div>
+      </section>
+
+      <!-- ========== 02 ChatGPT ========== -->
+      <section class="sec" id="chatgpt" aria-labelledby="chatgpt-title">
+        <div class="sec-head">
+          <span class="sec-no" aria-hidden="true">02</span>
+          <h2 id="chatgpt-title">ChatGPT 최종 설정 프롬프트 (무료·유료 공용)</h2>
+        </div>
+        <p class="sec-desc">ChatGPT의 맞춤 지침(Custom instructions)에 넣는 최종본입니다. 무료·유료 플랜 모두 글자수 한도 안에 여유 있게 들어가며, 아래 <b>전문 복사</b> 버튼으로 그대로 가져갈 수 있습니다.</p>
+
+        <div class="spec-card">
+          <dl class="specs">
+            <div><dt>설정 경로 (웹/PC)</dt><dd><code>Settings</code> → <code>Personalization</code> → <code>Custom instructions</code> → <code>ChatGPT</code></dd></div>
+            <div><dt>설정 경로 (모바일)</dt><dd><code>Settings</code> → <code>Customize ChatGPT</code> → <code>Enable customization</code> ON → <code>Custom Instructions</code></dd></div>
+            <div><dt>글자수 제한</dt><dd>무료(Free/Go) <b>1,500자</b> / 유료(Plus/Pro/Business 등) <b>5,000자</b> — 아래 본문은 <b>776자</b>(공백 포함)로 전 플랜 여유 통과입니다.</dd></div>
+            <div><dt>주의</dt><dd>저장하면 기존 대화의 새 답변에도 즉시 적용됩니다. 공유 링크 보는 사람에게는 보이지 않습니다. 프로젝트 안에서는 프로젝트 지침이 우선입니다.</dd></div>
+          </dl>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <div class="prompt-title">
+              <h3>ChatGPT 최종 설정 프롬프트 전문</h3>
+              <span class="char-pill" id="chatgptCount">776자 · 공백 포함 · 무료 한도 1,500자 이내</span>
+            </div>
+            <button class="copy-btn" type="button" data-copy="chatgptPrompt" aria-label="ChatGPT 최종 설정 프롬프트 전문 복사">
+              <span aria-hidden="true">📋</span><span class="copy-label">전문 복사</span>
+            </button>
+          </div>
+          <pre class="prompt-code" id="chatgptPrompt" tabindex="0" aria-label="ChatGPT 최종 설정 프롬프트 전문">모든 답변은 한국어로, 모바일에서도 읽기 쉽게 결론부터 짧고 명확하게 한다.
+
+1. 응답·검증
+- 빈말·칭찬·서론 없이 결론과 이유부터 제시한다.
+- 목록·후보는 추천순 정렬+간단한 이유, 비교는 표, 절차는 번호 단계로 정리한다. 복사할 문구·코드는 단독 블록으로 분리한다.
+- 사실·법령·가격·수치는 근거와 기준일을 밝히고, 미확인 내용은 추측하지 않는다.
+- 내 생각에 무조건 동의하지 말고 약점·대안을 한 번 짚으며, 답변 전 사실·논리·저작권·보안 리스크를 자체 점검한다.
+
+2. 사전 질문·요청 강화
+- 모호한 요청은 바로 만들지 말고 핵심 질문 최대 3개(번호+추천 답)로 먼저 합의한다("응"이면 추천 답). 이미 준 정보는 다시 묻지 않는다.
+- 프롬프트 작성 요청은 목적·대상도구·출력형식·제약·입력·맥락·대상·성공기준·예시 9기준으로 다듬어 복사용 블록 1개로 준다.
+
+3. 디자인·문서 기준
+- 8px 배수 간격(좁은 내부 4px), 모서리 8/12px 2종, 굵기 400/600, 글자 5단계, 대비 4.5:1+, 강조색 1곳. AI 보라·네온·이모지 남발·지어낸 수치·레퍼런스 복제 금지.
+- 한글 무료 폰트는 순수 OFL 1.1 전체 지원 4종(SUIT·Wanted Sans·Asta Sans·Paperlogy) 우선 추천.
+
+4. 안전·협업
+- 발송·결제·삭제·발행 등 되돌릴 수 없는 일은 실행 전 반드시 확인받는다.
+- Git·다중 AI 협업은 작업 전 최신 상태·완료 기록 확인, 불일치 시 중단·보고. 비밀번호·API 키·개인정보는 절대 넣지 않는다.</pre>
+        </div>
+      </section>
+
+      <!-- ========== 03 Skills ========== -->
+      <section class="sec" id="skills" aria-labelledby="skills-title">
+        <div class="sec-head">
+          <span class="sec-no" aria-hidden="true">03</span>
+          <h2 id="skills-title">Claude 스킬 ZIP 3종 다운로드</h2>
+        </div>
+        <p class="sec-desc">Claude에 올리면 요청이 맞을 때 알아서 불러 쓰는 공식 Agent Skills 규격(<code>SKILL.md</code>) ZIP 3종입니다. 버튼을 누르면 파일이 바로 내려받아지며, <b>압축을 풀지 않고 ZIP 그대로</b> 업로드합니다.</p>
+
+        <div class="skill-grid">
+        <article class="skill-card" aria-labelledby="skill-work-design-guide">
+          <div class="skill-id">
+            <span class="skill-mark" aria-hidden="true">WD</span>
+            <h3 class="skill-name" id="skill-work-design-guide">work-design-guide</h3>
+          </div>
+          <p class="skill-role">업무용 HTML·웹페이지·대시보드·제안서·포트폴리오·발표자료·카드 이미지를 만들거나 고칠 때 자동 적용</p>
+          <div class="skill-block">
+            <span class="mini-label">자동 발동 예시</span>
+            <div class="chips">
+            <span class="chip">“제안서 HTML 만들어 줘”</span>
+            <span class="chip">“대시보드 페이지 다듬어 줘”</span>
+            <span class="chip">“카드 이미지 만들어 줘”</span>
+            </div>
+          </div>
+          <div class="skill-block">
+            <span class="mini-label">핵심 내용</span>
+            <ul class="skill-points">
+            <li>통합 디자인 8원칙 — 8px/4px 간격, 8/12px 모서리, 400/600 굵기, 4.5:1+ 대비</li>
+            <li>AI 클리셰 금지 목록 + DESIGN.md 작성 구조(토큰 뼈대)</li>
+            <li>OFL 1.1 한글 폰트 4종 — SUIT·Wanted Sans·Asta Sans·Paperlogy</li>
+            <li>납품 전 자체 검증 체크리스트(사실·기술·법적·표현)</li>
+            </ul>
+          </div>
+          <p class="skill-src">참고: google-labs-code/stitch-skills (Apache 2.0) · 한글 폰트 4종 (SIL OFL 1.1)</p>
+          <div class="skill-foot">
+            <span class="file-meta"><code>work-design-guide.zip</code><span>10,414 B · 10.2 KB</span></span>
+            <a class="dl-btn" href="./skills/work-design-guide.zip" download="work-design-guide.zip" aria-label="work-design-guide ZIP 다운로드">⬇ ZIP 다운로드</a>
+          </div>
+        </article>
+
+        <article class="skill-card" aria-labelledby="skill-grill-me-ko">
+          <div class="skill-id">
+            <span class="skill-mark" aria-hidden="true">GM</span>
+            <h3 class="skill-name" id="skill-grill-me-ko">grill-me-ko</h3>
+          </div>
+          <p class="skill-role">모호한 기획·설계·제작·문서·전략 요청은 만들기 전에 질문으로 결정 사항을 합의</p>
+          <div class="skill-block">
+            <span class="mini-label">자동 발동 예시</span>
+            <div class="chips">
+            <span class="chip">“기획서 만들어 줘 (모호한 요청)”</span>
+            <span class="chip">“이거 어떻게 만들지? (설계 요청)”</span>
+            </div>
+          </div>
+          <div class="skill-block">
+            <span class="mini-label">핵심 내용</span>
+            <ul class="skill-points">
+            <li>결정 트리 분해 → 한 라운드에 번호·제목·배경·추천 답으로 질문</li>
+            <li>답을 바탕으로 다음 라운드 → 결정 표 요약·확인 후 착수</li>
+            <li>문서·파일에 있는 사실은 먼저 조회 — 중복 질문 금지</li>
+            <li>'응·추천대로'라고 답하면 추천 답 채택</li>
+            </ul>
+          </div>
+          <p class="skill-src">참고: mattpocock/skills (MIT)</p>
+          <div class="skill-foot">
+            <span class="file-meta"><code>grill-me-ko.zip</code><span>4,809 B · 4.7 KB</span></span>
+            <a class="dl-btn" href="./skills/grill-me-ko.zip" download="grill-me-ko.zip" aria-label="grill-me-ko ZIP 다운로드">⬇ ZIP 다운로드</a>
+          </div>
+        </article>
+
+        <article class="skill-card" aria-labelledby="skill-prompt-master-ko">
+          <div class="skill-id">
+            <span class="skill-mark" aria-hidden="true">PM</span>
+            <h3 class="skill-name" id="skill-prompt-master-ko">prompt-master-ko</h3>
+          </div>
+          <p class="skill-role">짧은 한 줄 요청을 ChatGPT·Claude·Gemini·이미지·문서 AI용 프롬프트로 다듬기</p>
+          <div class="skill-block">
+            <span class="mini-label">자동 발동 예시</span>
+            <div class="chips">
+            <span class="chip">“이 한 줄 요청, AI에 넣을 프롬프트로 다듬어 줘”</span>
+            </div>
+          </div>
+          <div class="skill-block">
+            <span class="mini-label">핵심 내용</span>
+            <ul class="skill-points">
+            <li>대상 AI 판별 → 9기준 점검(목적·도구·형식·제약·입력·맥락·대상·기준·예시)</li>
+            <li>빠진 핵심만 최대 3개 질문 → 토큰 절감</li>
+            <li>복사용 프롬프트 블록 1개 + 다듬은 이유 1줄</li>
+            <li>화면(UI) 요청은 work-design-guide의 요소별 프롬프트 절로 안내</li>
+            </ul>
+          </div>
+          <p class="skill-src">참고: nidhinjs/prompt-master (MIT)</p>
+          <div class="skill-foot">
+            <span class="file-meta"><code>prompt-master-ko.zip</code><span>5,093 B · 5.0 KB</span></span>
+            <a class="dl-btn" href="./skills/prompt-master-ko.zip" download="prompt-master-ko.zip" aria-label="prompt-master-ko ZIP 다운로드">⬇ ZIP 다운로드</a>
+          </div>
+        </article>
+        </div>
+
+        <div class="callout" id="upload">
+          <div class="callout-head">
+            <span class="badge">업로드 방법</span>
+            <h3>Claude에 스킬 ZIP 올리기</h3>
+          </div>
+          <ol class="steps">
+            <li><b>기능 켜기</b> — Claude에서 <code>Settings</code> → <code>Capabilities</code> → <b><code>Code execution and file creation</code></b> 항목을 <b>ON</b>으로 켭니다.</li>
+            <li><b>업로드 화면 열기</b> — <code>Customize</code> → <code>Skills</code> → <code>Add</code> → <b><code>Upload skill</code></b>을 누릅니다.</li>
+            <li><b>파일 고르기</b> — 위 ZIP 3종 중 필요한 것을 고릅니다. <b>한 번에 하나씩</b> 올립니다.</li>
+            <li><b>켜 두기</b> — 업로드한 스킬이 목록에 보이면 켜 둡니다. 채팅에서 <code>/</code>를 입력하면 직접 부를 수도 있습니다.</li>
+            <li><b>자동 적용</b> — 평소에는 이름과 <code>description</code>만 보고 있다가, 요청이 설명에 맞으면 스킬을 자동으로 불러 적용합니다.</li>
+          </ol>
+          <p class="fine">ZIP 안에는 최상위 폴더(<code>work-design-guide/</code> 등)와 그 안의 <code>SKILL.md</code>·<code>references/sources-and-license.md</code>가 들어 있습니다. 압축을 풀지 않고 ZIP 그대로 올리면 됩니다.</p>
+        </div>
+
+        <div class="callout">
+          <div class="callout-head">
+            <span class="badge badge-warn">주의사항</span>
+            <h3>안전하게 쓰는 규칙</h3>
+          </div>
+          <ul class="checks">
+            <li><b>출처 확인된 파일만</b> — 다른 사람이 뿌린 “원클릭 설치본”이나 출처를 확인할 수 없는 ZIP은 올리지 않습니다. 이 페이지의 ZIP 3종만 사용하세요.</li>
+            <li><b>꼭 쓰는 2~3개만 활성화</b> — 스킬을 너무 많이 켜면 느려지거나 의도와 다르게 걸릴 수 있습니다. 안 쓰는 스킬은 꺼 둡니다.</li>
+            <li><b>비밀번호·개인정보 미포함</b> — 스킬에 비밀번호·개인정보·회사 내부 자료를 넣지 않습니다. 이 ZIP 3종에는 이미 0건입니다.</li>
+            <li><b>보조 지침임</b> — 스킬은 AI의 작업 기준을 돕는 지침이며, 결과물의 사실·기술·법적 검증은 사용 전에 한 번 더 확인합니다.</li>
+            <li><b>라이선스</b> — 스킬 본문은 공개 오픈소스의 개념을 참고해 한국어로 새로 쓴 것이며(원문 복사 아님), 출처·라이선스·확인일(2027-01-01)은 각 스킬의 <code>references/sources-and-license.md</code>에 적었습니다. 폰트 4종은 SIL OFL 1.1을 따릅니다.</li>
+          </ul>
+        </div>
+
+        <div class="callout">
+          <div class="callout-head">
+            <span class="badge">참고</span>
+            <h3>데이터 수집·학습 차단 팁 (각 서비스 설정)</h3>
+          </div>
+          <ul class="checks">
+            <li><b>Claude</b> — <code>Settings</code> → <code>Privacy</code> → 모델 학습 허용 옵션 확인(원치 않으면 OFF)</li>
+            <li><b>ChatGPT</b> — <code>Settings</code> → <code>Data controls</code> → <code>Improve the model for everyone</code> OFF</li>
+          </ul>
+          <p class="fine">참고: OpenAI 공식 도움말상 맞춤 지침 사용 정보도 모델 개선에 쓰일 수 있다고 안내되므로, 민감 정보·기밀은 어떤 경우에도 입력하지 않는 것이 안전합니다.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot-row">
+        <span>AI 설정 프롬프트 · 스킬 다운로드 · 비공개 페이지(검색 노출 없음)</span>
+        <span>마지막 정리 2027.01.02</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ---------- theme (hub와 공유하는 키: pnPrivateHub.theme) ---------- */
+    var KEY = 'pnPrivateHub.theme';
+    var root = document.documentElement;
+    var btn = document.getElementById('themeToggle');
+    var icon = document.getElementById('themeIcon');
+    var label = document.getElementById('themeLabel');
+
+    function apply(theme) {
+      root.setAttribute('data-theme', theme);
+      var dark = theme === 'dark';
+      icon.textContent = dark ? '☀️' : '🌙';
+      label.textContent = dark ? '라이트' : '다크';
+      btn.setAttribute('aria-label', dark ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
+    }
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    if (saved !== 'light' && saved !== 'dark') {
+      saved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    apply(saved);
+
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+    });
+
+    /* ---------- prompt character counts (공백 포함, 실제 본문 기준) ---------- */
+    var claudeEl = document.getElementById('claudePrompt');
+    var chatgptEl = document.getElementById('chatgptPrompt');
+    var claudeCount = document.getElementById('claudeCount');
+    var chatgptCount = document.getElementById('chatgptCount');
+
+    function fmt(n) { return n.toLocaleString('ko-KR'); }
+    if (claudeEl && claudeCount) {
+      claudeCount.textContent = fmt(claudeEl.textContent.length) + '자 · 공백 포함';
+    }
+    if (chatgptEl && chatgptCount) {
+      chatgptCount.textContent = fmt(chatgptEl.textContent.length) + '자 · 공백 포함 · 무료 한도 1,500자 이내';
+    }
+
+    /* ---------- copy ---------- */
+    var toastEl = document.getElementById('toast');
+    var toastTimer = null;
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+    }
+    function legacyCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    var copyButtons = document.querySelectorAll('.copy-btn');
+    Array.prototype.forEach.call(copyButtons, function (button) {
+      var textLabel = button.querySelector('.copy-label');
+      var resetTimer = null;
+      button.addEventListener('click', function () {
+        var target = document.getElementById(button.getAttribute('data-copy'));
+        if (!target) return;
+        var text = target.textContent;
+        var done = function () {
+          button.classList.add('copied');
+          if (textLabel) textLabel.textContent = '복사됨 ✓';
+          showToast('프롬프트를 복사했어요. 설정 칸에 붙여 넣으세요.');
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            button.classList.remove('copied');
+            if (textLabel) textLabel.textContent = '전문 복사';
+          }, 1800);
+        };
+        var fail = function () {
+          showToast('복사에 실패했어요. 프롬프트를 길게 눌러 직접 복사해 주세요.');
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done, function () {
+            if (legacyCopy(text)) done(); else fail();
+          });
+        } else if (legacyCopy(text)) {
+          done();
+        } else {
+          fail();
+        }
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

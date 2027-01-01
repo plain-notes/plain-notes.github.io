@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
-  <title>개인용 도구 허브</title>
+  <title>미노출 웹 인덱스 · 개인용 도구 허브</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%92%3C/text%3E%3C/svg%3E">
   <style>
   :root {
@@ -29,6 +29,7 @@
     --radius: 12px;
     --radius-sm: 8px;
     --font: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "D2Coding", "Liberation Mono", monospace;
   }
   html[data-theme="dark"] {
     --bg: #0b0e14;
@@ -87,7 +88,7 @@
   .theme-btn:active { transform: translateY(1px); }
   .theme-btn .ico { font-size: 1rem; line-height: 1; }
 
-  .hero { padding: 28px 0 24px; }
+  .hero { padding: 28px 0 20px; }
   .hero .eyebrow {
     display: inline-flex; align-items: center; gap: 8px;
     margin: 0 0 12px; padding: 4px 12px;
@@ -95,56 +96,82 @@
     font-size: 0.78rem; font-weight: 600; letter-spacing: 0.01em;
   }
   .hero h1 { margin: 0 0 12px; font-size: clamp(1.75rem, 5.2vw, 2.6rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.22; }
-  .hero p.lead { margin: 0; max-width: 620px; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+  .hero p.lead { margin: 0; max-width: 640px; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+  .hero p.lead b { color: var(--ink-soft); }
 
-  .section-label { display: flex; align-items: center; gap: 8px; margin: 8px 0 12px; font-size: 0.82rem; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; }
-  .section-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; gap: 12px; } }
-
-  .card {
-    position: relative;
-    display: flex; flex-direction: column;
-    min-width: 0;
-    padding: 24px 20px 20px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-    box-shadow: var(--shadow);
-    text-decoration: none;
-    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-  }
-  a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--accent); }
-  a.card:hover .go { gap: 8px; color: var(--accent-dark); }
-  .card .icon {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 52px; height: 52px; margin-bottom: 16px;
-    border-radius: var(--radius); background: var(--surface-2);
-    border: 1px solid var(--line);
-    font-size: 1.7rem; line-height: 1;
-  }
-  .card h2 { margin: 0 0 8px; font-size: 1.16rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.35; color: var(--ink); }
-  .card p { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+  .summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
   .chip {
     display: inline-flex; align-items: center; gap: 4px;
     padding: 4px 8px; border-radius: 999px;
     background: var(--surface-2); border: 1px solid var(--line);
     color: var(--ink-soft); font-size: 0.76rem; font-weight: 600; line-height: 1.5;
   }
-  .card .go {
-    margin-top: auto; display: inline-flex; align-items: center; gap: 4px;
-    color: var(--ink-soft); font-size: 0.88rem; font-weight: 600;
+
+  .section-label { display: flex; align-items: center; gap: 8px; margin: 8px 0 12px; font-size: 0.82rem; font-weight: 600; color: var(--muted); letter-spacing: 0.04em; }
+  .section-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .index-list { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 12px; }
+  .index-row {
+    display: grid;
+    grid-template-columns: 32px 48px minmax(0, 1fr) auto;
+    grid-template-areas: "no ico main go";
+    align-items: start;
+    gap: 16px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  a.index-row:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--accent); }
+  a.index-row:hover .index-go { color: var(--accent-dark); gap: 8px; }
+  .index-no {
+    grid-area: no;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: var(--radius-sm);
+    background: var(--accent-soft); color: var(--accent-dark);
+    font-size: 0.78rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .index-ico {
+    grid-area: ico;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: var(--radius-sm);
+    background: var(--surface-2); border: 1px solid var(--line);
+    font-size: 1.5rem; line-height: 1;
+  }
+  .index-main { grid-area: main; min-width: 0; }
+  .index-main h2 { margin: 0 0 4px; font-size: 1.1rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
+  .index-main p { margin: 0 0 8px; color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+  .index-main p b { color: var(--ink-soft); font-weight: 600; }
+  .index-main .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+  .index-path {
+    display: inline-block; max-width: 100%;
+    padding: 2px 8px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface-2); color: var(--ink-soft);
+    font-family: var(--mono); font-size: 0.78rem; line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .index-go {
+    grid-area: go; align-self: center;
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--ink-soft); font-size: 0.86rem; font-weight: 600; white-space: nowrap;
     transition: gap 0.16s ease, color 0.16s ease;
   }
-  .card .arrow { font-size: 1rem; line-height: 1; }
-
-  .card.soon { border-style: dashed; border-color: var(--line-strong); background: transparent; box-shadow: none; }
-  .card.soon .icon { background: transparent; border-style: dashed; }
-  .card.soon h2 { color: var(--ink-soft); }
-  .card.soon .note { margin-top: auto; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+  .index-go .arrow { font-size: 1rem; line-height: 1; }
+  .now-badge {
+    grid-area: go; align-self: center;
+    display: inline-flex; align-items: center;
+    padding: 4px 12px; border-radius: 999px;
+    background: var(--ok-soft); color: var(--ok);
+    font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+  }
+  .index-item.is-current .index-row { border-style: dashed; border-color: var(--line-strong); background: transparent; box-shadow: none; }
+  .index-item.is-current .index-ico { background: transparent; border-style: dashed; }
+  .index-item.is-current .index-main h2 { color: var(--ink-soft); }
 
   .info {
     margin: 28px 0 0; padding: 16px 20px;
@@ -156,16 +183,26 @@
   .info li { position: relative; padding-left: 16px; color: var(--muted); font-size: 0.86rem; line-height: 1.6; }
   .info li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--line-strong); }
   .info li b { color: var(--ink-soft); font-weight: 600; }
+  .info code { font-family: var(--mono); font-size: 0.82em; padding: 1px 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); overflow-wrap: anywhere; }
 
   footer { padding: 24px 0 36px; color: var(--muted); font-size: 0.8rem; line-height: 1.7; }
   footer .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 
+  @media (max-width: 720px) {
+    .index-row {
+      grid-template-columns: 32px 48px minmax(0, 1fr);
+      grid-template-areas: "no ico main" "go go go";
+      gap: 12px 12px;
+    }
+    .index-go, .now-badge { justify-self: start; }
+    .index-row { padding: 16px; }
+  }
   @media (max-width: 420px) {
     .wrap { padding: 0 16px; }
-    .card { padding: 20px 16px 16px; }
-    .hero { padding: 20px 0 20px; }
+    .hero { padding: 20px 0 16px; }
     .theme-btn .label { display: none; }
     .theme-btn { width: 40px; padding: 0; justify-content: center; }
+    .index-ico { width: 44px; height: 44px; font-size: 1.35rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -176,7 +213,7 @@
   <div class="wrap">
     <header class="top">
       <div class="top-row">
-        <span class="brand"><span class="lock" aria-hidden="true">🔒</span>Private Hub</span>
+        <span class="brand"><span class="lock" aria-hidden="true">🔒</span>Private Index</span>
         <button class="theme-btn" id="themeToggle" type="button" aria-label="라이트/다크 테마 바꾸기">
           <span class="ico" id="themeIcon" aria-hidden="true">🌙</span><span class="label" id="themeLabel">다크</span>
         </button>
@@ -185,65 +222,126 @@
 
     <main>
       <section class="hero">
-        <p class="eyebrow">검색 노출 차단 · 개인용 비공개 페이지</p>
-        <h1>개인용 도구 허브</h1>
-        <p class="lead">자주 쓰는 개인 도구와 디자인 레퍼런스를 한곳에 모아 둔 페이지입니다. 아래 카드를 눌러 바로 열 수 있습니다.</p>
+        <p class="eyebrow">검색 노출 차단 · 개인용 비공개 인덱스</p>
+        <h1>미노출 웹 인덱스</h1>
+        <p class="lead">검색엔진에 잡히지 않는 개인용 페이지 <b>5개</b>를 한곳에 정리한 인덱스입니다. 아래 목록에서 바로 열면 되고, 주소를 아는 사람만 여는 목록 없는 페이지입니다.</p>
       </section>
 
-      <div class="section-label">도구</div>
-      <div class="grid">
-        <a class="card" href="../f622f405b5c5/">
-          <span class="icon" aria-hidden="true">🍩</span>
-          <h2>도넛 파일 변환기</h2>
-          <p>PC에서는 드래그, 모바일에서는 탭 한 번으로 파일을 변환합니다. 파일은 기기 밖으로 나가지 않고 브라우저 안에서만 처리됩니다.</p>
-          <div class="chips">
-            <span class="chip">파일 변환</span>
-            <span class="chip">100% 브라우저 처리</span>
-          </div>
-          <span class="go">열기 <span class="arrow" aria-hidden="true">→</span></span>
-        </a>
-
-        <a class="card" href="./design-vault.html">
-          <span class="icon" aria-hidden="true">🎨</span>
-          <h2>디자인 레퍼런스 보관함</h2>
-          <p>눈으로 보고 고르는 <b>템플릿 15종</b>에 <b>컬러·무드 31종</b>(60·30·10 멀티 컬러)을 실시간으로 입혀 보고, AI 프롬프트·HTML 뼈대로 복사하거나 내 보관함에 저장합니다. 공개 레퍼런스와 대시보드 프롬프트도 함께.</p>
-          <div class="chips">
-            <span class="chip">템플릿 15종</span>
-            <span class="chip">무드 31종 실시간 적용</span>
-            <span class="chip">프롬프트·HTML 복사</span>
-            <span class="chip">내 보관함</span>
-          </div>
-          <span class="go">열기 <span class="arrow" aria-hidden="true">→</span></span>
-        </a>
-
-        <a class="card" href="../11852e92878b/">
-          <span class="icon" aria-hidden="true">📊</span>
-          <h2>딸깍 엑셀 대시보드</h2>
-          <p>엑셀·CSV를 올리면 누르면 움직이는 보고용 대시보드가 됩니다. 원본 합계 대조 검증·KPI 카드·차트 교차 필터·보고용 인쇄까지 한 화면에서 처리합니다.</p>
-          <div class="chips">
-            <span class="chip">엑셀·CSV 대시보드</span>
-            <span class="chip">100% 브라우저 처리</span>
-            <span class="chip">보고용 인쇄</span>
-          </div>
-          <span class="go">열기 <span class="arrow" aria-hidden="true">→</span></span>
-        </a>
+      <div class="summary" aria-label="한눈에 보기">
+        <span class="chip">비공개 페이지 5개</span>
+        <span class="chip">모두 noindex,nofollow,noarchive</span>
+        <span class="chip">추적·광고 스크립트 0</span>
+        <span class="chip">외부 CDN 0</span>
       </div>
 
+      <div class="section-label">미노출 페이지 전체 · 5개</div>
+      <ol class="index-list">
+        <li class="index-item">
+          <a class="index-row" href="./ai-setup.html">
+            <span class="index-no" aria-hidden="true">01</span>
+            <span class="index-ico" aria-hidden="true">🤖</span>
+            <div class="index-main">
+              <h2>AI 설정 프롬프트 · 스킬 다운로드</h2>
+              <p>Claude·ChatGPT에 붙여 넣는 <b>최종 설정 프롬프트 2종</b>을 원클릭으로 복사하고, Claude에 올릴 <b>스킬 ZIP 3종</b>을 내려받습니다. 업로드 경로와 주의사항 포함, 개인정보 0건.</p>
+              <div class="chips">
+                <span class="chip">프롬프트 복사 2종</span>
+                <span class="chip">스킬 ZIP 3종</span>
+                <span class="chip">업로드 경로 안내</span>
+              </div>
+              <span class="index-path">p/3655be317266/ai-setup.html</span>
+            </div>
+            <span class="index-go">열기 <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+
+        <li class="index-item">
+          <a class="index-row" href="./design-vault.html">
+            <span class="index-no" aria-hidden="true">02</span>
+            <span class="index-ico" aria-hidden="true">🎨</span>
+            <div class="index-main">
+              <h2>디자인 레퍼런스 보관함</h2>
+              <p>눈으로 보고 고르는 <b>템플릿 15종</b>에 <b>컬러·무드 31종</b>(60·30·10 멀티 컬러)을 실시간으로 입혀 보고, AI 프롬프트·HTML 뼈대로 복사하거나 내 보관함에 저장합니다. 공개 레퍼런스와 대시보드 프롬프트도 함께.</p>
+              <div class="chips">
+                <span class="chip">템플릿 15종</span>
+                <span class="chip">무드 31종 실시간 적용</span>
+                <span class="chip">프롬프트·HTML 복사</span>
+                <span class="chip">내 보관함</span>
+              </div>
+              <span class="index-path">p/3655be317266/design-vault.html</span>
+            </div>
+            <span class="index-go">열기 <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+
+        <li class="index-item">
+          <a class="index-row" href="../f622f405b5c5/">
+            <span class="index-no" aria-hidden="true">03</span>
+            <span class="index-ico" aria-hidden="true">🍩</span>
+            <div class="index-main">
+              <h2>도넛 파일 변환기</h2>
+              <p>PC에서는 드래그, 모바일에서는 탭 한 번으로 파일을 변환합니다. PDF 병합·분할, 이미지 변환, ZIP 묶기 등을 파일이 기기 밖으로 나가지 않고 브라우저 안에서만 처리합니다.</p>
+              <div class="chips">
+                <span class="chip">파일 변환</span>
+                <span class="chip">100% 브라우저 처리</span>
+              </div>
+              <span class="index-path">p/f622f405b5c5/</span>
+            </div>
+            <span class="index-go">열기 <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+
+        <li class="index-item">
+          <a class="index-row" href="../11852e92878b/">
+            <span class="index-no" aria-hidden="true">04</span>
+            <span class="index-ico" aria-hidden="true">📊</span>
+            <div class="index-main">
+              <h2>딸깍 엑셀 대시보드</h2>
+              <p>엑셀·CSV를 올리면 누르면 움직이는 보고용 대시보드가 됩니다. 원본 합계 대조 검증·KPI 카드·차트 교차 필터·보고용 인쇄까지 한 화면에서 처리합니다.</p>
+              <div class="chips">
+                <span class="chip">엑셀·CSV 대시보드</span>
+                <span class="chip">100% 브라우저 처리</span>
+                <span class="chip">보고용 인쇄</span>
+              </div>
+              <span class="index-path">p/11852e92878b/</span>
+            </div>
+            <span class="index-go">열기 <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+
+        <li class="index-item is-current">
+          <div class="index-row">
+            <span class="index-no" aria-hidden="true">05</span>
+            <span class="index-ico" aria-hidden="true">🔒</span>
+            <div class="index-main">
+              <h2>개인용 도구 허브 (이 인덱스)</h2>
+              <p>지금 보고 있는 페이지입니다. 미노출 페이지 5개의 주소와 쓰임을 한곳에 정리하고, 위 페이지들로 바로 연결합니다.</p>
+              <div class="chips">
+                <span class="chip">전체 인덱스</span>
+                <span class="chip">진입점</span>
+              </div>
+              <span class="index-path">p/3655be317266/</span>
+            </div>
+            <span class="now-badge">현재 페이지</span>
+          </div>
+        </li>
+      </ol>
+
       <section class="info" aria-label="이 페이지에 대해">
-        <h3>이 페이지에 대해</h3>
+        <h3>이 인덱스에 대해</h3>
         <ul>
-          <li><b>비공개 주소</b> — 검색 엔진에 노출되지 않도록 <b>noindex</b>로 설정한, 주소를 아는 사람만 여는 목록 없는 페이지입니다.</li>
+          <li><b>미노출 페이지 5개</b> — 이 인덱스(허브), AI 설정 프롬프트·스킬 다운로드, 디자인 레퍼런스 보관함, 도넛 파일 변환기, 딸깍 엑셀 대시보드. 모두 <code>noindex,nofollow,noarchive</code>로 숨겼고 공개 사이트·<code>sitemap.xml</code>·<code>robots.txt</code>에는 넣지 않았습니다.</li>
+          <li><b>부속 파일</b> — 스킬 ZIP 3종은 <code>p/3655be317266/skills/</code>에 있으며, AI 설정 페이지의 다운로드 버튼으로 받습니다.</li>
+          <li><b>비밀번호 잠금 아님</b> — 주소를 아는 사람은 누구나 열 수 있으니 링크를 다른 곳에 올리지 마세요.</li>
           <li><b>추적 없음</b> — 분석 도구·광고·외부 추적 스크립트를 넣지 않았고, 외부 폰트나 CDN도 불러오지 않습니다.</li>
           <li><b>기기 안에서만 처리</b> — 허브에 올린 도구는 서버로 파일을 보내지 않고 브라우저 안에서 동작합니다.</li>
-          <li><b>공유 주의</b> — 주소를 아는 사람은 누구나 열 수 있으니 링크를 다른 곳에 올리지 마세요.</li>
         </ul>
       </section>
     </main>
 
     <footer>
       <div class="foot-row">
-        <span>개인용 도구 허브 · 검색 노출 없음</span>
-        <span>마지막 정리 2027.01.01</span>
+        <span>미노출 웹 인덱스 · 검색 노출 없음</span>
+        <span>마지막 정리 2027.01.02</span>
       </div>
     </footer>
   </div>
