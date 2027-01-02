@@ -398,6 +398,44 @@
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
   html[data-theme="dark"] .toast { background: #e9edf6; color: #111827; }
 
+  /* 07 모호한 질문 → 고퀄리티 변환 20원칙 */
+  .qr-group {
+    margin: 0 0 16px; border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); box-shadow: var(--shadow); overflow: hidden;
+  }
+  .qr-group-head {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--surface-2);
+  }
+  .qr-kicker {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 28px; height: 28px; border-radius: var(--radius-sm);
+    background: var(--accent); color: var(--accent-ink);
+    font-size: 0.8rem; font-weight: 600; line-height: 1;
+  }
+  .qr-group-head h3 { margin: 0; font-size: 0.96rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4; color: var(--ink); }
+  .qr-note { margin-left: auto; color: var(--muted); font-size: 0.8rem; font-weight: 600; line-height: 1.5; }
+  .qr-row {
+    display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1.5fr) auto;
+    gap: 8px 12px; align-items: start; padding: 12px 20px; border-top: 1px solid var(--line);
+  }
+  .qr-row:not(.qr-thead) { grid-template-areas: "no before after btn"; }
+  .qr-row.qr-thead { padding: 8px 20px; background: var(--surface-2); border-top: 0; border-bottom: 1px solid var(--line); }
+  .qr-thead .qr-col { color: var(--muted); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.5; }
+  .qr-no { grid-area: no; font-size: 0.8rem; font-weight: 600; color: var(--muted); line-height: 1.9; font-variant-numeric: tabular-nums; }
+  .qr-before {
+    grid-area: before; justify-self: start; display: inline-block;
+    padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+    background: var(--surface-2); color: var(--muted);
+    font-size: 0.86rem; font-weight: 600; line-height: 1.55; overflow-wrap: anywhere;
+  }
+  .qr-after { grid-area: after; min-width: 0; color: var(--ink); font-size: 0.9rem; font-weight: 600; line-height: 1.65; overflow-wrap: anywhere; }
+  .qr-var { color: var(--accent-dark); }
+  .qr-copy { grid-area: btn; }
+  @media (max-width: 420px) {
+    #question-rules .sec-head h2 { font-size: 1.15rem; }
+  }
+
   footer { padding: 24px 0 40px; color: var(--muted); font-size: 0.8rem; line-height: 1.7; }
   footer .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 
@@ -418,6 +456,10 @@
     .step-card .spec-card { padding: 4px 12px; }
     .course-item { padding: 12px; gap: 8px; }
     .ex-row { grid-template-columns: 1fr; gap: 2px; }
+    .qr-group-head { padding: 12px 16px; }
+    .qr-note { display: none; }
+    .qr-row.qr-thead { display: none; }
+    .qr-row:not(.qr-thead) { grid-template-columns: 28px minmax(0, 1fr) auto; grid-template-areas: "no before btn" "no after after"; padding: 12px 16px; }
     .theme-btn .label { display: none; }
     .theme-btn { width: 40px; padding: 0; justify-content: center; }
   }
@@ -444,10 +486,11 @@
       <section class="hero" aria-label="페이지 안내">
         <p class="eyebrow"><span aria-hidden="true">🔒</span> 비공개 개인 전용 · 검색 노출 차단</p>
         <h1>AI 설정 프롬프트 · 스킬 다운로드</h1>
-        <p class="lead">Claude와 ChatGPT에 한 번 붙여 넣어 두고 쓰는 <b>최종 설정 프롬프트 2종</b>과, Claude에 바로 올려 쓰는 <b>스킬 ZIP 7종</b>, 그리고 스킬마다 <b>상황별 실무 예시</b>를 한곳에 모았습니다. 프롬프트·예시는 복사 버튼 한 번으로, 스킬은 다운로드 버튼으로 가져갑니다. 맨 아래 <b>06번</b>에는 처음 세팅할 때 필요한 <b>클로드 필수 세팅 4단계 패키지</b>를 정리했습니다.</p>
+        <p class="lead">Claude와 ChatGPT에 한 번 붙여 넣어 두고 쓰는 <b>최종 설정 프롬프트 2종</b>과, Claude에 바로 올려 쓰는 <b>스킬 ZIP 7종</b>, 그리고 스킬마다 <b>상황별 실무 예시</b>를 한곳에 모았습니다. 프롬프트·예시는 복사 버튼 한 번으로, 스킬은 다운로드 버튼으로 가져갑니다. 맨 아래 <b>06번</b>에는 처음 세팅할 때 필요한 <b>클로드 필수 세팅 4단계 패키지</b>, <b>07번</b>에는 짧고 모호한 질문을 고퀄리티 요청으로 바꾸는 <b>20원칙 비교표</b>를 정리했습니다.</p>
         <div class="hero-links">
           <a class="btn btn-primary" href="./index.html">← 허브로 돌아가기</a>
           <a class="btn" href="#claude-setup">⚙️ 클로드 4단계 세팅</a>
+          <a class="btn" href="#question-rules">✍️ 모호한 질문 20원칙</a>
           <a class="btn" href="./design-vault.html">🎨 디자인 보관함</a>
         </div>
       </section>
@@ -466,8 +509,9 @@
         <a href="#chatgpt"><span class="toc-no" aria-hidden="true">02</span> ChatGPT 최종 설정 프롬프트</a>
         <a href="#skills"><span class="toc-no" aria-hidden="true">03</span> Claude 스킬 ZIP 7종 다운로드</a>
         <a href="#examples"><span class="toc-no" aria-hidden="true">04</span> 상황별 실무 예시 (그대로 따라 하기)</a>
-        <a href="#guide-v15"><span class="toc-no" aria-hidden="true">05</span> AI 업무 가이드 v1.5 (PNG · PDF)</a>
+        <a href="#guide-v16"><span class="toc-no" aria-hidden="true">05</span> AI 업무 가이드 v1.6 (PNG · PDF)</a>
         <a href="#claude-setup"><span class="toc-no" aria-hidden="true">06</span> 클로드 필수 세팅 4단계 패키지</a>
+        <a href="#question-rules"><span class="toc-no" aria-hidden="true">07</span> 모호한 질문 → 고퀄리티 변환 20원칙</a>
       </nav>
 
       <!-- ========== 01 Claude ========== -->
@@ -481,7 +525,7 @@
         <div class="spec-card">
           <dl class="specs">
             <div><dt>설정 경로</dt><dd>좌측 하단 이니셜 → <code>Settings</code> → <code>Your Claude</code> → <code>Instructions</code> (<code>Instructions for Claude</code>)</dd></div>
-            <div><dt>글자수 제한</dt><dd>공식 미공개 — 매 대화마다 읽히므로 짧게 유지합니다. 아래 본문은 <b>991자</b>(공백 포함)입니다.</dd></div>
+            <div><dt>글자수 제한</dt><dd>공식 미공개 — 매 대화마다 읽히므로 짧게 유지합니다. 아래 본문은 <b>1,159자</b>(공백 포함)입니다.</dd></div>
             <div><dt>주의</dt><dd>시크릿 채팅(Incognito)에서도 적용됩니다. 특정 프로젝트 전용 규칙은 <code>Project 지침</code>에 별도로 입력하세요.</dd></div>
             <div><dt>연동 스킬(선택)</dt><dd>아래 <a href="#skills">3번 섹션</a>의 ZIP 7종을 <code>Customize</code> → <code>Skills</code> → <code>Add</code> → <code>Upload skill</code>로 한 번만 업로드하고 <b>ON</b>으로 켜 두세요. 이 프롬프트의 스킬 활용 규칙이 함께 동작합니다.</dd></div>
           </dl>
@@ -491,7 +535,7 @@
           <div class="prompt-head">
             <div class="prompt-title">
               <h3>Claude 최종 설정 프롬프트 전문</h3>
-              <span class="char-pill" id="claudeCount">991자 · 공백 포함</span>
+              <span class="char-pill" id="claudeCount">1,159자 · 공백 포함</span>
             </div>
             <button class="copy-btn" type="button" data-copy="claudePrompt" aria-label="Claude 최종 설정 프롬프트 전문 복사">
               <span aria-hidden="true">📋</span><span class="copy-label">전문 복사</span>
@@ -506,6 +550,7 @@
 - 완료 전 스스로 ① 사실·수치 ② 기술·논리 누락 ③ 법적·저작권·보안 리스크를 한 번 더 점검한다.
 - 내 의견에 무조건 동의하지 말고, 놓친 약점이나 더 나은 대안이 있으면 한 번은 짚어 준다.
 - 가이드는 단계별로 쉽게 쓰고, 복사할 값은 단독 블록으로 분리하며, 주의사항·한계를 처음부터 함께 알린다.
+- 글·설명·요약·수정·카피처럼 말로 받는 짧고 모호한 요청은 되묻기 전에 의도를 해석해 답한다: 5초 핵심 파악, 3버전(명확·설득·직설)+추천, 본질만 50% 압축, 원래 말투 유지, 핵심 3·결론 1·행동 1, 장점·오류·개선점, 1·2·3순위와 이유. 맥락이 모자라면 질문 3개를 먼저 한다.
 
 2. 작업·스킬 활용
 - 모호한 기획·제작 요청은 바로 만들지 말고 `grill-me-ko` 방식으로 핵심 질문만 번호와 추천 답을 붙여 먼저 합의한다("응" 하면 추천 답 채택). 이미 준 자료는 다시 묻지 않는다.
@@ -532,7 +577,7 @@
           <dl class="specs">
             <div><dt>설정 경로 (웹/PC)</dt><dd><code>Settings</code> → <code>Personalization</code> → <code>Custom instructions</code> → <code>ChatGPT</code></dd></div>
             <div><dt>설정 경로 (모바일)</dt><dd><code>Settings</code> → <code>Customize ChatGPT</code> → <code>Enable customization</code> ON → <code>Custom Instructions</code></dd></div>
-            <div><dt>글자수 제한</dt><dd>무료(Free/Go) <b>1,500자</b> / 유료(Plus/Pro/Business 등) <b>5,000자</b> — 아래 본문은 <b>904자</b>(공백 포함)로 전 플랜 여유 통과입니다.</dd></div>
+            <div><dt>글자수 제한</dt><dd>무료(Free/Go) <b>1,500자</b> / 유료(Plus/Pro/Business 등) <b>5,000자</b> — 아래 본문은 <b>1,063자</b>(공백 포함)로 전 플랜 여유 통과입니다.</dd></div>
             <div><dt>주의</dt><dd>저장하면 기존 대화의 새 답변에도 즉시 적용됩니다. 공유 링크 보는 사람에게는 보이지 않습니다. 프로젝트 안에서는 프로젝트 지침이 우선입니다.</dd></div>
           </dl>
         </div>
@@ -541,7 +586,7 @@
           <div class="prompt-head">
             <div class="prompt-title">
               <h3>ChatGPT 최종 설정 프롬프트 전문</h3>
-              <span class="char-pill" id="chatgptCount">904자 · 공백 포함 · 무료 한도 1,500자 이내</span>
+              <span class="char-pill" id="chatgptCount">1,063자 · 공백 포함 · 무료 한도 1,500자 이내</span>
             </div>
             <button class="copy-btn" type="button" data-copy="chatgptPrompt" aria-label="ChatGPT 최종 설정 프롬프트 전문 복사">
               <span aria-hidden="true">📋</span><span class="copy-label">전문 복사</span>
@@ -554,9 +599,10 @@
 - 목록·후보는 추천순 정렬+간단한 이유, 비교는 표, 절차는 번호 단계로 정리한다. 복사할 문구·코드는 단독 블록으로 분리한다.
 - 사실·법령·가격·수치는 근거와 기준일을 밝히고, 미확인 내용은 추측하지 않는다.
 - 내 생각에 무조건 동의하지 말고 약점·대안을 한 번 짚으며, 답변 전 사실·논리·저작권·보안 리스크를 자체 점검한다.
+- 글·설명·요약·수정·카피의 짧고 모호한 요청은 되묻기 전에 의도를 해석해 답한다: 5초 핵심 파악, 3버전(명확·설득·직설)+추천, 본질만 50% 압축, 원래 말투 유지, 핵심3·결론1·행동1, 장점·오류·개선점, 1·2·3순위+이유. 맥락이 모자라면 질문 3개 먼저.
 
 2. 사전 질문·요청 강화
-- 모호한 요청은 바로 만들지 말고 핵심 질문 최대 3개(번호+추천 답)로 먼저 합의한다("응"이면 추천 답). 이미 준 정보는 다시 묻지 않는다.
+- 모호한 기획·제작 요청은 바로 만들지 말고 핵심 질문 최대 3개(번호+추천 답)로 먼저 합의한다("응"이면 추천 답). 이미 준 정보는 다시 묻지 않는다.
 - 프롬프트 작성 요청은 목적·대상도구·출력형식·제약·입력·맥락·대상·성공기준·예시 9기준으로 다듬어 복사용 블록 1개로 준다.
 
 3. 디자인·문서 기준
@@ -656,12 +702,13 @@
             <li>대상 AI 판별 → 9기준 점검(목적·도구·형식·제약·입력·맥락·대상·기준·예시)</li>
             <li>빠진 핵심만 최대 3개 질문 → 토큰 절감</li>
             <li>복사용 프롬프트 블록 1개 + 다듬은 이유 1줄</li>
+            <li>모호한 질문 자동 변환 20원칙 참고표 — 짧은 요청을 숫자·형식·관점이 있는 문장으로</li>
             <li>화면(UI) 요청은 work-design-guide의 요소별 프롬프트 절로 안내</li>
             </ul>
           </div>
           <p class="skill-src">참고: nidhinjs/prompt-master (MIT)</p>
           <div class="skill-foot">
-            <span class="file-meta"><code>prompt-master-ko.zip</code><span>5,093 B · 5.0 KB</span></span>
+            <span class="file-meta"><code>prompt-master-ko.zip</code><span>6,812 B · 6.7 KB</span></span>
             <a class="dl-btn" href="./skills/prompt-master-ko.zip" download="prompt-master-ko.zip" aria-label="prompt-master-ko ZIP 다운로드">⬇ ZIP 다운로드</a>
           </div>
         </article>
@@ -1054,41 +1101,41 @@
         </div>
       </section>
 
-      <!-- ========== 05 Guide v1.5 ========== -->
-      <section class="sec" id="guide-v15" aria-labelledby="guide-v15-title">
+      <!-- ========== 05 Guide v1.6 ========== -->
+      <section class="sec" id="guide-v16" aria-labelledby="guide-v16-title">
         <div class="sec-head">
           <span class="sec-no" aria-hidden="true">05</span>
-          <h2 id="guide-v15-title">AI 업무 가이드 v1.5 다운로드 (PNG · PDF)</h2>
+          <h2 id="guide-v16-title">AI 업무 가이드 v1.6 다운로드 (PNG · PDF)</h2>
         </div>
-        <p class="sec-desc">앞의 01~04 내용과 디자인 보관함의 규칙을 한 장으로 합친 <b>AI 업무 가이드 v1.5</b>입니다. AI 대화창에 <b>PNG 통 이미지</b>를 첨부하고 아래 표준 안내문 1줄을 함께 붙여 넣으면, 결과물의 구조·스타일·여백·검수 기준을 한 번에 적용합니다. 같은 내용을 <b>A4 세로 12쪽 PDF</b>로도 받을 수 있습니다 — 인쇄·메일 첨부·텍스트 검색/복사용입니다.</p>
+        <p class="sec-desc">앞의 01~04 내용과 디자인 보관함의 규칙을 한 장으로 합친 <b>AI 업무 가이드 v1.6</b>입니다. AI 대화창에 <b>PNG 통 이미지</b>를 첨부하고 아래 표준 안내문 1줄을 함께 붙여 넣으면, 결과물의 구조·스타일·여백·검수 기준을 한 번에 적용합니다. 같은 내용을 <b>A4 세로 14쪽 PDF</b>로도 받을 수 있습니다 — 인쇄·메일 첨부·텍스트 검색/복사용입니다.</p>
 
         <div class="spec-card">
           <dl class="specs">
-            <div><dt>PNG</dt><dd><code>ai-work-design-guide-v1.5.png</code> · <b>2160 × 39196 px</b> · <b>6,256,024 B</b> · 5.97 MiB / 약 6.3MB · AI 대화창 첨부용 통 이미지</dd></div>
-            <div><dt>PDF</dt><dd><code>ai-work-design-guide-v1.5.pdf</code> · A4 세로 · <b>12쪽</b> · <b>331,669 B</b> · 323.9 KiB / 약 0.33MB · 텍스트 선택·검색·복사 가능한 벡터 PDF</dd></div>
-            <div><dt>포함 내용</dt><dd>최종 8원칙 · <code>grill-me</code> · <code>prompt-master</code> · <code>Stitch</code> 비-MCP 4종 · 순수 OFL 1.1 한글 고딕 4종 · <code>Git · 다중 AI 협업 연동 규칙</code> · <code>AI 협업 GitHub 폴더 규칙</code>(4폴더 흐름·분리·보안 3원칙) · 실전 운영·승인·검증 규칙 · 모바일 가독성·배포 전·후 총점검 · <b>UI 다듬기 9단계·모션 6원칙(Unslop·Emil·Hallmark·Hairline)</b> · <b>마케팅·SEO·전환율(CRO) 핵심 원칙</b> · 자체 검수 체크리스트</dd></div>
+            <div><dt>PNG</dt><dd><code>ai-work-design-guide-v1.6.png</code> · <b>2160 × 44434 px</b> · <b>6,993,089 B</b> · 6.67 MiB / 약 7.0MB · AI 대화창 첨부용 통 이미지</dd></div>
+            <div><dt>PDF</dt><dd><code>ai-work-design-guide-v1.6.pdf</code> · A4 세로 · <b>14쪽</b> · <b>360,060 B</b> · 351.6 KiB / 약 0.36MB · 텍스트 선택·검색·복사 가능한 벡터 PDF</dd></div>
+            <div><dt>포함 내용</dt><dd>최종 8원칙 · <code>grill-me</code> · <code>prompt-master</code> · <code>Stitch</code> 비-MCP 4종 · 순수 OFL 1.1 한글 고딕 4종 · <code>Git · 다중 AI 협업 연동 규칙</code> · <code>AI 협업 GitHub 폴더 규칙</code>(4폴더 흐름·분리·보안 3원칙) · 실전 운영·승인·검증 규칙 · 모바일 가독성·배포 전·후 총점검 · <b>UI 다듬기 9단계·모션 6원칙(Unslop·Emil·Hallmark·Hairline)</b> · <b>마케팅·SEO·전환율(CRO) 핵심 원칙</b> · <b>모호한 질문 → 고퀄리티 변환 20원칙(2열 비교표)</b> · 자체 검수 체크리스트</dd></div>
             <div><dt>쓰는 법</dt><dd>AI 대화창에는 아래 <b>PNG 다운로드</b>로 받은 이미지를 첨부하고 표준 안내문을 붙여 넣습니다. 인쇄·첨부·검색이 필요하면 <b>PDF 다운로드</b>를 쓰세요.</dd></div>
           </dl>
         </div>
 
         <div class="guide-card">
           <div class="guide-actions">
-            <a class="dl-btn" href="./assets/ai-work-design-guide-v1.5.png" download="ai-work-design-guide-v1.5.png" aria-label="AI 업무 가이드 v1.5 PNG 다운로드"><span aria-hidden="true">⬇</span> PNG 다운로드</a>
-            <a class="dl-btn" href="./assets/ai-work-design-guide-v1.5.pdf" download="ai-work-design-guide-v1.5.pdf" aria-label="AI 업무 가이드 v1.5 PDF 다운로드 (A4 12쪽)"><span aria-hidden="true">⬇</span> PDF 다운로드</a>
-            <a class="btn" href="./assets/ai-work-design-guide-v1.5.png" target="_blank" rel="noopener noreferrer" aria-label="AI 업무 가이드 v1.5 새 탭에서 크게 보기"><span aria-hidden="true">↗</span> 새 탭에서 크게 보기</a>
-            <a class="btn" href="./assets/ai-work-design-guide-v1.5.pdf" target="_blank" rel="noopener noreferrer" aria-label="AI 업무 가이드 v1.5 PDF 새 탭에서 열기"><span aria-hidden="true">↗</span> 새 탭에서 PDF 열기</a>
+            <a class="dl-btn" href="./assets/ai-work-design-guide-v1.6.png" download="ai-work-design-guide-v1.6.png" aria-label="AI 업무 가이드 v1.6 PNG 다운로드"><span aria-hidden="true">⬇</span> PNG 다운로드</a>
+            <a class="dl-btn" href="./assets/ai-work-design-guide-v1.6.pdf" download="ai-work-design-guide-v1.6.pdf" aria-label="AI 업무 가이드 v1.6 PDF 다운로드 (A4 14쪽)"><span aria-hidden="true">⬇</span> PDF 다운로드</a>
+            <a class="btn" href="./assets/ai-work-design-guide-v1.6.png" target="_blank" rel="noopener noreferrer" aria-label="AI 업무 가이드 v1.6 새 탭에서 크게 보기"><span aria-hidden="true">↗</span> 새 탭에서 크게 보기</a>
+            <a class="btn" href="./assets/ai-work-design-guide-v1.6.pdf" target="_blank" rel="noopener noreferrer" aria-label="AI 업무 가이드 v1.6 PDF 새 탭에서 열기"><span aria-hidden="true">↗</span> 새 탭에서 PDF 열기</a>
           </div>
-          <p class="file-meta guide-meta"><span>PNG · 2160 × 39196 px · 6,256,024 B (약 6.3MB)</span><span>PDF · A4 12쪽 · 331,669 B (323.9 KiB) · 텍스트 선택 가능</span></p>
+          <p class="file-meta guide-meta"><span>PNG · 2160 × 44434 px · 6,993,089 B (약 7.0MB)</span><span>PDF · A4 14쪽 · 360,060 B (351.6 KiB) · 텍스트 선택 가능</span></p>
           <div class="guide-copy">
             <span class="mini-label">같이 붙여 넣을 표준 안내문 (1줄)</span>
             <div class="ex-req">
               <span class="ex-text" id="guideCopyLine">이 이미지를 참고해 결과물의 구조·스타일·여백·검수 기준을 적용하세요.</span>
-              <button class="copy-btn copy-btn-sm" type="button" data-copy="guideCopyLine" data-kind="guide" data-label="안내문 복사" aria-label="AI 업무 가이드 v1.5 표준 안내문 복사">
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="guideCopyLine" data-kind="guide" data-label="안내문 복사" aria-label="AI 업무 가이드 v1.6 표준 안내문 복사">
                 <span aria-hidden="true">📋</span><span class="copy-label">안내문 복사</span>
               </button>
             </div>
           </div>
-          <p class="fine">팁: AI 대화창에 이미지를 첨부할 때 모바일에서 깨져 보이면, 캡처 이미지 대신 이 <b>PNG 원본 파일</b>로 업로드하세요. <b>PDF</b>는 인쇄·메일 첨부용으로, 글자를 선택해 검색·복사할 수 있습니다. 이전 버전 <code>v1.4</code>·<code>v1.3</code>·<code>v1.2</code> PNG·PDF도 같은 <code>assets</code> 폴더에 그대로 보관합니다.</p>
+          <p class="fine">팁: AI 대화창에 이미지를 첨부할 때 모바일에서 깨져 보이면, 캡처 이미지 대신 이 <b>PNG 원본 파일</b>로 업로드하세요. <b>PDF</b>는 인쇄·메일 첨부용으로, 글자를 선택해 검색·복사할 수 있습니다. 이전 버전 <code>v1.5</code>·<code>v1.4</code>·<code>v1.3</code>·<code>v1.2</code> PNG·PDF도 같은 <code>assets</code> 폴더에 그대로 보관합니다.</p>
         </div>
       </section>
 
@@ -1264,6 +1311,203 @@
           <p class="fine">1~4번을 마치면 <a href="#examples">04 상황별 실무 예시</a>의 복붙 예시로 스킬이 자동으로 불리는지 바로 시험해 볼 수 있습니다. (선택) 3단계 아카데미는 여유 있을 때 <code>Claude 101</code>부터 들으면 됩니다.</p>
         </div>
       </section>
+      <!-- ========== 07 모호한 질문 → 고퀄리티 변환 20원칙 ========== -->
+      <section class="sec" id="question-rules" aria-labelledby="question-rules-title">
+        <div class="sec-head">
+          <span class="sec-no" aria-hidden="true">07</span>
+          <h2 id="question-rules-title">모호한 질문 → 고퀄리티 변환 20원칙</h2>
+        </div>
+        <p class="sec-desc">짧게 던진 한 마디를 그대로 쓰지 말고 <b>숫자·형식·관점</b>이 들어간 문장으로 바꿔 말하면 답의 품질이 달라집니다. <b>작성·수정·카피 10원칙</b>과 <b>설명·요약·분석·실행 10원칙</b>, 총 20원칙을 <b>모호한 질문 → 고퀄리티 변환</b> 2열 비교표로 정리했습니다. 각 행의 <b>복사</b> 버튼은 오른쪽 변환 문장만, 맨 아래 <b>전체 복사</b>는 20원칙 전체를 복사합니다.</p>
+
+        <div class="qr-group">
+          <div class="qr-group-head">
+            <span class="qr-kicker" aria-hidden="true">A</span>
+            <h3>작성·수정·카피 — 10원칙</h3>
+            <span class="qr-note">문장·카피·아이디어를 더 좋게</span>
+          </div>
+          <div class="qr-row qr-thead" aria-hidden="true">
+            <span></span><span class="qr-col">모호한 질문</span><span class="qr-col">고퀄리티 변환</span><span></span>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">01</span>
+            <span class="qr-before">더 보기 좋게 만들어 줘.</span>
+            <span class="qr-after" id="qrAfter1">5초 만에 핵심이 명확히 파악되도록 다시 작성해 줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter1" data-kind="qr" data-label="복사" aria-label="1번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">02</span>
+            <span class="qr-before">더 듣기 좋게 고쳐 줘.</span>
+            <span class="qr-after" id="qrAfter2">명확한 버전, 설득력 있는 버전, 직설적인 버전 중 3가지로 작성해 주고, 어떤 것을 써야 하는지 알려줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter2" data-kind="qr" data-label="복사" aria-label="2번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">03</span>
+            <span class="qr-before">더 짧게 줄여 줘.</span>
+            <span class="qr-after" id="qrAfter3">군더더기와 반복되는 내용을 제거해서 이 글의 본질을 50% 줄여 줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter3" data-kind="qr" data-label="복사" aria-label="3번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">04</span>
+            <span class="qr-before">아이디어 좀 내줘.</span>
+            <span class="qr-after" id="qrAfter4">내 타깃 독자층을 위해 <span class="qr-var">[주제]</span>에 관한 참신한 아이디어 10가지를 제안해 줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter4" data-kind="qr" data-label="복사" aria-label="4번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">05</span>
+            <span class="qr-before">물건 팔릴 만한 글 좀 써줘.</span>
+            <span class="qr-after" id="qrAfter5">'문제 제기 - 욕구 자극 - 해결책 제시 - 행동 유도' 구조를 활용해 이 내용을 세일즈 카피로 바꿔 줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter5" data-kind="qr" data-label="복사" aria-label="5번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">06</span>
+            <span class="qr-before">이거 고쳐 줘.</span>
+            <span class="qr-after" id="qrAfter6">무엇이 잘못되었는지 파악하고, 내 원래 말투는 유지하면서 수정해 줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter6" data-kind="qr" data-label="복사" aria-label="6번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">07</span>
+            <span class="qr-before">광고 문구가 좀 필요해.</span>
+            <span class="qr-after" id="qrAfter7">사람들이 계속 읽고 싶게 만드는 후킹 문구를 넣어 캡션을 작성해 줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter7" data-kind="qr" data-label="복사" aria-label="7번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">08</span>
+            <span class="qr-before">바이럴 되게 만들어 줘.</span>
+            <span class="qr-after" id="qrAfter8">이 아이디어를 '후킹 - 본론 - 결말' 구성을 갖춘 30초짜리 릴스 대본으로 만들어 줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter8" data-kind="qr" data-label="복사" aria-label="8번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">09</span>
+            <span class="qr-before">이 글 좀 개선해 줘.</span>
+            <span class="qr-after" id="qrAfter9"><span class="qr-var">[반론/우려 사항]</span>에 대한 해결책을 다루어 이 메시지가 더 설득력 있게 만들어 줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter9" data-kind="qr" data-label="복사" aria-label="9번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">10</span>
+            <span class="qr-before">강렬하게 만들어 줘.</span>
+            <span class="qr-after" id="qrAfter10">이 버전을 비평해서 약점 3가지를 찾아내고, 더 나은 버전으로 다시 작성해 줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter10" data-kind="qr" data-label="복사" aria-label="10번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+        </div>
+
+        <div class="qr-group">
+          <div class="qr-group-head">
+            <span class="qr-kicker" aria-hidden="true">B</span>
+            <h3>설명·요약·분석·실행 — 10원칙</h3>
+            <span class="qr-note">설명·요약·분석·실행을 더 정확하게</span>
+          </div>
+          <div class="qr-row qr-thead" aria-hidden="true">
+            <span></span><span class="qr-col">모호한 질문</span><span class="qr-col">고퀄리티 변환</span><span></span>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">11</span>
+            <span class="qr-before">이거 설명해 줘.</span>
+            <span class="qr-after" id="qrAfter11">초보자도 이해할 수 있도록 실제 사례를 들어 설명해 줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter11" data-kind="qr" data-label="복사" aria-label="11번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">12</span>
+            <span class="qr-before">정보 좀 줘.</span>
+            <span class="qr-after" id="qrAfter12"><span class="qr-var">[주제]</span>에 관한 핵심 사실을 명확한 5가지 요약 항목으로 정리해 줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter12" data-kind="qr" data-label="복사" aria-label="12번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">13</span>
+            <span class="qr-before">이게 무슨 뜻이야?</span>
+            <span class="qr-after" id="qrAfter13"><span class="qr-var">[개념]</span>을 정의하고, 실무(실제)에서 어떻게 활용되는지 설명해 줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter13" data-kind="qr" data-label="복사" aria-label="13번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">14</span>
+            <span class="qr-before">이거 요약해 줘.</span>
+            <span class="qr-after" id="qrAfter14">이 내용을 3가지 핵심 아이디어, 1가지 결론, 1가지 추천 행동으로 요약해 줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter14" data-kind="qr" data-label="복사" aria-label="14번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">15</span>
+            <span class="qr-before">조언 좀 해줘.</span>
+            <span class="qr-after" id="qrAfter15"><span class="qr-var">[주제]</span>에 대한 유용한 7가지를 영향력(효과)이 큰 순서대로 알려줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter15" data-kind="qr" data-label="복사" aria-label="15번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">16</span>
+            <span class="qr-before">아이디어가 필요해.</span>
+            <span class="qr-after" id="qrAfter16">내 타깃 독자층에 맞춘 <span class="qr-var">[주제]</span> 관련 독창적인 아이디어 10가지를 제안해 줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter16" data-kind="qr" data-label="복사" aria-label="16번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">17</span>
+            <span class="qr-before">예시 좀 보여줘.</span>
+            <span class="qr-after" id="qrAfter17">훌륭한 예시 3가지를 보여주고, 각 예시에서 배워야 할 점을 설명해 줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter17" data-kind="qr" data-label="복사" aria-label="17번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">18</span>
+            <span class="qr-before">어떻게 생각해?</span>
+            <span class="qr-after" id="qrAfter18">이것을 장점, 오류(실수), 개선점 측면에서 비판적으로 분석해 줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter18" data-kind="qr" data-label="복사" aria-label="18번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">19</span>
+            <span class="qr-before">이거 좀 도와줘.</span>
+            <span class="qr-after" id="qrAfter19">답변하기 전에, 더 정확한 맥락을 파악할 수 있도록 나에게 질문 3가지를 먼저 해줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter19" data-kind="qr" data-label="복사" aria-label="19번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+          <div class="qr-row">
+            <span class="qr-no" aria-hidden="true">20</span>
+            <span class="qr-before">이제 뭘 해야 하지?</span>
+            <span class="qr-after" id="qrAfter20">첫 번째, 두 번째, 세 번째로 해야 할 일과 그 이유를 알려줘.</span>
+            <button class="copy-btn copy-btn-sm qr-copy" type="button" data-copy="qrAfter20" data-kind="qr" data-label="복사" aria-label="20번 고퀄리티 변환 문장 복사"><span aria-hidden="true">📋</span><span class="copy-label">복사</span></button>
+          </div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <div class="prompt-title">
+              <h3>20원칙 전체 — 복사용 텍스트</h3>
+              <span class="char-pill">20문장 · 1,250자 · 공백 포함</span>
+            </div>
+            <button class="copy-btn" type="button" data-copy="qrAll" data-kind="qr" data-label="전체 복사" aria-label="모호한 질문 → 고퀄리티 변환 20원칙 전체 복사">
+              <span aria-hidden="true">📋</span><span class="copy-label">전체 복사</span>
+            </button>
+          </div>
+          <pre class="prompt-code" id="qrAll" tabindex="0" aria-label="모호한 질문 → 고퀄리티 변환 20원칙 전체 텍스트">[A] 작성·수정·카피 — 10원칙
+01. 더 보기 좋게 만들어 줘. → 5초 만에 핵심이 명확히 파악되도록 다시 작성해 줘.
+02. 더 듣기 좋게 고쳐 줘. → 명확한 버전, 설득력 있는 버전, 직설적인 버전 중 3가지로 작성해 주고, 어떤 것을 써야 하는지 알려줘.
+03. 더 짧게 줄여 줘. → 군더더기와 반복되는 내용을 제거해서 이 글의 본질을 50% 줄여 줘.
+04. 아이디어 좀 내줘. → 내 타깃 독자층을 위해 [주제]에 관한 참신한 아이디어 10가지를 제안해 줘.
+05. 물건 팔릴 만한 글 좀 써줘. → '문제 제기 - 욕구 자극 - 해결책 제시 - 행동 유도' 구조를 활용해 이 내용을 세일즈 카피로 바꿔 줘.
+06. 이거 고쳐 줘. → 무엇이 잘못되었는지 파악하고, 내 원래 말투는 유지하면서 수정해 줘.
+07. 광고 문구가 좀 필요해. → 사람들이 계속 읽고 싶게 만드는 후킹 문구를 넣어 캡션을 작성해 줘.
+08. 바이럴 되게 만들어 줘. → 이 아이디어를 '후킹 - 본론 - 결말' 구성을 갖춘 30초짜리 릴스 대본으로 만들어 줘.
+09. 이 글 좀 개선해 줘. → [반론/우려 사항]에 대한 해결책을 다루어 이 메시지가 더 설득력 있게 만들어 줘.
+10. 강렬하게 만들어 줘. → 이 버전을 비평해서 약점 3가지를 찾아내고, 더 나은 버전으로 다시 작성해 줘.
+
+[B] 설명·요약·분석·실행 — 10원칙
+11. 이거 설명해 줘. → 초보자도 이해할 수 있도록 실제 사례를 들어 설명해 줘.
+12. 정보 좀 줘. → [주제]에 관한 핵심 사실을 명확한 5가지 요약 항목으로 정리해 줘.
+13. 이게 무슨 뜻이야? → [개념]을 정의하고, 실무(실제)에서 어떻게 활용되는지 설명해 줘.
+14. 이거 요약해 줘. → 이 내용을 3가지 핵심 아이디어, 1가지 결론, 1가지 추천 행동으로 요약해 줘.
+15. 조언 좀 해줘. → [주제]에 대한 유용한 7가지를 영향력(효과)이 큰 순서대로 알려줘.
+16. 아이디어가 필요해. → 내 타깃 독자층에 맞춘 [주제] 관련 독창적인 아이디어 10가지를 제안해 줘.
+17. 예시 좀 보여줘. → 훌륭한 예시 3가지를 보여주고, 각 예시에서 배워야 할 점을 설명해 줘.
+18. 어떻게 생각해? → 이것을 장점, 오류(실수), 개선점 측면에서 비판적으로 분석해 줘.
+19. 이거 좀 도와줘. → 답변하기 전에, 더 정확한 맥락을 파악할 수 있도록 나에게 질문 3가지를 먼저 해줘.
+20. 이제 뭘 해야 하지? → 첫 번째, 두 번째, 세 번째로 해야 할 일과 그 이유를 알려줘.</pre>
+        </div>
+
+        <div class="callout">
+          <div class="callout-head">
+            <span class="badge">함께 쓰기</span>
+            <h3>이 20원칙이 들어간 곳</h3>
+          </div>
+          <ul class="checks">
+            <li><b>설정 프롬프트</b> — <a href="#claude">01 Claude</a>·<a href="#chatgpt">02 ChatGPT</a> 프롬프트의 응답 원칙에 “짧고 모호한 요청은 의도를 해석해 답한다” 1줄로 들어 있습니다.</li>
+            <li><b>prompt-master-ko 스킬</b> — <a href="#skills">03 스킬</a>의 prompt-master-ko ZIP 안에 이 20원칙 참고 섹션이 들어 있어, 짧은 요청을 프롬프트로 다듬을 때 자동으로 참고합니다.</li>
+            <li><b>AI 업무 가이드 v1.6</b> — <a href="#guide-v16">05 가이드</a> 15번 섹션에 같은 2열 비교표가 들어 있습니다.</li>
+          </ul>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -1358,6 +1602,7 @@
         guide: ['안내문을 복사했어요. AI 대화창에 이미지와 함께 붙여 넣으세요.', '복사에 실패했어요. 안내문을 길게 눌러 직접 복사해 주세요.'],
         tone: ['문체 규칙을 복사했어요. Claude 지침 맨 아래에 붙여 넣으세요.', '복사에 실패했어요. 문체 규칙을 길게 눌러 직접 복사해 주세요.'],
         memory: ['기억 내보내기 프롬프트를 복사했어요. 개인 ChatGPT 대화창에 붙여 넣으세요.', '복사에 실패했어요. 프롬프트를 길게 눌러 직접 복사해 주세요.'],
+        qr: ['고퀄리티 변환 문장을 복사했어요. AI 대화창에 붙여 넣으세요.', '복사에 실패했어요. 문장을 길게 눌러 직접 복사해 주세요.'],
         prompt: ['프롬프트를 복사했어요. 설정 칸에 붙여 넣으세요.', '복사에 실패했어요. 프롬프트를 길게 눌러 직접 복사해 주세요.']
       };
       var pair = msgs[kind] || msgs.prompt;
