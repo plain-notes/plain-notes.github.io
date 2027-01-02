@@ -1,0 +1,2603 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>코드 정렬·뷰어 — JSON·HTML·CSS·JS·XML</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%A9%3C/text%3E%3C/svg%3E">
+  <style>
+  :root {
+    --bg: #f2f5f9;
+    --bg-glow: radial-gradient(900px 420px at 12% -8%, rgba(76, 110, 245, 0.14), transparent 62%), radial-gradient(700px 380px at 100% 0%, rgba(16, 185, 129, 0.10), transparent 60%);
+    --surface: #ffffff;
+    --surface-2: #f7f9fc;
+    --ink: #111827;
+    --ink-soft: #374151;
+    --muted: #5f6b7e;
+    --line: #e1e7ef;
+    --line-strong: #c8d2df;
+    --accent: #3355f0;
+    --accent-dark: #2440c4;
+    --accent-soft: #e9eeff;
+    --ok: #0e7a54;
+    --ok-soft: #e4f5ee;
+    --warn: #9a5b00;
+    --warn-soft: #fef3c7;
+    --bad: #b91c1c;
+    --bad-soft: #fee2e2;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px rgba(15, 23, 42, 0.06);
+    --shadow-lift: 0 2px 4px rgba(15, 23, 42, 0.05), 0 18px 40px rgba(15, 23, 42, 0.11);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "D2Coding", "Liberation Mono", monospace;
+    --t-key: #1d4ed8;
+    --t-str: #0f766e;
+    --t-num: #9a4a06;
+    --t-bool: #b3175f;
+    --t-kw: #6d28d9;
+    --t-com: #5f6b7e;
+    --t-attr: #0369a1;
+    --t-punc: #475569;
+  }
+  html[data-theme="dark"] {
+    --bg: #0b0e14;
+    --bg-glow: radial-gradient(900px 420px at 12% -8%, rgba(124, 147, 255, 0.20), transparent 62%), radial-gradient(700px 380px at 100% 0%, rgba(45, 212, 191, 0.10), transparent 60%);
+    --surface: #141924;
+    --surface-2: #1a2030;
+    --ink: #f2f4f9;
+    --ink-soft: #c9d1de;
+    --muted: #98a4b8;
+    --line: #252d3d;
+    --line-strong: #3a455a;
+    --accent: #8098ff;
+    --accent-dark: #a9b9ff;
+    --accent-soft: #1c2545;
+    --ok: #6ee7b7;
+    --ok-soft: #123227;
+    --warn: #fcd34d;
+    --warn-soft: #3b2f10;
+    --bad: #fca5a5;
+    --bad-soft: #3b1717;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.30), 0 10px 28px rgba(0, 0, 0, 0.35);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.35), 0 18px 40px rgba(0, 0, 0, 0.45);
+    --t-key: #93c5fd;
+    --t-str: #6ee7b7;
+    --t-num: #fbbf24;
+    --t-bool: #f9a8d4;
+    --t-kw: #c4b5fd;
+    --t-com: #98a4b8;
+    --t-attr: #7dd3fc;
+    --t-punc: #cbd5e1;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image: var(--bg-glow);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  a { color: inherit; }
+  button, input, select, textarea { font-family: inherit; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+  .wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 20px; }
+
+  /* ── 상단 바 ── */
+  header.top { padding: 20px 0 4px; }
+  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .top-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+  .brand { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+  .back-link {
+    display: inline-flex; align-items: center; height: 34px; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+    font-size: 0.8rem; font-weight: 700; color: var(--ink-soft); text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .back-link:hover { border-color: var(--accent); color: var(--accent-dark); }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .privacy-pill {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px;
+    background: var(--ok-soft); color: var(--ok); font-size: 0.76rem; font-weight: 700; white-space: nowrap;
+  }
+  .theme-btn {
+    display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 13px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-soft);
+    font-size: 0.86rem; font-weight: 600; cursor: pointer; box-shadow: var(--shadow);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .theme-btn:hover { border-color: var(--line-strong); }
+  .theme-btn:active { transform: translateY(1px); }
+  .theme-btn .ico { font-size: 1rem; line-height: 1; }
+
+  /* ── 소개 ── */
+  .hero { padding: 20px 0 16px; }
+  .hero h1 { margin: 0 0 8px; font-size: clamp(1.65rem, 4.6vw, 2.3rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.25; }
+  .hero p.lead { margin: 0; max-width: 760px; color: var(--muted); font-size: 0.94rem; line-height: 1.7; word-break: keep-all; }
+  .hero p.lead b { color: var(--ink-soft); font-weight: 600; }
+
+  /* ── 도구 막대 ── */
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+    padding: 12px 14px; margin-bottom: 14px;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
+  }
+  .tb-group { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+  .tb-group label { font-size: 0.8rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  select {
+    height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--surface); color: var(--ink); font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    max-width: 100%;
+  }
+  select:hover { border-color: var(--line-strong); }
+  .badge {
+    display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--line); color: var(--muted);
+    font-size: 0.76rem; font-weight: 700; white-space: nowrap;
+  }
+  .badge.is-auto { background: var(--accent-soft); border-color: transparent; color: var(--accent-dark); }
+  .badge.is-manual { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+  .switch { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600; color: var(--ink-soft); cursor: pointer; white-space: nowrap; }
+  .switch input { width: 16px; height: 16px; accent-color: var(--accent); }
+  .tb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    height: 38px; padding: 0 13px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft);
+    font-size: 0.85rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover { border-color: var(--line-strong); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .btn.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  html[data-theme="dark"] .btn.primary { color: #0b0e14; }
+  html[data-theme="dark"] .btn.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+  .btn.ghost { background: transparent; }
+  .btn.tiny { height: 32px; padding: 0 10px; font-size: 0.78rem; border-radius: 8px; }
+  .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+
+  /* ── 작업 영역 ── */
+  .workspace { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 14px; align-items: stretch; }
+  .panel {
+    display: flex; flex-direction: column; min-width: 0;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .panel-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px 10px; flex-wrap: wrap;
+    padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface);
+  }
+  .panel-head h2 { margin: 0; font-size: 0.92rem; font-weight: 700; color: var(--ink); }
+  .meta { color: var(--muted); font-size: 0.76rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .out-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+  #input {
+    flex: 1; width: 100%; min-height: 360px; height: 58vh; max-height: 680px;
+    border: 0; resize: vertical; padding: 12px 14px;
+    font-family: var(--mono); font-size: 0.82rem; line-height: 1.6; color: var(--ink);
+    background: var(--surface-2); outline: none; tab-size: 2; white-space: pre; overflow: auto;
+    border-radius: 0;
+  }
+  #input::placeholder { color: var(--muted); opacity: 1; }
+  #input:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 0; }
+
+  /* ── 탭 ── */
+  .tabs { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); flex-wrap: wrap; }
+  .tab {
+    border: 0; background: transparent; color: var(--muted); font-size: 0.78rem; font-weight: 700;
+    padding: 6px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; position: relative;
+  }
+  .tab:hover { color: var(--ink-soft); }
+  .tab.active { background: var(--surface); color: var(--accent-dark); box-shadow: var(--shadow); }
+  .tab.is-ready::after { content: ""; position: absolute; top: 5px; right: 4px; width: 5px; height: 5px; border-radius: 50%; background: var(--ok); }
+  html[data-theme="dark"] .tab.active { color: var(--accent-dark); }
+
+  /* ── 상태·오류 ── */
+  .status {
+    display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 7px 12px;
+    border-bottom: 1px solid var(--line); font-size: 0.78rem; color: var(--muted); line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .status .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); }
+  .status.is-ok { color: var(--ok); }
+  .status.is-ok .dot { background: var(--ok); }
+  .status.is-bad { color: var(--bad); }
+  .status.is-bad .dot { background: var(--bad); }
+  .status.is-warn { color: var(--warn); }
+  .status.is-warn .dot { background: var(--warn); }
+  .error-box {
+    margin: 10px 12px 0; padding: 10px 12px; border-radius: var(--radius-sm);
+    border: 1px solid color-mix(in srgb, var(--bad) 38%, var(--line));
+    background: var(--bad-soft); color: var(--bad); font-size: 0.82rem; line-height: 1.55;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .err-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .err-head b { font-weight: 700; }
+  .err-where {
+    display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+    background: var(--surface); color: var(--bad); font-size: 0.76rem; font-weight: 700; white-space: nowrap;
+  }
+  .err-msg { margin-top: 4px; color: var(--ink-soft); }
+
+  /* ── 뷰 컨테이너 ── */
+  .views { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 360px; }
+  .view { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .view-code { }
+  .placeholder { padding: 28px 18px; color: var(--muted); font-size: 0.86rem; line-height: 1.8; text-align: center; }
+  .placeholder b { color: var(--ink-soft); }
+
+  /* ── 코드 뷰 ── */
+  .code-out {
+    flex: 1; overflow: auto; padding: 10px 0; position: relative;
+    background: var(--surface-2); font-family: var(--mono); font-size: 0.8rem; line-height: 1.6;
+    height: 56vh; max-height: 660px; min-height: 330px; tab-size: 2;
+  }
+  .code-out pre { margin: 0; display: block; width: max-content; min-width: 100%; font: inherit; }
+  .cl { display: flex; align-items: flex-start; min-height: 1.6em; min-width: 100%; padding-right: 14px; }
+  .cl .ln { flex: none; width: 3.7em; padding: 0 10px 0 6px; text-align: right; color: var(--muted); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; }
+  .cl .lc { flex: 1; min-width: 0; white-space: pre; }
+  .cl.err { background: var(--bad-soft); box-shadow: inset 3px 0 0 var(--bad); }
+  .cl.err .ln { color: var(--bad); font-weight: 700; }
+  .code-out.wrap pre { width: auto; min-width: 0; }
+  .code-out.wrap .cl .lc { white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+
+  .t-key { color: var(--t-key); }
+  .t-str, .t-tmpl { color: var(--t-str); }
+  .t-num { color: var(--t-num); }
+  .t-bool, .t-null, .t-regex { color: var(--t-bool); }
+  .t-kw, .t-at, .t-meta { color: var(--t-kw); }
+  .t-com { color: var(--t-com); font-style: italic; }
+  .t-tag { color: var(--t-key); }
+  .t-attr { color: var(--t-attr); }
+  .t-prop { color: var(--t-key); }
+  .t-punc { color: var(--t-punc); }
+
+  /* ── JSON 트리 ── */
+  .tree-tools {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--surface);
+  }
+  .tree-tools input {
+    flex: 1; min-width: 130px; height: 32px; padding: 0 10px;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--ink);
+    font-size: 0.8rem;
+  }
+  .tree-tools input::placeholder { color: var(--muted); opacity: 1; }
+  #treeInfo { font-size: 0.76rem; color: var(--muted); white-space: nowrap; }
+  #treeOut {
+    flex: 1; overflow: auto; padding: 10px 12px 16px; max-height: 640px; min-height: 300px;
+    background: var(--surface-2); font-family: var(--mono); font-size: 0.8rem; line-height: 1.65;
+  }
+  .tree-empty { padding: 22px 8px; color: var(--muted); font-size: 0.84rem; text-align: center; line-height: 1.7; font-family: var(--font); }
+  .trow { display: flex; align-items: baseline; gap: 1px; flex-wrap: wrap; padding: 1px 4px; border-radius: 6px; }
+  .tcaret {
+    flex: none; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 6px;
+    background: var(--surface); color: var(--ink-soft); font-size: 0.76rem; line-height: 1; cursor: pointer;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .tcaret:hover { background: var(--accent-soft); color: var(--accent-dark); }
+  .tcaret-space { flex: none; display: inline-block; width: 22px; }
+  .tchildren { margin-left: 12px; padding-left: 10px; border-left: 1px dashed var(--line-strong); }
+  .tnode.collapsed > .tchildren { display: none; }
+  .tkey { color: var(--t-key); }
+  .tidx { color: var(--muted); }
+  .tcolon { color: var(--muted); }
+  .tbrace { color: var(--muted); font-weight: 700; margin-left: 3px; }
+  .tcount { color: var(--muted); font-size: 0.72rem; margin-left: 6px; font-family: var(--font); }
+  .tval.t-str { color: var(--t-str); }
+  .tval.t-num { color: var(--t-num); }
+  .tval.t-bool { color: var(--t-bool); }
+  .tval.t-null { color: var(--t-bool); font-style: italic; }
+  .tempty { color: var(--muted); font-size: 0.76rem; padding: 2px 4px; }
+  .tnode.thit > .trow { background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
+
+  /* ── HTML 미리보기 ── */
+  .preview-note {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    padding: 8px 12px; border-bottom: 1px dashed var(--line); font-size: 0.76rem; color: var(--muted); line-height: 1.5;
+    background: var(--surface);
+  }
+  .preview-note b { color: var(--ink-soft); }
+  .preview-note .btn { margin-left: auto; }
+  #previewFrame { flex: 1; width: 100%; height: 56vh; max-height: 660px; min-height: 330px; border: 0; background: #ffffff; display: block; }
+  #previewEmpty { padding: 26px 16px; color: var(--muted); font-size: 0.84rem; text-align: center; line-height: 1.7; }
+
+  /* ── 안내 ── */
+  .guide {
+    margin-top: 14px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--surface); box-shadow: var(--shadow);
+  }
+  .guide summary { cursor: pointer; font-size: 0.88rem; font-weight: 700; color: var(--ink-soft); }
+  .guide ul { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; color: var(--muted); font-size: 0.82rem; line-height: 1.65; }
+  .guide li b { color: var(--ink-soft); }
+  .guide code { font-family: var(--mono); font-size: 0.9em; padding: 1px 5px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); overflow-wrap: anywhere; }
+
+  footer { padding: 20px 0 34px; color: var(--muted); font-size: 0.78rem; line-height: 1.7; }
+  footer .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
+
+  /* ── 토스트 ── */
+  #toast {
+    position: fixed; left: 50%; bottom: 22px; z-index: 50;
+    transform: translateX(-50%) translateY(10px);
+    max-width: calc(100vw - 28px); padding: 9px 16px; border-radius: 999px;
+    background: #111827; color: #ffffff; font-size: 0.82rem; font-weight: 600; text-align: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  html[data-theme="dark"] #toast { background: #f2f4f9; color: #0b0e14; }
+
+  @media (max-width: 1020px) {
+    .workspace { grid-template-columns: minmax(0, 1fr); }
+    .tb-actions { margin-left: 0; }
+    #input { height: 38vh; min-height: 220px; max-height: 420px; }
+    .code-out { height: 52vh; min-height: 280px; }
+    #previewFrame { height: 52vh; min-height: 280px; }
+    #treeOut { max-height: 520px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 14px; }
+    .hero { padding: 14px 0 12px; }
+    .toolbar { padding: 10px 12px; gap: 8px 10px; }
+    .tb-actions { width: 100%; }
+    .tb-actions .btn { flex: 1 1 auto; }
+    .panel-head { padding: 9px 10px; }
+    .out-actions { width: 100%; }
+    .out-actions .btn { flex: 1 1 auto; }
+    .tabs { width: 100%; }
+    .tab { flex: 1; text-align: center; }
+    #input { font-size: 0.78rem; padding: 10px 12px; }
+    .code-out { font-size: 0.76rem; }
+    .cl .ln { width: 3.2em; padding: 0 6px 0 4px; }
+    #treeOut { font-size: 0.76rem; }
+    .privacy-pill { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="top-row">
+        <div class="top-left">
+          <span class="brand"><span aria-hidden="true">🧩</span>Code Formatter</span>
+          <a class="back-link" href="../3655be317266/">← 개인용 도구 허브</a>
+        </div>
+        <div class="top-actions">
+          <span class="privacy-pill">🔒 비공개 · 브라우저 안에서만 처리</span>
+          <button class="theme-btn" id="themeToggle" type="button" aria-label="라이트/다크 테마 바꾸기">
+            <span class="ico" id="themeIcon" aria-hidden="true">🌙</span><span id="themeLabel">다크</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>코드 정렬·뷰어</h1>
+        <p class="lead"><b>JSON · HTML · CSS · JavaScript · XML</b>을 붙여넣으면 언어를 자동으로 감지해 <b>정렬</b>·<b>한 줄 압축</b>·<b>트리</b>·<b>미리보기</b>까지 한 화면에서 처리합니다. 입력한 코드는 어디에도 전송되지 않고 이 브라우저 안에서만 처리됩니다.</p>
+      </section>
+
+      <section class="toolbar" aria-label="정렬 도구 설정">
+        <div class="tb-group">
+          <label for="langSelect">언어</label>
+          <select id="langSelect" aria-label="언어 선택">
+            <option value="auto">자동 감지</option>
+            <option value="json">JSON</option>
+            <option value="html">HTML</option>
+            <option value="css">CSS</option>
+            <option value="js">JavaScript</option>
+            <option value="xml">XML</option>
+          </select>
+          <span id="langBadge" class="badge">감지 대기</span>
+        </div>
+        <div class="tb-group">
+          <label for="indentSelect">들여쓰기</label>
+          <select id="indentSelect" aria-label="들여쓰기 간격">
+            <option value="2">2칸</option>
+            <option value="4">4칸</option>
+            <option value="tab">탭</option>
+          </select>
+        </div>
+        <label class="switch" for="autoFormat"><input type="checkbox" id="autoFormat" checked> 붙여넣기 즉시 정렬</label>
+        <div class="tb-actions">
+          <button class="btn primary" id="btnFormat" type="button">✨ 정렬</button>
+          <button class="btn" id="btnMinify" type="button">🗜 한 줄 압축</button>
+          <button class="btn" id="btnRestore" type="button">↩ 원본 복원</button>
+          <button class="btn" id="btnExample" type="button">📄 예시</button>
+          <button class="btn ghost" id="btnClear" type="button">🗑 지우기</button>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <section class="panel input-panel" aria-label="코드 입력">
+          <div class="panel-head">
+            <h2>입력</h2>
+            <span class="meta" id="inputStats">0줄 · 0자</span>
+          </div>
+          <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="정렬할 코드 입력" placeholder="여기에 코드를 붙여넣으세요. 예: {&quot;a&quot;:1}&nbsp; · &nbsp;&lt;div&gt;...&lt;/div&gt;&nbsp; · &nbsp;.box { color: red; }&nbsp; · &nbsp;const x = 1;&nbsp; · &nbsp;&lt;note&gt;...&lt;/note&gt;"></textarea>
+        </section>
+
+        <section class="panel output-panel" aria-label="결과">
+          <div class="panel-head">
+            <div class="tabs" role="tablist" aria-label="보기 모드">
+              <button class="tab active" type="button" role="tab" aria-selected="true" data-view="code">코드 뷰</button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-view="tree">JSON 트리</button>
+              <button class="tab" type="button" role="tab" aria-selected="false" data-view="preview">HTML 미리보기</button>
+            </div>
+            <div class="out-actions">
+              <button class="btn tiny" id="btnWrap" type="button" aria-pressed="false">줄바꿈</button>
+              <button class="btn tiny" id="btnCopy" type="button">📋 복사</button>
+              <button class="btn tiny" id="btnDownload" type="button">⬇ 다운로드</button>
+            </div>
+          </div>
+          <div class="status" id="statusBar" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="statusText">코드를 붙여넣으면 언어를 자동으로 감지합니다.</span></div>
+          <div class="error-box" id="errorBox" role="alert" hidden>
+            <div class="err-head"><b id="errorTitle">문법 오류</b><span class="err-where" id="errorWhere"></span></div>
+            <div class="err-msg" id="errorMsg"></div>
+          </div>
+          <div class="views">
+            <div class="view view-code" id="viewCode">
+              <div class="code-out" id="codeOut" tabindex="0" aria-label="정렬된 코드"></div>
+            </div>
+            <div class="view view-tree" id="viewTree" hidden>
+              <div class="tree-tools" id="treeTools" hidden>
+                <button class="btn tiny" id="btnExpandAll" type="button">전체 펼치기</button>
+                <button class="btn tiny" id="btnCollapseAll" type="button">전체 접기</button>
+                <input type="search" id="treeSearch" placeholder="키·값 검색" aria-label="트리에서 키와 값 검색" autocomplete="off">
+                <span id="treeInfo" role="status" aria-live="polite">키나 값으로 검색할 수 있습니다.</span>
+              </div>
+              <div id="treeOut"></div>
+            </div>
+            <div class="view view-preview" id="viewPreview" hidden>
+              <div class="preview-note" id="previewNote" hidden>
+                <span>🛡️ 미리보기는 <b>sandbox</b>로 격리되어 <b>스크립트와 외부 요청이 제거·차단</b>됩니다. 마크업·스타일 확인용입니다.</span>
+                <button class="btn tiny" id="btnPreviewRefresh" type="button">🔄 새로고침</button>
+              </div>
+              <div id="previewEmpty">HTML 코드를 정렬하면 여기에서 안전하게 미리보기를 볼 수 있습니다.</div>
+              <iframe id="previewFrame" sandbox="" referrerpolicy="no-referrer" title="HTML 미리보기 (스크립트 실행 차단)" hidden></iframe>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <details class="guide">
+        <summary>사용 팁 · 지원 기능 · 주의사항</summary>
+        <ul>
+          <li><b>언어 자동 감지</b> — JSON·HTML·CSS·JavaScript·XML을 자동으로 구분해 오른쪽 위 배지에 표시합니다. 애매하면 [언어]에서 직접 고르세요.</li>
+          <li><b>정렬·압축·복원</b> — [정렬]은 들여쓰기(2칸·4칸·탭) 기준으로 줄을 맞추고, [한 줄 압축]은 공백·주석을 최소화합니다. [원본 복원]은 정렬 직전 입력으로 결과를 되돌립니다.</li>
+          <li><b>붙여넣기 즉시 정렬</b> — 체크되어 있으면 코드를 붙여넣는 순간 자동으로 정렬합니다. 원치 않으면 체크를 해제하세요.</li>
+          <li><b>JSON 오류 진단</b> — 문법이 틀리면 정확한 <b>줄·열</b>과 이유를 알려 주고 해당 줄을 빨간색으로 표시합니다. 숫자 리터럴은 변형 없이 그대로 보존합니다.</li>
+          <li><b>JSON 트리</b> — 접기/펼치기, 전체 펼치기/전체 접기, 키·값 검색(일치 항목 강조·자동 펼침)을 지원합니다. 항목이 6,000개를 넘으면 트리는 생략됩니다.</li>
+          <li><b>HTML 미리보기 주의</b> — 미리보기는 <code>sandbox=""</code>와 CSP로 격리되어 <b>스크립트(인라인 이벤트 포함)가 실행되지 않고</b>, 미리보기 문서에서 script·iframe과 외부 이미지·CSS·폰트·링크·폼 주소가 제거·차단됩니다. 내 코드가 의도한 대로 동작하는지 보는 용도가 아니라 <b>레이아웃·마크업 확인용</b>입니다.</li>
+          <li><b>보기 모드</b> — 코드 뷰의 [줄바꿈] 버튼으로 긴 줄을 접어 화면에 맞출 수 있고, [복사]와 [다운로드]는 화면 장식이 아닌 순수 코드를 복사·저장합니다.</li>
+          <li><b>처리 위치</b> — 모든 변환은 이 브라우저 안에서만 실행되며 서버 전송·광고·분석 스크립트·외부 CDN이 없습니다. 저장되는 값은 테마 설정 하나뿐입니다.</li>
+        </ul>
+      </details>
+    </main>
+
+    <footer>
+      <div class="foot-row">
+        <span>코드 정렬·뷰어 · 개인용 비공개 도구 · 검색 노출 없음</span>
+        <span>모든 처리는 브라우저 안에서만 · 2027.01.02</span>
+      </div>
+    </footer>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+/* 코드 정렬·뷰어 — 단일 파일, 외부 요청 0, 모든 처리는 브라우저 안에서만 */
+(function () {
+  'use strict';
+
+  /* ═════════════════ 공통 유틸 ═════════════════ */
+  function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function escAttr(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function collapseWs(s) {
+    return String(s).replace(/[ \t\r\n\f]+/g, ' ');
+  }
+  function lineColOf(src, idx) {
+    var line = 1, col = 1;
+    var lim = Math.min(idx, src.length);
+    for (var i = 0; i < lim; i++) {
+      if (src[i] === '\n') { line++; col = 1; } else col++;
+    }
+    return { line: line, col: col };
+  }
+  function countLines(s) {
+    return s === '' ? 0 : s.split('\n').length;
+  }
+  function langLabel(lang) {
+    var m = { json: 'JSON', html: 'HTML', css: 'CSS', js: 'JavaScript', xml: 'XML' };
+    return m[lang] || '코드';
+  }
+
+  /* ═════════════════ JSON ═════════════════ */
+  function jsonValidate(src) {
+    var i = 0, n = src.length;
+    function fail(msg, idx) {
+      var lc = lineColOf(src, idx);
+      var e = new Error(msg);
+      e.jsonError = { message: msg, index: idx, line: lc.line, col: lc.col };
+      throw e;
+    }
+    function ws() {
+      while (i < n && (src[i] === ' ' || src[i] === '\t' || src[i] === '\n' || src[i] === '\r')) i++;
+    }
+    function parseString() {
+      var start = i;
+      i++;
+      while (i < n) {
+        var c = src[i];
+        if (c === '"') { i++; return; }
+        if (c === '\\') {
+          var nx = src[i + 1];
+          if (nx === undefined) fail('문자열이 끝나지 않았습니다. 닫는 따옴표(")가 필요합니다.', n);
+          if (nx === 'u') {
+            var hex = src.substr(i + 2, 4);
+            if (!/^[0-9a-fA-F]{4}$/.test(hex)) fail('\\u 뒤에는 4자리 16진수가 와야 합니다.', i);
+            i += 6; continue;
+          }
+          if ('"\\/bfnrt'.indexOf(nx) < 0) fail('잘못된 이스케이프 문자입니다: \\' + nx, i);
+          i += 2; continue;
+        }
+        if (c === '\n' || c === '\r') fail('문자열이 끝나지 않았습니다. 줄바꿈 전에 닫는 따옴표(")가 필요합니다.', i);
+        if (c.charCodeAt(0) < 0x20) fail('문자열 안에 허용되지 않는 제어 문자가 있습니다.', i);
+        i++;
+      }
+      fail('문자열이 끝나지 않았습니다. 닫는 따옴표(")가 필요합니다.', start);
+    }
+    function parseNumber() {
+      var start = i;
+      if (src[i] === '-') i++;
+      if (i >= n) fail('숫자 값이 필요합니다.', start);
+      if (src[i] === '0') {
+        i++;
+        if (src[i] >= '0' && src[i] <= '9') fail('숫자 앞자리에 불필요한 0이 있습니다.', i);
+      } else if (src[i] >= '1' && src[i] <= '9') {
+        while (src[i] >= '0' && src[i] <= '9') i++;
+      } else {
+        fail('숫자 값이 필요합니다.', i);
+      }
+      if (src[i] === '.') {
+        i++;
+        if (!(src[i] >= '0' && src[i] <= '9')) fail('소수점 뒤에 숫자가 필요합니다.', i);
+        while (src[i] >= '0' && src[i] <= '9') i++;
+      }
+      if (src[i] === 'e' || src[i] === 'E') {
+        i++;
+        if (src[i] === '+' || src[i] === '-') i++;
+        if (!(src[i] >= '0' && src[i] <= '9')) fail('지수(e) 뒤에 숫자가 필요합니다.', i);
+        while (src[i] >= '0' && src[i] <= '9') i++;
+      }
+    }
+    function parseValue(depth) {
+      if (depth > 400) fail('중첩이 너무 깊습니다(400단계 초과).', i);
+      ws();
+      if (i >= n) fail('값이 필요합니다.', i);
+      var c = src[i];
+      if (c === '{') { parseObject(depth); return; }
+      if (c === '[') { parseArray(depth); return; }
+      if (c === '"') { parseString(); return; }
+      if (c === '-' || (c >= '0' && c <= '9')) { parseNumber(); return; }
+      if (src.startsWith('true', i)) { i += 4; return; }
+      if (src.startsWith('false', i)) { i += 5; return; }
+      if (src.startsWith('null', i)) { i += 4; return; }
+      fail("값이 올바르지 않습니다: '" + c + "'", i);
+    }
+    function parseObject(depth) {
+      i++;
+      ws();
+      if (src[i] === '}') { i++; return; }
+      while (true) {
+        ws();
+        if (i >= n) fail("객체가 끝나지 않았습니다. '}'가 필요합니다.", n);
+        if (src[i] === '}') fail("'}' 앞에 항목 이름이 필요합니다. 마지막 항목 뒤에 쉼표(,)가 남아 있지 않은지 확인하세요.", i);
+        if (src[i] !== '"') fail('객체의 키(속성 이름)는 큰따옴표(")로 감싸야 합니다.', i);
+        parseString();
+        ws();
+        if (src[i] !== ':') fail('속성 이름 뒤에 콜론(:)이 필요합니다.', i);
+        i++;
+        parseValue(depth + 1);
+        ws();
+        if (src[i] === ',') { i++; continue; }
+        if (src[i] === '}') { i++; return; }
+        if (i >= n) fail("객체가 끝나지 않았습니다. '}'가 필요합니다.", n);
+        fail('쉼표(,) 또는 닫는 중괄호(})가 필요합니다.', i);
+      }
+    }
+    function parseArray(depth) {
+      i++;
+      ws();
+      if (src[i] === ']') { i++; return; }
+      while (true) {
+        ws();
+        if (i >= n) fail("배열이 끝나지 않았습니다. ']'가 필요합니다.", n);
+        if (src[i] === ']') fail("']' 앞에 값이 필요합니다. 마지막 값 뒤에 쉼표(,)가 남아 있지 않은지 확인하세요.", i);
+        parseValue(depth + 1);
+        ws();
+        if (src[i] === ',') { i++; continue; }
+        if (src[i] === ']') { i++; return; }
+        if (i >= n) fail("배열이 끝나지 않았습니다. ']'가 필요합니다.", n);
+        fail('쉼표(,) 또는 닫는 대괄호(])가 필요합니다.', i);
+      }
+    }
+    try {
+      ws();
+      if (i >= n) return { ok: false, error: { message: '내용이 비어 있습니다.', index: 0, line: 1, col: 1 } };
+      parseValue(0);
+      ws();
+      if (i < n) fail('JSON 값 뒤에 불필요한 내용이 있습니다.', i);
+      return { ok: true };
+    } catch (e) {
+      if (e && e.jsonError) return { ok: false, error: e.jsonError };
+      return { ok: false, error: { message: String((e && e.message) || e), index: 0, line: 1, col: 1 } };
+    }
+  }
+
+  function jsonTokens(src) {
+    var toks = [], i = 0, n = src.length;
+    while (i < n) {
+      var c = src[i];
+      if (c === ' ' || c === '\t' || c === '\n' || c === '\r') {
+        var j = i;
+        while (j < n && (src[j] === ' ' || src[j] === '\t' || src[j] === '\n' || src[j] === '\r')) j++;
+        toks.push({ t: 'ws', text: src.slice(i, j) });
+        i = j; continue;
+      }
+      if (c === '"') {
+        var j2 = i + 1;
+        while (j2 < n) {
+          if (src[j2] === '\\') { j2 += 2; continue; }
+          if (src[j2] === '"') { j2++; break; }
+          j2++;
+        }
+        if (j2 > n) j2 = n;
+        var k = j2;
+        while (k < n && (src[k] === ' ' || src[k] === '\t' || src[k] === '\n' || src[k] === '\r')) k++;
+        toks.push({ t: src[k] === ':' ? 'key' : 'str', text: src.slice(i, j2) });
+        i = j2; continue;
+      }
+      if (c === '-' || (c >= '0' && c <= '9')) {
+        var m = /^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/.exec(src.slice(i));
+        if (m) { toks.push({ t: 'num', text: m[0] }); i += m[0].length; continue; }
+      }
+      if (src.startsWith('true', i)) { toks.push({ t: 'bool', text: 'true' }); i += 4; continue; }
+      if (src.startsWith('false', i)) { toks.push({ t: 'bool', text: 'false' }); i += 5; continue; }
+      if (src.startsWith('null', i)) { toks.push({ t: 'null', text: 'null' }); i += 4; continue; }
+      toks.push({ t: 'punc', text: c });
+      i++;
+    }
+    return toks;
+  }
+
+  function formatJson(src, indentUnit) {
+    var toks = jsonTokens(src).filter(function (t) { return t.t !== 'ws'; });
+    var out = '', depth = 0;
+    function ind(d) { var s = ''; for (var q = 0; q < d; q++) s += indentUnit; return s; }
+    for (var i = 0; i < toks.length; i++) {
+      var tk = toks[i];
+      if (tk.t === 'punc') {
+        var c = tk.text;
+        if (c === '{' || c === '[') {
+          var close = c === '{' ? '}' : ']';
+          var nx = toks[i + 1];
+          if (nx && nx.t === 'punc' && nx.text === close) { out += c + close; i++; continue; }
+          depth++;
+          out += c + '\n' + ind(depth);
+        } else if (c === '}' || c === ']') {
+          depth = Math.max(0, depth - 1);
+          out += '\n' + ind(depth) + c;
+        } else if (c === ',') {
+          out += ',\n' + ind(depth);
+        } else if (c === ':') {
+          out += ': ';
+        } else {
+          out += c;
+        }
+      } else {
+        out += tk.text;
+      }
+    }
+    return out;
+  }
+
+  function minifyJson(src) {
+    return jsonTokens(src).filter(function (t) { return t.t !== 'ws'; }).map(function (t) { return t.text; }).join('');
+  }
+
+  /* ═════════════════ HTML / XML ═════════════════ */
+  var HTML_VOID = { area: 1, base: 1, br: 1, col: 1, embed: 1, hr: 1, img: 1, input: 1, link: 1, meta: 1, param: 1, source: 1, track: 1, wbr: 1 };
+  var HTML_INLINE = { a: 1, abbr: 1, b: 1, bdi: 1, bdo: 1, br: 1, button: 1, cite: 1, code: 1, data: 1, del: 1, dfn: 1, em: 1, i: 1, img: 1, input: 1, ins: 1, kbd: 1, label: 1, mark: 1, q: 1, s: 1, samp: 1, select: 1, small: 1, span: 1, strong: 1, sub: 1, sup: 1, textarea: 1, time: 1, u: 1, var: 1, wbr: 1, option: 1 };
+  var HTML_RAW = { script: 1, style: 1 };
+  var HTML_PRESERVE = { pre: 1, textarea: 1 };
+  var HTML_TAG_HINT = { html: 1, head: 1, body: 1, div: 1, span: 1, p: 1, a: 1, ul: 1, ol: 1, li: 1, table: 1, thead: 1, tbody: 1, tr: 1, td: 1, th: 1, script: 1, style: 1, meta: 1, link: 1, title: 1, h1: 1, h2: 1, h3: 1, h4: 1, h5: 1, h6: 1, section: 1, article: 1, header: 1, footer: 1, nav: 1, main: 1, form: 1, input: 1, button: 1, img: 1, br: 1, hr: 1, label: 1, select: 1, option: 1, textarea: 1 };
+
+  function tokenizeMarkup(src, mode) {
+    var toks = [], i = 0, n = src.length;
+    var isHtml = mode === 'html';
+    while (i < n) {
+      if (src[i] !== '<') {
+        var j = src.indexOf('<', i);
+        if (j < 0) j = n;
+        toks.push({ type: 'text', text: src.slice(i, j), start: i });
+        i = j; continue;
+      }
+      if (src.startsWith('<!--', i)) {
+        var e = src.indexOf('-->', i + 4);
+        e = e < 0 ? n : e + 3;
+        toks.push({ type: 'comment', raw: src.slice(i, e), start: i });
+        i = e; continue;
+      }
+      if (src.startsWith('<![CDATA[', i)) {
+        var e2 = src.indexOf(']]>', i + 9);
+        e2 = e2 < 0 ? n : e2 + 3;
+        toks.push({ type: 'cdata', raw: src.slice(i, e2), start: i });
+        i = e2; continue;
+      }
+      if (src.startsWith('<!', i)) {
+        var j2 = i + 2, q = null;
+        while (j2 < n) {
+          var ch = src[j2];
+          if (q) { if (ch === q) q = null; }
+          else if (ch === '"' || ch === "'") q = ch;
+          else if (ch === '>') { j2++; break; }
+          j2++;
+        }
+        toks.push({ type: 'doctype', raw: src.slice(i, j2), start: i });
+        i = j2; continue;
+      }
+      if (src.startsWith('<?', i)) {
+        var e3 = src.indexOf('?>', i + 2);
+        if (e3 >= 0) { toks.push({ type: 'pi', raw: src.slice(i, e3 + 2), start: i }); i = e3 + 2; continue; }
+        var e3b = src.indexOf('>', i + 2);
+        e3b = e3b < 0 ? n : e3b + 1;
+        toks.push({ type: 'pi', raw: src.slice(i, e3b), start: i });
+        i = e3b; continue;
+      }
+      if (src[i + 1] === '/') {
+        var j3 = i + 2;
+        while (j3 < n && /[^\s>]/.test(src[j3])) j3++;
+        var nameEnd = j3;
+        while (j3 < n && src[j3] !== '>') j3++;
+        if (j3 < n) j3++;
+        toks.push({ type: 'close', name: src.slice(i + 2, nameEnd), raw: src.slice(i, j3), start: i });
+        i = j3; continue;
+      }
+      if (!/[A-Za-z_]/.test(src[i + 1] || '')) {
+        toks.push({ type: 'text', text: '<', start: i });
+        i++; continue;
+      }
+      var j4 = i + 1;
+      while (j4 < n && /[^\s/>]/.test(src[j4])) j4++;
+      var name = src.slice(i + 1, j4);
+      var q4 = null;
+      while (j4 < n) {
+        var c4 = src[j4];
+        if (q4) { if (c4 === q4) q4 = null; j4++; continue; }
+        if (c4 === '"' || c4 === "'") { q4 = c4; j4++; continue; }
+        if (c4 === '>') { j4++; break; }
+        j4++;
+      }
+      if (j4 > n) j4 = n;
+      var rawTag = src.slice(i, j4);
+      var selfClosing = /\/\s*>$/.test(rawTag);
+      toks.push({ type: 'open', name: name, raw: rawTag, selfClosing: selfClosing, start: i });
+      i = j4;
+      if (isHtml && HTML_RAW[name.toLowerCase()] && !selfClosing) {
+        var re = new RegExp('</' + name + '\\s*>', 'i');
+        var rest = src.slice(i);
+        var mm = re.exec(rest);
+        var rawEnd = mm ? i + mm.index : n;
+        if (rawEnd > i) toks.push({ type: 'rawtext', text: src.slice(i, rawEnd), start: i });
+        i = rawEnd;
+        if (!mm) toks.push({ type: 'close', name: name, raw: '</' + name + '>', start: n, synthetic: true });
+      }
+    }
+    return toks;
+  }
+
+  function parseMarkup(src, mode) {
+    var toks = tokenizeMarkup(src, mode);
+    var root = { type: 'root', name: '#root', lname: '#root', children: [] };
+    var stack = [root];
+    var error = null;
+    function top() { return stack[stack.length - 1]; }
+    for (var i = 0; i < toks.length; i++) {
+      var tk = toks[i];
+      if (tk.type === 'open') {
+        var lname = tk.name.toLowerCase();
+        var isVoid = (mode === 'html' && HTML_VOID[lname]) || tk.selfClosing;
+        var node = { type: 'element', name: tk.name, lname: lname, openRaw: tk.raw, closeRaw: null, selfClosing: tk.selfClosing, children: [], start: tk.start };
+        top().children.push(node);
+        if (!isVoid) stack.push(node);
+      } else if (tk.type === 'close') {
+        var cname = tk.name.toLowerCase();
+        var idx = -1;
+        for (var k = stack.length - 1; k >= 1; k--) { if (stack[k].lname === cname) { idx = k; break; } }
+        if (idx < 1) {
+          if (mode === 'xml' && !error) error = { message: '</' + tk.name + '>에 해당하는 여는 태그가 없습니다.', index: tk.start };
+          else if (mode === 'html') top().children.push({ type: 'text', text: tk.raw, start: tk.start });
+          continue;
+        }
+        if (mode === 'xml' && idx !== stack.length - 1 && !error) {
+          error = { message: '<' + top().name + '> 태그가 닫히기 전에 </' + tk.name + '>가 나왔습니다. 닫는 순서를 확인하세요.', index: tk.start };
+        }
+        stack[idx].closeRaw = tk.raw;
+        stack.length = idx;
+      } else {
+        top().children.push(tk);
+      }
+    }
+    if (mode === 'xml' && stack.length > 1 && !error) {
+      var un = stack[stack.length - 1];
+      error = { message: '<' + un.name + '> 태그가 닫히지 않았습니다. </' + un.name + '>가 필요합니다.', index: un.start };
+    }
+    return { root: root, error: error };
+  }
+
+  function normalizeTagRaw(raw) {
+    var out = '', q = null, i = 0, n = raw.length;
+    while (i < n) {
+      var c = raw[i];
+      if (q) { out += c; if (c === q) q = null; i++; continue; }
+      if (c === '"' || c === "'") { q = c; out += c; i++; continue; }
+      if (/\s/.test(c)) {
+        while (i < n && /\s/.test(raw[i])) i++;
+        var rest = raw[i];
+        if (rest === '>' || rest === undefined) continue;
+        if (rest === '/' && raw[i + 1] === '>') continue;
+        out += ' ';
+        continue;
+      }
+      out += c; i++;
+    }
+    return out;
+  }
+
+  function inlineFragment(node, mode) {
+    if (node.type === 'text') return collapseWs(node.text);
+    if (node.type === 'cdata') return node.raw;
+    if (node.type !== 'element') return null;
+    var lname = node.lname;
+    if (mode === 'html') {
+      if (HTML_RAW[lname] || HTML_PRESERVE[lname]) return null;
+      if (HTML_VOID[lname] || node.selfClosing) return normalizeTagRaw(node.openRaw);
+      if (!HTML_INLINE[lname]) return null;
+    } else if (node.selfClosing) {
+      return normalizeTagRaw(node.openRaw);
+    }
+    var inner = '';
+    for (var i = 0; i < node.children.length; i++) {
+      var f = inlineFragment(node.children[i], mode);
+      if (f === null) return null;
+      inner += f;
+    }
+    return normalizeTagRaw(node.openRaw) + inner + (node.closeRaw || ('</' + node.name + '>'));
+  }
+
+  function singleLineElement(node, mode) {
+    var lname = node.lname;
+    if (mode === 'html') {
+      if (HTML_RAW[lname] || HTML_PRESERVE[lname]) return null;
+      if (HTML_VOID[lname] || node.selfClosing) return normalizeTagRaw(node.openRaw);
+    } else if (node.selfClosing) {
+      return normalizeTagRaw(node.openRaw);
+    }
+    var close = node.closeRaw || ('</' + node.name + '>');
+    if (!node.children.length) return normalizeTagRaw(node.openRaw) + close;
+    if (mode === 'xml') {
+      for (var t = 0; t < node.children.length; t++) {
+        var ct = node.children[t].type;
+        if (ct !== 'text' && ct !== 'cdata') return null;
+      }
+    }
+    var inner = '';
+    for (var i = 0; i < node.children.length; i++) {
+      var f = inlineFragment(node.children[i], mode);
+      if (f === null) return null;
+      inner += f;
+    }
+    inner = inner.trim();
+    var one = normalizeTagRaw(node.openRaw) + inner + close;
+    if (one.indexOf('\n') >= 0 || one.length > 100) return null;
+    return one;
+  }
+
+  function dedentLines(text, depth, indentUnit, lines) {
+    var clean = text.replace(/^[ \t]*\r?\n/, '').replace(/[ \t\r\n]+$/, '');
+    var rlines = clean.split(/\r?\n/);
+    var minInd = null;
+    for (var i = 0; i < rlines.length; i++) {
+      if (rlines[i].trim() === '') continue;
+      var m = /^[ \t]*/.exec(rlines[i])[0].length;
+      if (minInd === null || m < minInd) minInd = m;
+    }
+    if (minInd === null) minInd = 0;
+    var pre = '';
+    for (var q = 0; q < depth; q++) pre += indentUnit;
+    for (var k = 0; k < rlines.length; k++) {
+      if (rlines[k].trim() === '') lines.push('');
+      else lines.push(pre + rlines[k].slice(minInd));
+    }
+  }
+
+  function formatMarkup(src, mode, indentUnit) {
+    var parsed = parseMarkup(src, mode);
+    if (parsed.error) return { error: parsed.error };
+    var lines = [];
+    function ind(d) { var s = ''; for (var q = 0; q < d; q++) s += indentUnit; return s; }
+    function pushLine(d, text) { lines.push(ind(d) + text); }
+    function pushRawLines(d, raw) {
+      var rl = raw.split(/\r?\n/);
+      if (rl.length === 1) pushLine(d, raw);
+      else {
+        pushLine(d, rl[0]);
+        for (var k = 1; k < rl.length; k++) lines.push(rl[k]);
+      }
+    }
+    function emitNode(node, depth) {
+      if (node.type === 'text') {
+        var t = collapseWs(node.text).trim();
+        if (t) pushLine(depth, t);
+        return;
+      }
+      if (node.type === 'comment' || node.type === 'doctype' || node.type === 'pi' || node.type === 'cdata') {
+        pushRawLines(depth, node.raw);
+        return;
+      }
+      if (node.type === 'rawtext') {
+        dedentLines(node.text, depth, indentUnit, lines);
+        return;
+      }
+      if (node.type !== 'element') return;
+      var lname = node.lname;
+      var open = normalizeTagRaw(node.openRaw);
+      var close = node.closeRaw || ('</' + node.name + '>');
+      if (node.selfClosing || (mode === 'html' && HTML_VOID[lname])) { pushLine(depth, open); return; }
+      if (mode === 'html' && HTML_PRESERVE[lname]) {
+        var rawInner = node.children.map(function (c) { return c.type === 'text' ? c.text : (c.raw || ''); }).join('');
+        var rawBlock = open + rawInner + close;
+        var pl = rawBlock.split(/\r?\n/);
+        lines.push(ind(depth) + pl[0]);
+        for (var pi = 1; pi < pl.length; pi++) lines.push(pl[pi]);
+        return;
+      }
+      if (mode === 'html' && HTML_RAW[lname]) {
+        var hasContent = node.children.some(function (c) { return (c.type === 'rawtext' || c.type === 'text') && c.text.trim() !== ''; });
+        if (!hasContent) { pushLine(depth, open + close); return; }
+        pushLine(depth, open);
+        for (var ci = 0; ci < node.children.length; ci++) {
+          var ch = node.children[ci];
+          if (ch.type === 'rawtext') emitNode(ch, depth + 1);
+          else if (ch.type === 'text') { var tx = collapseWs(ch.text).trim(); if (tx) pushLine(depth + 1, tx); }
+        }
+        pushLine(depth, close);
+        return;
+      }
+      var one = singleLineElement(node, mode);
+      if (one !== null) { pushLine(depth, one); return; }
+      pushLine(depth, open);
+      for (var k = 0; k < node.children.length; k++) emitNode(node.children[k], depth + 1);
+      pushLine(depth, close);
+    }
+    for (var r = 0; r < parsed.root.children.length; r++) emitNode(parsed.root.children[r], 0);
+    return { text: lines.join('\n') };
+  }
+
+  function minifyMarkup(src, mode) {
+    var parsed = parseMarkup(src, mode);
+    if (parsed.error) return { error: parsed.error };
+    function emit(node, ctx) {
+      if (node.type === 'text') {
+        var t = collapseWs(node.text);
+        if (ctx === 'inline') return t;
+        return t.trim() === '' ? '' : t;
+      }
+      if (node.type === 'comment') return /^<!--\[if/.test(node.raw) ? node.raw : '';
+      if (node.type === 'doctype' || node.type === 'pi' || node.type === 'cdata' || node.type === 'rawtext') return node.raw !== undefined ? node.raw : node.text;
+      if (node.type !== 'element') return '';
+      var open = normalizeTagRaw(node.openRaw);
+      var close = node.closeRaw || ('</' + node.name + '>');
+      if (node.selfClosing || (mode === 'html' && HTML_VOID[node.lname])) return open;
+      if (mode === 'html' && HTML_PRESERVE[node.lname]) {
+        var rawInner = node.children.map(function (c) { return c.type === 'text' ? c.text : (c.raw || ''); }).join('');
+        return open + rawInner + close;
+      }
+      var isBlock = mode === 'html' ? !HTML_INLINE[node.lname] : true;
+      var onlyText = true;
+      for (var q = 0; q < node.children.length; q++) {
+        var ty = node.children[q].type;
+        if (ty !== 'text' && ty !== 'cdata' && ty !== 'rawtext') { onlyText = false; break; }
+      }
+      function isInlineish(c) {
+        if (!c) return false;
+        if (c.type === 'text') return collapseWs(c.text).trim() !== '';
+        if (c.type === 'cdata') return true;
+        return c.type === 'element' && !!HTML_INLINE[c.lname];
+      }
+      var inner = '';
+      for (var i = 0; i < node.children.length; i++) {
+        var ch = node.children[i];
+        if (mode === 'html' && isBlock && !onlyText && ch.type === 'text' && collapseWs(ch.text).trim() === '') {
+          var pv = i > 0 ? node.children[i - 1] : null;
+          var nv = i + 1 < node.children.length ? node.children[i + 1] : null;
+          if (isInlineish(pv) && isInlineish(nv)) inner += ' ';
+          continue;
+        }
+        inner += emit(ch, isBlock ? 'block' : 'inline');
+      }
+      if (isBlock) inner = inner.replace(/^ +| +$/g, '');
+      return open + inner + close;
+    }
+    var out = '';
+    for (var r = 0; r < parsed.root.children.length; r++) out += emit(parsed.root.children[r], 'block');
+    return { text: out };
+  }
+
+  function highlightMarkup(src, mode) {
+    var toks = tokenizeMarkup(src, mode);
+    var out = [];
+    for (var ti = 0; ti < toks.length; ti++) {
+      var tk = toks[ti];
+      if (tk.type === 'text') { out.push({ t: 'plain', text: tk.text }); continue; }
+      if (tk.type === 'comment') { out.push({ t: 'com', text: tk.raw }); continue; }
+      if (tk.type === 'cdata' || tk.type === 'doctype' || tk.type === 'pi') { out.push({ t: 'meta', text: tk.raw }); continue; }
+      if (tk.type === 'rawtext') { out.push({ t: 'plain', text: tk.text }); continue; }
+      var raw = tk.raw;
+      if (tk.type === 'close') {
+        out.push({ t: 'punc', text: '</' });
+        out.push({ t: 'tag', text: raw.slice(2, raw.length - 1).replace(/\s+$/, '') });
+        out.push({ t: 'punc', text: '>' });
+        continue;
+      }
+      var m = /^<\s*([^\s/>]+)/.exec(raw);
+      if (!m) { out.push({ t: 'plain', text: raw }); continue; }
+      out.push({ t: 'punc', text: '<' });
+      out.push({ t: 'tag', text: m[1] });
+      var rest = raw.slice(m[0].length);
+      var tail = '';
+      if (/\/>$/.test(rest)) { tail = '/>'; rest = rest.slice(0, -2); }
+      else if (/>$/.test(rest)) { tail = '>'; rest = rest.slice(0, -1); }
+      var i = 0;
+      while (i < rest.length) {
+        var c = rest[i];
+        if (/\s/.test(c)) {
+          var j = i; while (j < rest.length && /\s/.test(rest[j])) j++;
+          out.push({ t: 'plain', text: ' ' }); i = j; continue;
+        }
+        if (c === '=') { out.push({ t: 'punc', text: '=' }); i++; continue; }
+        if (c === '"' || c === "'") {
+          var j2 = i + 1;
+          while (j2 < rest.length && rest[j2] !== c) j2++;
+          j2 = Math.min(j2 + 1, rest.length);
+          out.push({ t: 'str', text: rest.slice(i, j2) }); i = j2; continue;
+        }
+        var j3 = i;
+        while (j3 < rest.length && !/[\s="']/.test(rest[j3])) j3++;
+        if (j3 === i) j3++;
+        out.push({ t: 'attr', text: rest.slice(i, j3) }); i = j3;
+      }
+      out.push({ t: 'punc', text: tail });
+    }
+    return out;
+  }
+
+  /* ═════════════════ CSS ═════════════════ */
+  function tokenizeCss(src) {
+    var toks = [], i = 0, n = src.length;
+    while (i < n) {
+      var c = src[i];
+      if (/\s/.test(c)) {
+        var j = i; while (j < n && /\s/.test(src[j])) j++;
+        toks.push({ t: 'ws', text: src.slice(i, j), nl: src.slice(i, j).indexOf('\n') >= 0 });
+        i = j; continue;
+      }
+      if (c === '/' && src[i + 1] === '*') {
+        var e = src.indexOf('*/', i + 2); e = e < 0 ? n : e + 2;
+        toks.push({ t: 'com', text: src.slice(i, e) }); i = e; continue;
+      }
+      if (c === '"' || c === "'") {
+        var j2 = i + 1;
+        while (j2 < n) {
+          if (src[j2] === '\\') { j2 += 2; continue; }
+          if (src[j2] === c) { j2++; break; }
+          if (src[j2] === '\n') break;
+          j2++;
+        }
+        if (j2 > n) j2 = n;
+        toks.push({ t: 'str', text: src.slice(i, j2) }); i = j2; continue;
+      }
+      if (c === '@') {
+        var j3 = i + 1; while (j3 < n && /[A-Za-z0-9_\-]/.test(src[j3])) j3++;
+        toks.push({ t: 'at', text: src.slice(i, j3) }); i = j3; continue;
+      }
+      if (/[A-Za-z0-9_#.\-%\u0080-\uFFFF]/.test(c)) {
+        var j4 = i + 1; while (j4 < n && /[A-Za-z0-9_#.\-%\u0080-\uFFFF]/.test(src[j4])) j4++;
+        toks.push({ t: 'word', text: src.slice(i, j4) }); i = j4; continue;
+      }
+      toks.push({ t: 'p', text: c }); i++;
+    }
+    return toks;
+  }
+
+  function formatCss(src, indentUnit) {
+    var toks = tokenizeCss(src);
+    var out = '', depth = 0, ctxStack = ['rules'], paren = 0, prelude = '';
+    var prev = null;
+    var nestedAt = /^@(media|supports|document|layer|container|scope|keyframes|-webkit-keyframes|-moz-keyframes|starting-style)\b/i;
+    function ind() { var s = ''; for (var q = 0; q < depth; q++) s += indentUnit; return s; }
+    function lineStart() { return out === '' || out.charAt(out.length - 1) === '\n'; }
+    function trimSp() { out = out.replace(/[ \t]+$/, ''); }
+    function trimAll() { out = out.replace(/\s+$/, ''); }
+    function nl() { trimSp(); if (out !== '' && out.charAt(out.length - 1) !== '\n') out += '\n'; }
+    function write(s) { if (lineStart()) out += ind(); out += s; }
+    function curCtx() { return ctxStack[ctxStack.length - 1]; }
+    for (var i = 0; i < toks.length; i++) {
+      var tk = toks[i];
+      if (tk.t === 'ws') continue;
+      var txt = tk.text;
+      var ctx = curCtx();
+      if (tk.t === 'com') {
+        if (lineStart()) { write(txt); nl(); }
+        else { trimSp(); out += ' ' + txt + ' '; }
+        prev = tk; continue;
+      }
+      if (ctx === 'rules' && txt !== '{' && txt !== '}' && txt !== ';') prelude += txt;
+      if (tk.t === 'p' && txt === '{') {
+        trimSp();
+        var head = prelude.trim().split(/\s+/)[0] || '';
+        var isNested = nestedAt.test(head);
+        if (!lineStart()) out += ' ';
+        write('{');
+        ctxStack.push(isNested ? 'rules' : 'decl');
+        depth++;
+        nl();
+        prelude = '';
+        prev = tk; continue;
+      }
+      if (tk.t === 'p' && txt === '}') {
+        trimAll();
+        if (curCtx() === 'decl') {
+          var lastCh = out.charAt(out.length - 1);
+          if (lastCh !== ';' && lastCh !== '{' && lastCh !== '}') out += ';';
+        }
+        trimAll();
+        if (out !== '' && out.charAt(out.length - 1) !== '\n') out += '\n';
+        depth = Math.max(0, depth - 1);
+        if (ctxStack.length > 1) ctxStack.pop();
+        write('}');
+        nl();
+        prelude = '';
+        prev = tk; continue;
+      }
+      if (tk.t === 'p' && txt === ';') {
+        trimSp(); write(';');
+        if (paren > 0) out += ' ';
+        else nl();
+        prelude = '';
+        prev = tk; continue;
+      }
+      if (tk.t === 'p' && txt === ',') {
+        trimSp(); write(',');
+        if (ctx === 'rules' && paren === 0) nl();
+        else out += ' ';
+        prev = tk; continue;
+      }
+      if (tk.t === 'p' && txt === ':') {
+        trimSp();
+        if (paren > 0 || ctx === 'decl') out += ': ';
+        else out += ':';
+        prev = tk; continue;
+      }
+      if (tk.t === 'p' && txt === '(') {
+        if (prev && ((prev.t === 'at') || (prev.t === 'word' && /^(and|or|not|only)$/i.test(prev.text)))) out += ' ';
+        write('('); paren++;
+        prev = tk; continue;
+      }
+      if (tk.t === 'p' && txt === ')') {
+        trimSp(); write(')'); paren = Math.max(0, paren - 1);
+        prev = tk; continue;
+      }
+      if (tk.t === 'p' && txt === '[') { write('['); prev = tk; continue; }
+      if (tk.t === 'p' && txt === ']') { trimSp(); write(']'); prev = tk; continue; }
+
+      // generic word / str / at / other punctuation
+      var addSpace = false;
+      if (prev && !lineStart()) {
+        var pt = prev.text, pType = prev.t;
+        var prevWordish = (pType === 'word' || pType === 'str' || pType === 'at' || pt === ')' || pt === ']');
+        var curWordish = (tk.t === 'word' || tk.t === 'str' || tk.t === 'at');
+        if (pType === 'p' && (pt === '!' || pt === '~' || pt === '/' || pt === '=' || pt === '*')) {
+          addSpace = false;
+        } else if (pType === 'p' && (pt === '>' || pt === '+' || pt === '~' || pt === '|')) {
+          addSpace = true;
+        } else if (tk.t === 'p' && (txt === '>' || txt === '+' || txt === '~')) {
+          addSpace = !(prev.t === 'p' && (pt === '(' || pt === '[' || pt === ','));
+        } else if (tk.t === 'p' && txt === '*') {
+          addSpace = prevWordish;
+        } else if (tk.t === 'p' && txt === '!') {
+          addSpace = prevWordish;
+        } else if (tk.t === 'p' && (txt === '=' || txt === '/' || txt === '|')) {
+          addSpace = false;
+        } else if (prevWordish && curWordish) {
+          addSpace = true;
+        } else if (pt === ')' || pt === ']') {
+          addSpace = curWordish;
+        } else {
+          addSpace = false;
+        }
+      }
+      if (addSpace) out += ' ';
+      if (tk.t === 'p' && (txt === '=' || txt === '/' || txt === '|')) { trimSp(); write(txt); }
+      else write(txt);
+      prev = tk;
+    }
+    return out.replace(/[ \t]+$/gm, '').replace(/\s+$/, '');
+  }
+
+  function minifyCss(src) {
+    var toks = tokenizeCss(src);
+    var out = '', prev = null;
+    var mediaWords = { and: 1, or: 1, not: 1, only: 1 };
+    function wordish(tk) { return tk && (tk.t === 'word' || tk.t === 'str' || tk.t === 'at'); }
+    for (var i = 0; i < toks.length; i++) {
+      var tk = toks[i];
+      if (tk.t === 'ws' || tk.t === 'com') continue;
+      if (out !== '' && prev) {
+        var need = false;
+        if (wordish(prev) && wordish(tk)) need = true;
+        else if ((prev.text === ')' || prev.text === ']') && wordish(tk)) need = true;
+        else if (tk.t === 'p' && tk.text === '(' && prev.t === 'word' && mediaWords[prev.text.toLowerCase()]) need = true;
+        if (need) out += ' ';
+      }
+      out += tk.text;
+      prev = tk;
+    }
+    return out;
+  }
+
+  function highlightCss(text) {
+    var toks = tokenizeCss(text);
+    var out = [], ctxStack = ['rules'], paren = 0, curHead = '';
+    var nestedAt = /^@(media|supports|document|layer|container|scope|keyframes|-webkit-keyframes|-moz-keyframes|starting-style)\b/i;
+    var numRe = /^[+-]?(\d+\.?\d*|\.\d+)(px|rem|em|%|vh|vw|vmin|vmax|s|ms|deg|fr|ch|ex|pt|cm|mm|in)?$/;
+    var hexRe = /^#[0-9a-fA-F]{3,8}$/;
+    for (var i = 0; i < toks.length; i++) {
+      var tk = toks[i];
+      if (tk.t === 'ws') { out.push({ t: 'plain', text: tk.text }); continue; }
+      if (tk.t === 'com') { out.push({ t: 'com', text: tk.text }); continue; }
+      var ctx = ctxStack[ctxStack.length - 1];
+      if (tk.t === 'p' && tk.text === '{') {
+        ctxStack.push(nestedAt.test(curHead) ? 'rules' : 'decl');
+        curHead = '';
+        out.push({ t: 'punc', text: '{' }); continue;
+      }
+      if (tk.t === 'p' && tk.text === '}') {
+        if (ctxStack.length > 1) ctxStack.pop();
+        out.push({ t: 'punc', text: '}' }); continue;
+      }
+      if (tk.t === 'p' && tk.text === '(') paren++;
+      if (tk.t === 'p' && tk.text === ')') paren = Math.max(0, paren - 1);
+      if (tk.t === 'at') { curHead = tk.text; out.push({ t: 'at', text: tk.text }); continue; }
+      if (tk.t === 'str') { out.push({ t: 'str', text: tk.text }); continue; }
+      if (tk.t === 'word') {
+        if (hexRe.test(tk.text) || numRe.test(tk.text)) { out.push({ t: 'num', text: tk.text }); continue; }
+        if (ctx === 'decl' && paren === 0) {
+          var nx = null;
+          for (var k = i + 1; k < toks.length; k++) {
+            if (toks[k].t !== 'ws' && toks[k].t !== 'com') { nx = toks[k]; break; }
+          }
+          if (nx && nx.t === 'p' && nx.text === ':') { out.push({ t: 'prop', text: tk.text }); continue; }
+        }
+        out.push({ t: 'plain', text: tk.text }); continue;
+      }
+      out.push({ t: 'punc', text: tk.text });
+    }
+    return out;
+  }
+
+  /* ═════════════════ JavaScript ═════════════════ */
+  var JS_KW = {};
+  ('break case catch class const continue debugger default delete do else export extends finally for function if import in instanceof let new return super switch this throw try typeof var void while with yield async await of static get set true false null undefined').split(' ').forEach(function (k) { JS_KW[k] = 1; });
+  var JS_REGEX_AFTER_KW = {};
+  ('return typeof case do else in instanceof new delete void throw yield await of').split(' ').forEach(function (k) { JS_REGEX_AFTER_KW[k] = 1; });
+  var JS_BINARY_OPS = {};
+  ('= += -= *= /= %= **= == === != !== < > <= >= && || ?? & | ^ << >> >>> + - * / % ** &&= ||= ??= &= |= ^= <<= >>= >>>= ?').split(' ').forEach(function (k) { JS_BINARY_OPS[k] = 1; });
+  var JS_EXPR_KW = { 'return': 1, 'typeof': 1, 'new': 1, 'delete': 1, 'void': 1, 'throw': 1, 'in': 1, 'instanceof': 1, 'of': 1, 'yield': 1, 'await': 1, 'case': 1, 'do': 1, 'else': 1 };
+  var JS_PUNCS_SORTED = ['>>>=', '===', '!==', '>>>', '**=', '&&=', '||=', '??=', '<<=', '>>=', '...', '=>', '==', '!=', '<=', '>=', '&&', '||', '??', '?.', '++', '--', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '**', '<<', '>>', '{', '}', '(', ')', '[', ']', ';', ',', '<', '>', '+', '-', '*', '%', '&', '|', '^', '!', '~', '?', ':', '=', '.', '/'].sort(function (a, b) { return b.length - a.length; });
+
+  function scanTemplate(src, i) {
+    var j = i + 1, n = src.length;
+    while (j < n) {
+      var ch = src[j];
+      if (ch === '\\') { j += 2; continue; }
+      if (ch === '`') { j++; return j; }
+      if (ch === '$' && src[j + 1] === '{') { j = scanTemplateExpr(src, j + 2); continue; }
+      j++;
+    }
+    return n;
+  }
+  function scanTemplateExpr(src, j) {
+    var depth = 1, n = src.length;
+    while (j < n && depth > 0) {
+      var ch = src[j];
+      if (ch === '"' || ch === "'") {
+        var q = ch; j++;
+        while (j < n) { if (src[j] === '\\') { j += 2; continue; } if (src[j] === q) { j++; break; } j++; }
+        continue;
+      }
+      if (ch === '`') { j = scanTemplate(src, j); continue; }
+      if (ch === '/' && src[j + 1] === '/') { while (j < n && src[j] !== '\n') j++; continue; }
+      if (ch === '/' && src[j + 1] === '*') { j += 2; while (j < n && !(src[j] === '*' && src[j + 1] === '/')) j++; j += 2; continue; }
+      if (ch === '{') depth++;
+      else if (ch === '}') { depth--; j++; continue; }
+      j++;
+    }
+    return j;
+  }
+  function scanRegex(src, i) {
+    var j = i + 1, inClass = false, n = src.length;
+    if (src[j] === '*' || src[j] === '/') return 0;
+    while (j < n) {
+      var c = src[j];
+      if (c === '\\') { j += 2; continue; }
+      if (c === '\n' || c === '\r') return 0;
+      if (inClass) { if (c === ']') inClass = false; j++; continue; }
+      if (c === '[') { inClass = true; j++; continue; }
+      if (c === '/') { j++; while (j < n && /[a-z]/i.test(src[j])) j++; return j; }
+      j++;
+    }
+    return 0;
+  }
+  function jsRegexAllowed(prev) {
+    if (!prev) return true;
+    if (prev.t === 'num' || prev.t === 'str' || prev.t === 'tmpl' || prev.t === 'regex') return false;
+    if (prev.t === 'id') return !!JS_REGEX_AFTER_KW[prev.text];
+    if (prev.t === 'p') return !(prev.text === ')' || prev.text === ']' || prev.text === '++' || prev.text === '--');
+    return false;
+  }
+
+  function tokenizeJs(src) {
+    var toks = [], i = 0, n = src.length, prevSig = null;
+    function push(t, text) {
+      var tk = { t: t, text: text };
+      toks.push(tk);
+      if (t !== 'ws' && t !== 'lc' && t !== 'bc') prevSig = tk;
+      return tk;
+    }
+    while (i < n) {
+      var c = src[i];
+      if (c === ' ' || c === '\t' || c === '\n' || c === '\r' || c === '\f' || c === '\u00a0' || c === '\uFEFF') {
+        var j = i, nl = 0;
+        while (j < n && /[ \t\n\r\f\u00a0\uFEFF]/.test(src[j])) { if (src[j] === '\n') nl++; j++; }
+        toks.push({ t: 'ws', text: src.slice(i, j), nl: nl });
+        i = j; continue;
+      }
+      if (c === '/' && src[i + 1] === '/') {
+        var j2 = i + 2;
+        while (j2 < n && src[j2] !== '\n' && src[j2] !== '\r') j2++;
+        push('lc', src.slice(i, j2)); i = j2; continue;
+      }
+      if (c === '/' && src[i + 1] === '*') {
+        var e = src.indexOf('*/', i + 2); e = e < 0 ? n : e + 2;
+        push('bc', src.slice(i, e)); i = e; continue;
+      }
+      if (c === '"' || c === "'") {
+        var j3 = i + 1;
+        while (j3 < n) {
+          if (src[j3] === '\\') { j3 += 2; continue; }
+          if (src[j3] === c) { j3++; break; }
+          if (src[j3] === '\n') break;
+          j3++;
+        }
+        if (j3 > n) j3 = n;
+        push('str', src.slice(i, j3)); i = j3; continue;
+      }
+      if (c === '`') {
+        var e2 = scanTemplate(src, i);
+        push('tmpl', src.slice(i, e2)); i = e2; continue;
+      }
+      if (c === '/' && jsRegexAllowed(prevSig) && src[i + 1] !== '/' && src[i + 1] !== '*') {
+        var e3 = scanRegex(src, i);
+        if (e3 > 0) { push('regex', src.slice(i, e3)); i = e3; continue; }
+      }
+      if (/[0-9]/.test(c) || (c === '.' && /[0-9]/.test(src[i + 1] || ''))) {
+        var m = /^(?:0[xX][0-9a-fA-F_]+n?|0[bB][01_]+n?|0[oO][0-7_]+n?|(?:\d[\d_]*\.?[\d_]*|\.\d[\d_]*)(?:[eE][+-]?\d[\d_]*)?n?)/.exec(src.slice(i));
+        if (m) { push('num', m[0]); i += m[0].length; continue; }
+      }
+      if (/[A-Za-z_$\u0080-\uFFFF]/.test(c)) {
+        var j4 = i + 1;
+        while (j4 < n && /[A-Za-z0-9_$\u0080-\uFFFF]/.test(src[j4])) j4++;
+        push('id', src.slice(i, j4)); i = j4; continue;
+      }
+      var matched = null;
+      for (var p = 0; p < JS_PUNCS_SORTED.length; p++) {
+        if (src.startsWith(JS_PUNCS_SORTED[p], i)) { matched = JS_PUNCS_SORTED[p]; break; }
+      }
+      if (!matched) matched = c;
+      push('p', matched); i += matched.length;
+    }
+    return toks;
+  }
+
+  function formatJs(src, indentUnit) {
+    var toks = tokenizeJs(src);
+    var items = [], pendingNL = false;
+    for (var i = 0; i < toks.length; i++) {
+      var tk0 = toks[i];
+      if (tk0.t === 'ws') { if (tk0.nl) pendingNL = true; continue; }
+      items.push({ tk: tk0, nl: pendingNL });
+      pendingNL = false;
+    }
+    var out = '', indent = 0, paren = 0;
+    var braceStack = [];
+    var parenHeads = [];
+    var lastClosedParenHead = null;
+    var prev = null;
+    var caseActive = false;
+    var inCaseLabel = false;
+    var ternary = 0;
+    var classPending = false;
+
+    function ind() { var s = ''; for (var q = 0; q < indent; q++) s += indentUnit; return s; }
+    function lineStart() { return out === '' || out.charAt(out.length - 1) === '\n'; }
+    function trimSp() { out = out.replace(/[ \t]+$/, ''); }
+    function nl() { trimSp(); if (out !== '' && out.charAt(out.length - 1) !== '\n') out += '\n'; }
+    function write(s) { if (lineStart()) out += ind(); out += s; }
+    function sp() { if (!lineStart() && !/[ \t\n]$/.test(out)) out += ' '; }
+    function nextTk(k) { return items[k + 1] ? items[k + 1].tk : null; }
+    function isWordish(tk) { return tk && (tk.t === 'id' || tk.t === 'num' || tk.t === 'str' || tk.t === 'tmpl' || tk.t === 'regex'); }
+    function endsExpr(tk) { return tk && (isWordish(tk) || (tk.t === 'p' && (tk.text === ')' || tk.text === ']' || tk.text === '++' || tk.text === '--'))); }
+    function canEndStmt(tk) { return tk && (isWordish(tk) || (tk.t === 'p' && (tk.text === ')' || tk.text === ']' || tk.text === '}' || tk.text === '++' || tk.text === '--'))); }
+    function canStartStmt(tk) {
+      if (!tk) return false;
+      if (tk.t === 'id') return !(tk.text === 'in' || tk.text === 'instanceof' || tk.text === 'of' || tk.text === 'else' || tk.text === 'catch' || tk.text === 'finally');
+      return tk.t === 'num' || tk.t === 'str' || tk.t === 'tmpl' || tk.t === 'regex';
+    }
+    function asiHazard(prevTk, curTk) {
+      if (!prevTk) return false;
+      if (prevTk.t === 'id' && /^(return|throw|break|continue|yield)$/.test(prevTk.text)) {
+        return !(curTk.t === 'p' && (curTk.text === ';' || curTk.text === '}' || curTk.text === ')' || curTk.text === ','));
+      }
+      if (curTk.t === 'p' && (curTk.text === '++' || curTk.text === '--')) return endsExpr(prevTk);
+      if (endsExpr(prevTk) && curTk.t === 'p' && (curTk.text === '(' || curTk.text === '[' || curTk.text === '+' || curTk.text === '-' || curTk.text === '/' || curTk.text === '/=')) return true;
+      return false;
+    }
+    function topBrace() { return braceStack.length ? braceStack[braceStack.length - 1] : null; }
+    function isInlineCtx() { var t = topBrace(); return !!(t && (t.type === 'objinline' || t.type === 'arrinline')); }
+    function inStmtScope() {
+      var t = topBrace();
+      return !!(t && t.paren === paren && (t.type === 'block' || t.type === 'object' || t.type === 'array' || t.type === 'switch'));
+    }
+    function isBlockBrace(prevTk) {
+      if (!prevTk) return true;
+      if (prevTk.t === 'p') {
+        if (prevTk.text === ')' || prevTk.text === '=>' || prevTk.text === ';' || prevTk.text === '{' || prevTk.text === '}') return true;
+        return false;
+      }
+      if (prevTk.t === 'id') {
+        if (prevTk.text === 'else' || prevTk.text === 'do' || prevTk.text === 'try' || prevTk.text === 'finally' || prevTk.text === 'catch') return true;
+        if (classPending) return true;
+        if (JS_EXPR_KW[prevTk.text]) return false;
+        return true;
+      }
+      return false;
+    }
+    function findCloseItem(k) {
+      var open = items[k].tk.text;
+      var close = open === '{' ? '}' : ']';
+      var depth = 0;
+      for (var j = k; j < items.length; j++) {
+        var t = items[j].tk;
+        if (t.t === 'p') {
+          if (t.text === open) depth++;
+          else if (t.text === close) { depth--; if (depth === 0) return j; }
+        }
+      }
+      return -1;
+    }
+    function containerInline(k) {
+      var close = findCloseItem(k);
+      if (close < 0) return false;
+      if (close === k + 1) return true;
+      var len = 0;
+      for (var j = k; j <= close; j++) {
+        var t = items[j].tk;
+        if (t.t === 'lc' || t.t === 'bc') return false;
+        len += t.text.length + 1;
+        if (len > 86) return false;
+        if (j > k && j < close && t.t === 'p') {
+          if (t.text === ';') return false;
+          if (t.text === '{') {
+            var pv = items[j - 1].tk;
+            if (pv.t === 'p' && (pv.text === ')' || pv.text === '=>')) return false;
+            if (pv.t === 'id' && (pv.text === 'else' || pv.text === 'do' || pv.text === 'try' || pv.text === 'finally' || pv.text === 'catch')) return false;
+          }
+        }
+      }
+      return true;
+    }
+    function postClose(k, top) {
+      var nx = nextTk(k);
+      if (!nx) return;
+      if (nx.t === 'p') {
+        if (nx.text === ';' || nx.text === ',' || nx.text === ')' || nx.text === ']' || nx.text === '(' || nx.text === '[' || nx.text === '.' || nx.text === '?.') return;
+        if (JS_BINARY_OPS[nx.text] || nx.text === '?' || nx.text === ':') { sp(); return; }
+      }
+      if (nx.t === 'id' && (nx.text === 'else' || nx.text === 'catch' || nx.text === 'finally')) { sp(); return; }
+      if (nx.t === 'id' && nx.text === 'while' && top && top.doBlock) { sp(); return; }
+      nl();
+    }
+
+    for (var idx = 0; idx < items.length; idx++) {
+      var tk = items[idx].tk;
+      var hadNL = items[idx].nl && idx > 0;
+      var text = tk.text;
+
+      if (tk.t === 'lc') {
+        if (!lineStart()) sp();
+        write(text);
+        nl();
+        continue;
+      }
+      if (tk.t === 'bc') {
+        var multi = text.indexOf('\n') >= 0;
+        if (multi) {
+          if (!lineStart()) nl();
+          var bl = text.split('\n');
+          write(bl[0]);
+          for (var bi = 1; bi < bl.length; bi++) out += '\n' + bl[bi];
+          var nt2 = items[idx + 1];
+          if (!nt2 || nt2.nl) nl(); else out += ' ';
+        } else {
+          if (!lineStart()) sp();
+          write(text);
+          var nt3 = items[idx + 1];
+          if (!nt3 || nt3.nl) nl(); else sp();
+        }
+        continue;
+      }
+
+      if (hadNL && prev && !lineStart()) {
+        if (asiHazard(prev, tk)) nl();
+        else if (canEndStmt(prev) && canStartStmt(tk) && !(prev.t === 'p' && prev.text === '}')) nl();
+      }
+
+      if (tk.t === 'p') {
+        var c = text;
+        if (c === '{') {
+          var nxtP = nextTk(idx);
+          var emptyObj = nxtP && nxtP.t === 'p' && nxtP.text === '}';
+          if (emptyObj) {
+            if (prev && prev.t === 'id' && JS_EXPR_KW[prev.text]) sp();
+            write('{');
+            braceStack.push({ type: 'empty', sw: false, paren: paren });
+            prev = tk; continue;
+          }
+          if (prev && !(prev.t === 'p' && (prev.text === '(' || prev.text === '[' || prev.text === '!' || prev.text === '~' || prev.text === '.' || prev.text === '?.' || prev.text === '{'))) sp();
+          if (isInlineCtx()) {
+            write('{');
+            out += ' ';
+            braceStack.push({ type: 'objinline', sw: false, paren: paren });
+            prev = tk; continue;
+          }
+          var isBlock = isBlockBrace(prev);
+          var isSwitch = prev && prev.t === 'p' && prev.text === ')' && lastClosedParenHead === 'switch';
+          var isDo = prev && prev.t === 'id' && prev.text === 'do';
+          write('{');
+          if (!isBlock && containerInline(idx)) {
+            out += ' ';
+            braceStack.push({ type: 'objinline', sw: false, paren: paren });
+          } else {
+            braceStack.push({ type: isSwitch ? 'switch' : (isBlock ? 'block' : 'object'), sw: isSwitch, paren: paren, doBlock: isDo });
+            indent++; nl();
+          }
+          classPending = false;
+          prev = tk; continue;
+        }
+        if (c === '}') {
+          var top = topBrace();
+          if (!top) { trimSp(); write('}'); prev = tk; continue; }
+          if (top.type === 'objinline') {
+            trimSp();
+            if (out.charAt(out.length - 1) !== '{') out += ' ';
+            write('}');
+            braceStack.pop();
+            prev = tk; continue;
+          }
+          if (top.sw && caseActive) { indent = Math.max(0, indent - 1); caseActive = false; }
+          if (top.type === 'empty') {
+            trimSp(); write('}');
+            braceStack.pop();
+            postClose(idx, top);
+            prev = tk; continue;
+          }
+          nl();
+          indent = Math.max(0, indent - 1);
+          write('}');
+          braceStack.pop();
+          if (top.sw) lastClosedParenHead = null;
+          postClose(idx, top);
+          prev = tk; continue;
+        }
+        if (c === ';') {
+          trimSp(); write(';');
+          if (inStmtScope() || paren === 0) nl(); else out += ' ';
+          prev = tk; continue;
+        }
+        if (c === ',') {
+          trimSp(); write(',');
+          var tbC = topBrace();
+          if (tbC && (tbC.type === 'objinline' || tbC.type === 'arrinline')) out += ' ';
+          else if (inStmtScope()) nl();
+          else out += ' ';
+          prev = tk; continue;
+        }
+        if (c === '(') {
+          if (prev && prev.t === 'id' && /^(if|for|while|switch|catch|with|function)$/.test(prev.text)) sp();
+          write('('); paren++;
+          parenHeads.push(prev && prev.t === 'id' ? prev.text : '');
+          prev = tk; continue;
+        }
+        if (c === ')') {
+          trimSp(); write(')'); paren = Math.max(0, paren - 1);
+          lastClosedParenHead = parenHeads.pop() || '';
+          prev = tk; continue;
+        }
+        if (c === '[') {
+          var inlineCtxB = isInlineCtx();
+          var isMember = !inlineCtxB && prev && ((endsExpr(prev) && !(prev.t === 'id' && JS_EXPR_KW[prev.text])) || (prev.t === 'p' && (prev.text === ')' || prev.text === ']' || prev.text === '++' || prev.text === '--')));
+          if (isMember) {
+            trimSp(); write('[');
+            braceStack.push({ type: 'member', paren: paren });
+            prev = tk; continue;
+          }
+          var nxArr = nextTk(idx);
+          var emptyArr = nxArr && nxArr.t === 'p' && nxArr.text === ']';
+          if (emptyArr) {
+            if (prev && prev.t === 'id' && JS_EXPR_KW[prev.text]) sp();
+            write('[');
+            braceStack.push({ type: 'empty', paren: paren });
+            prev = tk; continue;
+          }
+          if (inlineCtxB) {
+            write('[');
+            braceStack.push({ type: 'arrinline', paren: paren });
+            prev = tk; continue;
+          }
+          if (prev && prev.t === 'id' && JS_EXPR_KW[prev.text]) sp();
+          write('[');
+          if (containerInline(idx)) {
+            braceStack.push({ type: 'arrinline', paren: paren });
+          } else {
+            braceStack.push({ type: 'array', paren: paren });
+            indent++; nl();
+          }
+          prev = tk; continue;
+        }
+        if (c === ']') {
+          var tb2 = topBrace();
+          if (tb2 && tb2.type === 'member') { trimSp(); write(']'); braceStack.pop(); }
+          else if (tb2 && tb2.type === 'arrinline') { trimSp(); write(']'); braceStack.pop(); }
+          else if (tb2 && tb2.type === 'empty') { write(']'); braceStack.pop(); postClose(idx); }
+          else if (tb2 && tb2.type === 'array') { nl(); indent = Math.max(0, indent - 1); write(']'); braceStack.pop(); postClose(idx); }
+          else { trimSp(); write(']'); }
+          prev = tk; continue;
+        }
+        if (c === '.' || c === '?.') {
+          trimSp(); write(c);
+          prev = tk; continue;
+        }
+        if (c === '...') {
+          if (prev && (isWordish(prev) || (prev.t === 'p' && (prev.text === ')' || prev.text === ']')))) sp();
+          write('...');
+          prev = tk; continue;
+        }
+        if (c === ':') {
+          if (inCaseLabel) { trimSp(); write(':'); inCaseLabel = false; nl(); indent++; caseActive = true; prev = tk; continue; }
+          if (ternary > 0) { sp(); write(': '); ternary--; prev = tk; continue; }
+          trimSp(); write(': ');
+          prev = tk; continue;
+        }
+        if (c === '?') {
+          sp(); write('? '); ternary++;
+          prev = tk; continue;
+        }
+        if (c === '=>') { sp(); write('=> '); prev = tk; continue; }
+        if (c === '!') {
+          if (prev && isWordish(prev)) sp();
+          write('!');
+          prev = tk; continue;
+        }
+        if (c === '~') {
+          if (prev && isWordish(prev)) sp();
+          write('~');
+          prev = tk; continue;
+        }
+        if (c === '++' || c === '--') { trimSp(); write(c); prev = tk; continue; }
+        if (c === '+' || c === '-') {
+          var unary = !prev || (prev.t === 'p' && (prev.text === '(' || prev.text === '[' || prev.text === '{' || prev.text === ',' || prev.text === ';' || prev.text === ':' || prev.text === '?' || prev.text === '=>' || prev.text === '!' || prev.text === '~' || JS_BINARY_OPS[prev.text])) || (prev.t === 'id' && JS_EXPR_KW[prev.text]);
+          if (unary) { if (prev && isWordish(prev)) sp(); write(c); }
+          else { sp(); write(c + ' '); }
+          prev = tk; continue;
+        }
+        if (c === '*') {
+          if (prev && prev.t === 'id' && prev.text === 'function') { write('* '); prev = tk; continue; }
+          if (prev && prev.t === 'id' && prev.text === 'yield') { sp(); write('* '); prev = tk; continue; }
+          sp(); write('* '); prev = tk; continue;
+        }
+        if (JS_BINARY_OPS[c]) {
+          sp(); write(c + ' ');
+          prev = tk; continue;
+        }
+        sp(); write(c);
+        prev = tk; continue;
+      }
+
+      if (tk.t === 'id' && (text === 'case' || text === 'default')) {
+        var tb3 = topBrace();
+        if (tb3 && tb3.sw && tb3.paren === paren) {
+          if (caseActive) { indent = Math.max(0, indent - 1); caseActive = false; }
+          if (!lineStart()) nl();
+          write(text);
+          inCaseLabel = true;
+          prev = tk; continue;
+        }
+      }
+
+      // ids, numbers, strings, templates, regexes
+      var needSp = false;
+      if (prev && !lineStart()) {
+        if (isWordish(prev)) needSp = true;
+        else if (prev.t === 'p' && (prev.text === ')' || prev.text === ']')) needSp = true;
+      }
+      if (needSp) sp();
+      write(text);
+      if (tk.t === 'id' && text === 'class') {
+        var nxCls = nextTk(idx);
+        if (!nxCls || (nxCls.t === 'id' && nxCls.text !== 'in' && nxCls.text !== 'of') || (nxCls.t === 'p' && nxCls.text === '{')) classPending = true;
+      }
+      prev = tk;
+    }
+    return out.split('\n').map(function (l) { return l.replace(/[ \t]+$/, ''); }).join('\n').replace(/\s+$/, '');
+  }
+
+  function minifyJs(src) {
+    var toks = tokenizeJs(src);
+    var items = [], pendingNL = false;
+    for (var i = 0; i < toks.length; i++) {
+      var tk0 = toks[i];
+      if (tk0.t === 'ws') { if (tk0.nl) pendingNL = true; continue; }
+      items.push({ tk: tk0, nl: pendingNL });
+      pendingNL = false;
+    }
+    function isWordish(tk) { return tk && (tk.t === 'id' || tk.t === 'num' || tk.t === 'str' || tk.t === 'tmpl' || tk.t === 'regex'); }
+    function endsExpr(tk) { return tk && (isWordish(tk) || (tk.t === 'p' && (tk.text === ')' || tk.text === ']' || tk.text === '++' || tk.text === '--'))); }
+    function canEndStmt(tk) { return tk && (isWordish(tk) || (tk.t === 'p' && (tk.text === ')' || tk.text === ']' || tk.text === '}' || tk.text === '++' || tk.text === '--'))); }
+    function canStartStmt(tk) {
+      if (!tk) return false;
+      if (tk.t === 'id') return !(tk.text === 'in' || tk.text === 'instanceof' || tk.text === 'of' || tk.text === 'else' || tk.text === 'catch' || tk.text === 'finally');
+      return tk.t === 'num' || tk.t === 'str' || tk.t === 'tmpl' || tk.t === 'regex';
+    }
+    function asiHazard(prevTk, curTk) {
+      if (!prevTk) return false;
+      if (prevTk.t === 'id' && /^(return|throw|break|continue|yield)$/.test(prevTk.text)) {
+        return !(curTk.t === 'p' && (curTk.text === ';' || curTk.text === '}' || curTk.text === ')' || curTk.text === ','));
+      }
+      if (curTk.t === 'p' && (curTk.text === '++' || curTk.text === '--')) return endsExpr(prevTk);
+      if (endsExpr(prevTk) && curTk.t === 'p' && (curTk.text === '(' || curTk.text === '[' || curTk.text === '+' || curTk.text === '-' || curTk.text === '/' || curTk.text === '/=')) return true;
+      return false;
+    }
+    function joinSpace(p, c) {
+      if (!p) return false;
+      if (isWordish(p) && isWordish(c)) return true;
+      var lastP = p.text.charAt(p.text.length - 1);
+      var firstC = c.text.charAt(0);
+      if ((lastP === '+' && firstC === '+') || (lastP === '-' && firstC === '-')) return true;
+      if (p.t === 'num' && firstC === '.') return true;
+      if (p.text === '/' && firstC === '/') return true;
+      if (p.text === '<' && firstC === '!') return true;
+      return false;
+    }
+    var out = '', prev = null;
+    for (var k = 0; k < items.length; k++) {
+      var tk = items[k].tk;
+      if (tk.t === 'lc' || tk.t === 'bc') {
+        continue;
+      }
+      var hadNL = items[k].nl;
+      var needNL = hadNL && prev && (asiHazard(prev, tk) || (canEndStmt(prev) && canStartStmt(tk) && !(prev.t === 'p' && prev.text === '}')));
+      if (out !== '') {
+        if (needNL) out += '\n';
+        else if (joinSpace(prev, tk)) out += ' ';
+      }
+      out += tk.text;
+      prev = tk;
+    }
+    return out;
+  }
+
+  /* ═════════════════ 하이라이트 렌더 ═════════════════ */
+  function highlightTokens(text, lang) {
+    if (text === '') return [];
+    if (text.length > 300000) return [{ t: 'plain', text: text }];
+    if (lang === 'json') {
+      return jsonTokens(text).map(function (tk) {
+        if (tk.t === 'ws') return { t: 'plain', text: tk.text };
+        return { t: tk.t, text: tk.text };
+      });
+    }
+    if (lang === 'js') {
+      return tokenizeJs(text).map(function (tk) {
+        if (tk.t === 'ws') return { t: 'plain', text: tk.text };
+        if (tk.t === 'id') {
+          if (tk.text === 'true' || tk.text === 'false') return { t: 'bool', text: tk.text };
+          if (tk.text === 'null' || tk.text === 'undefined') return { t: 'null', text: tk.text };
+          if (JS_KW[tk.text]) return { t: 'kw', text: tk.text };
+          return { t: 'plain', text: tk.text };
+        }
+        if (tk.t === 'p') return { t: 'punc', text: tk.text };
+        if (tk.t === 'lc' || tk.t === 'bc') return { t: 'com', text: tk.text };
+        return { t: tk.t, text: tk.text };
+      });
+    }
+    if (lang === 'css') return highlightCss(text);
+    if (lang === 'html' || lang === 'xml') return highlightMarkup(text, lang);
+    return [{ t: 'plain', text: text }];
+  }
+
+  function highlightLines(tokens, errLine) {
+    var lines = [[]];
+    for (var ti = 0; ti < tokens.length; ti++) {
+      var tk = tokens[ti];
+      var parts = String(tk.text).split('\n');
+      var cls = (tk.t === 'plain' || tk.t === 'ws') ? '' : tk.t;
+      for (var p = 0; p < parts.length; p++) {
+        if (p > 0) lines.push([]);
+        if (parts[p] !== '') {
+          var h = escHtml(parts[p]);
+          lines[lines.length - 1].push(cls ? '<span class="t-' + cls + '">' + h + '</span>' : h);
+        }
+      }
+    }
+    var html = '';
+    for (var i = 0; i < lines.length; i++) {
+      var isErr = errLine && (i + 1) === errLine;
+      html += '<span class="cl' + (isErr ? ' err' : '') + '" data-ln="' + (i + 1) + '"><span class="ln" aria-hidden="true">' + (i + 1) + '</span><span class="lc">' + lines[i].join('') + '</span></span>';
+    }
+    return { html: html, lineCount: lines.length };
+  }
+
+  /* ═════════════════ 언어 감지 ═════════════════ */
+  function detectLanguage(text) {
+    var t = (text || '').trim();
+    if (!t) return null;
+    if (t.charAt(0) === '<') {
+      if (/^<\?xml\b/i.test(t)) return 'xml';
+      if (/^<!doctype\s+html/i.test(t)) return 'html';
+      if (/^<!--/.test(t) && /<html\b|<body\b|<div\b|<head\b/i.test(t)) return 'html';
+      var tm = /^<([A-Za-z][\w:-]*)/.exec(t);
+      if (tm) {
+        var root = tm[1].toLowerCase();
+        if (HTML_TAG_HINT[root]) return 'html';
+        if (/xmlns\b/i.test(t.slice(0, 400))) return 'xml';
+        if (/(<\/?(div|span|p|a|ul|ol|li|h[1-6]|section|article|header|footer|main|nav|form|button|input|img|br|table|tr|td|th)\b)/i.test(t)) return 'html';
+        return 'xml';
+      }
+      if (/^<!--/.test(t)) return 'html';
+    }
+    if (t.charAt(0) === '{' || t.charAt(0) === '[') {
+      var v = jsonValidate(t);
+      if (v.ok) return 'json';
+      var jsy = /(=>|\bfunction\b|\bconst\b|\blet\b|\bvar\b|\breturn\b|\bconsole\s*\.|\bdocument\s*\.|\bclass\b|\bimport\b|\bexport\b)/;
+      if (jsy.test(t)) return 'js';
+      if (/^\s*[\[{]\s*("[^"]*"\s*:|[\]}\[\],0-9"\-])/.test(t)) return 'json';
+      return 'js';
+    }
+    if (/(=>|\bfunction\b|\bconst\b|\blet\b|\bvar\b|\breturn\b|\bconsole\s*\.|\bdocument\s*\.|\bwindow\s*\.|\bclass\s+\w|\bimport\s+|\bexport\s+|\bnew\s+\w|\.prototype\b)/.test(t)) return 'js';
+    var cssBrace = /[^{}]+\{[^{}]*[a-z-]+\s*:\s*[^;{}]+;?[^{}]*\}/i.test(t);
+    if (cssBrace) {
+      if (/@(media|import|font-face|keyframes|supports|charset|layer|container)\b/i.test(t)) return 'css';
+      if (/:\s*(#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|\d+(px|rem|em|%|vh|vw|s|ms|deg)\b|var\(--|none\b|block\b|flex\b|grid\b|center\b|absolute\b|relative\b|bold\b|pointer\b)/i.test(t)) return 'css';
+      if (/[a-z-]+\s*:\s*[^;{}]+;/.test(t)) return 'css';
+      return 'css';
+    }
+    if (/^\s*[a-z-]+\s*:\s*[^;{}]+;\s*$/i.test(t)) return 'css';
+    return null;
+  }
+
+  /* ═════════════════ 예시 ═════════════════ */
+  var EXAMPLES = {};
+  EXAMPLES.json = [
+    '{',
+    '  "주문번호": "ORD-2027-0102-001",',
+    '  "주문일시": "2027-01-02T10:30:00+09:00",',
+    '  "주문자": {"이름": "김테스트", "등급": "VIP", "포인트": 12500},',
+    '  "배송지": {"우편번호": "05800", "주소": "서울특별시 송파구 예시로 123", "요청사항": null},',
+    '  "결제": {"수단": "신용카드", "결제금액": 129800, "할부개월": 3, "영수증발급": true},',
+    '  "상품목록": [',
+    '    {"상품코드": "ITM-1001", "상품명": "오버핏 코튼 맨투맨", "옵션": "네이비 / L", "수량": 1, "단가": 69000, "품절": false},',
+    '    {"상품코드": "ITM-2043", "상품명": "워크 스니커즈", "옵션": "화이트 / 270", "수량": 1, "단가": 60800, "품절": false}',
+    '  ],',
+    '  "메모": "문 앞에 두고 벨 눌러 주세요."',
+    '}'
+  ].join('\n');
+  EXAMPLES.html = [
+    '<!DOCTYPE html>',
+    '<html lang="ko">',
+    '<head>',
+    '  <meta charset="utf-8">',
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+    '  <title>코드 정렬·뷰어 예시</title>',
+    '  <style>body{margin:24px;font-family:sans-serif;color:#1f2937}.card{padding:16px 20px;border:1px solid #d1d5db;border-radius:12px}h1{font-size:20px}</style>',
+    '</head>',
+    '<body>',
+    '  <div class="card">',
+    '    <h1>안녕하세요 👋</h1>',
+    '    <p>이 미리보기는 <b>sandbox</b>로 격리되어 <i>스크립트가 실행되지 않습니다</i>.</p>',
+    '    <ul>',
+    '      <li>항목 1 — 목록은 자동으로 들여쓰기됩니다.</li>',
+    '      <li>항목 2 — 긴 문장은 한 줄로 정리됩니다.</li>',
+    '    </ul>',
+    '    <button type="button" onclick="alert(1)">눌러도 스크립트는 동작하지 않습니다</button>',
+    '  </div>',
+    '  <!-- 아래 스크립트는 포맷만 되고 미리보기에서는 실행되지 않습니다 -->',
+    '  <script>',
+    '    console.log("스크립트 내용은 그대로 보존됩니다.");',
+    '  <\/script>',
+    '</body>',
+    '</html>'
+  ].join('\n');
+  EXAMPLES.css = [
+    ':root{--brand:#3355f0;--radius:12px}',
+    '.card{padding:16px 20px;border:1px solid #e1e7ef;border-radius:var(--radius);background:linear-gradient(135deg,#ffffff,#f2f5f9);transition:transform .2s ease,box-shadow .2s ease}',
+    '.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.12)}',
+    '@media (max-width:600px){.card{padding:12px 14px}}',
+    '@keyframes fade-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}'
+  ].join('\n');
+  EXAMPLES.js = [
+    '// 주문 목록에서 원하는 조건만 골라 합계를 계산하는 예시',
+    'const orders = [',
+    "  { id: 'A-1001', amount: 69000, paid: true, tags: ['outer', 'sale'] },",
+    "  { id: 'A-1002', amount: 60800, paid: false, tags: ['shoes'] },",
+    "  { id: 'A-1003', amount: 129800, paid: true, tags: ['set', 'vip'] }",
+    '];',
+    '',
+    "function summarize(list, { onlyPaid = true, keyword = '' } = {}) {",
+    "  const re = keyword ? new RegExp(keyword, 'i') : null;",
+    '  const picked = list.filter((item) => {',
+    '    if (onlyPaid && !item.paid) return false;',
+    "    if (re && !re.test(item.id + ' ' + item.tags.join(' '))) return false;",
+    '    return true;',
+    '  });',
+    '  const total = picked.reduce((sum, item) => sum + item.amount, 0);',
+    '  return { count: picked.length, total, ids: picked.map((item) => item.id) };',
+    '}',
+    '',
+    "const result = summarize(orders, { keyword: 'sale' });",
+    'console.log(`선택 ${result.count}건 / 합계 ${result.total.toLocaleString()}원`, result.ids);'
+  ].join('\n');
+  EXAMPLES.xml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<!-- 카탈로그 예시 -->',
+    '<catalog updated="2027-01-02">',
+    '  <book id="BK-001" stock="12">',
+    '    <title>코드 정렬 입문</title>',
+    '    <author>예시 저자</author>',
+    '    <price currency="KRW">18000</price>',
+    '    <description><![CDATA[초보자를 위한 <정렬> 안내서 & 연습 문제]]></description>',
+    '  </book>',
+    '  <book id="BK-002" stock="0">',
+    '    <title>데이터 포맷 가이드</title>',
+    '    <author>예시 저자</author>',
+    '    <price currency="KRW">22000</price>',
+    '  </book>',
+    '</catalog>'
+  ].join('\n');
+
+  /* ═════════════════ UI ═════════════════ */
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+  var el = {
+    themeToggle: $('themeToggle'), themeIcon: $('themeIcon'), themeLabel: $('themeLabel'),
+    langSelect: $('langSelect'), langBadge: $('langBadge'), indentSelect: $('indentSelect'), autoFormat: $('autoFormat'),
+    btnFormat: $('btnFormat'), btnMinify: $('btnMinify'), btnRestore: $('btnRestore'), btnExample: $('btnExample'), btnClear: $('btnClear'),
+    input: $('input'), inputStats: $('inputStats'),
+    tabs: Array.prototype.slice.call(document.querySelectorAll('.tab')),
+    btnWrap: $('btnWrap'), btnCopy: $('btnCopy'), btnDownload: $('btnDownload'),
+    statusBar: $('statusBar'), statusText: $('statusText'),
+    errorBox: $('errorBox'), errorTitle: $('errorTitle'), errorWhere: $('errorWhere'), errorMsg: $('errorMsg'),
+    viewCode: $('viewCode'), viewTree: $('viewTree'), viewPreview: $('viewPreview'),
+    codeOut: $('codeOut'),
+    treeTools: $('treeTools'), btnExpandAll: $('btnExpandAll'), btnCollapseAll: $('btnCollapseAll'), treeSearch: $('treeSearch'), treeInfo: $('treeInfo'), treeOut: $('treeOut'),
+    previewNote: $('previewNote'), previewFrame: $('previewFrame'), previewEmpty: $('previewEmpty'), btnPreviewRefresh: $('btnPreviewRefresh'),
+    toast: $('toast')
+  };
+
+  var state = {
+    view: 'code',
+    output: '',
+    outputLang: null,
+    source: null,
+    error: null,
+    wrap: false,
+    treeRenderedFor: null,
+    previewFor: null
+  };
+
+  var toastTimer = null;
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, 1800);
+  }
+
+  /* ── 테마 (localStorage에는 테마만 저장) ── */
+  var THEME_KEY = 'pnPrivateHub.theme';
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    var dark = theme === 'dark';
+    el.themeIcon.textContent = dark ? '☀️' : '🌙';
+    el.themeLabel.textContent = dark ? '라이트' : '다크';
+    el.themeToggle.setAttribute('aria-label', dark ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
+  }
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+  if (savedTheme !== 'light' && savedTheme !== 'dark') {
+    savedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  applyTheme(savedTheme);
+  el.themeToggle.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  });
+
+  /* ── 상태 표시 ── */
+  function setStatus(text, tone) {
+    el.statusText.textContent = text;
+    el.statusBar.className = 'status' + (tone ? ' is-' + tone : '');
+  }
+  function hideError() {
+    el.errorBox.hidden = true;
+    state.error = null;
+  }
+  function showError(err, lang) {
+    state.error = err;
+    el.errorTitle.textContent = langLabel(lang) + ' 문법 오류';
+    el.errorWhere.textContent = err.line + '번째 줄 · ' + err.col + '번째 열';
+    el.errorMsg.textContent = err.message;
+    el.errorBox.hidden = false;
+  }
+
+  function updateInputStats() {
+    var v = el.input.value;
+    var lines = v === '' ? 0 : v.split('\n').length;
+    el.inputStats.textContent = lines.toLocaleString() + '줄 · ' + v.length.toLocaleString() + '자';
+  }
+  function updateLangBadge(lang) {
+    if (el.langSelect.value === 'auto') {
+      if (lang) { el.langBadge.textContent = '자동 감지 · ' + langLabel(lang); el.langBadge.className = 'badge is-auto'; }
+      else { el.langBadge.textContent = '감지 대기'; el.langBadge.className = 'badge'; }
+    } else {
+      el.langBadge.textContent = '직접 선택 · ' + langLabel(el.langSelect.value);
+      el.langBadge.className = 'badge is-manual';
+    }
+  }
+  function getActiveLang(src) {
+    if (el.langSelect.value !== 'auto') return el.langSelect.value;
+    return detectLanguage(src);
+  }
+  function getIndentUnit() {
+    if (el.indentSelect.value === 'tab') return '\t';
+    if (el.indentSelect.value === '4') return '    ';
+    return '  ';
+  }
+
+  /* ── 출력 렌더 ── */
+  function renderPlaceholder() {
+    el.codeOut.innerHTML = '<div class="placeholder">왼쪽에 코드를 붙여넣고 <b>정렬</b>을 누르거나 <b>예시</b>를 눌러 보세요.<br>JSON·HTML·CSS·JavaScript·XML을 자동으로 감지합니다.</div>';
+  }
+  function renderCode(text, lang, errLine) {
+    if (!text) { renderPlaceholder(); return; }
+    var tokens = highlightTokens(text, lang);
+    var res = highlightLines(tokens, errLine);
+    el.codeOut.innerHTML = '<pre aria-label="정렬된 코드">' + res.html + '</pre>';
+  }
+  function scrollToErrorLine() {
+    var node = el.codeOut.querySelector('.cl.err');
+    if (node) {
+      var top = node.offsetTop - Math.floor(el.codeOut.clientHeight / 3);
+      el.codeOut.scrollTop = Math.max(0, top);
+    } else {
+      el.codeOut.scrollTop = 0;
+    }
+  }
+  function updateTabsAvailability() {
+    var treeOk = state.outputLang === 'json' && !state.error && state.output;
+    var prevOk = state.outputLang === 'html' && !state.error && state.output;
+    var treeTab = el.tabs.filter(function (t) { return t.getAttribute('data-view') === 'tree'; })[0];
+    var prevTab = el.tabs.filter(function (t) { return t.getAttribute('data-view') === 'preview'; })[0];
+    if (treeTab) treeTab.classList.toggle('is-ready', !!treeOk);
+    if (prevTab) prevTab.classList.toggle('is-ready', !!prevOk);
+  }
+
+  /* ── 정렬/압축 실행 ── */
+  function doFormat(mode) {
+    var src = el.input.value;
+    if (src.charCodeAt(0) === 0xFEFF) src = src.slice(1);
+    if (!src.trim()) {
+      hideError();
+      state.output = '';
+      state.outputLang = null;
+      state.source = null;
+      state.treeRenderedFor = null;
+      state.previewFor = null;
+      setView('code');
+      renderPlaceholder();
+      updateTabsAvailability();
+      updateLangBadge(null);
+      setStatus('입력이 비어 있습니다. 코드를 붙여넣거나 [예시]를 눌러 보세요.', 'warn');
+      toast('정렬할 코드를 먼저 입력해 주세요.');
+      return;
+    }
+    var lang = getActiveLang(src);
+    updateLangBadge(lang);
+    if (!lang) {
+      setView('code');
+      setStatus('언어를 자동으로 감지하지 못했습니다. [언어]에서 직접 선택해 주세요.', 'bad');
+      return;
+    }
+    var indentUnit = getIndentUnit();
+
+    if (lang === 'json') {
+      var v = jsonValidate(src);
+      if (!v.ok) {
+        state.source = src;
+        state.output = src;
+        state.outputLang = 'json';
+        state.treeRenderedFor = null;
+        state.previewFor = null;
+        setView('code');
+        showError(v.error, 'json');
+        renderCode(src, 'json', v.error.line);
+        updateTabsAvailability();
+        setStatus('JSON 문법 오류 — ' + v.error.line + '번째 줄, ' + v.error.col + '번째 열', 'bad');
+        scrollToErrorLine();
+        return;
+      }
+      hideError();
+      var text = mode === 'minify' ? minifyJson(src) : formatJson(src, indentUnit);
+      finishOutput(src, text, 'json', mode);
+      return;
+    }
+
+    if (lang === 'html' || lang === 'xml') {
+      var parsed = parseMarkup(src, lang);
+      if (parsed.error) {
+        var lc = lineColOf(src, parsed.error.index);
+        var err = { message: parsed.error.message, index: parsed.error.index, line: lc.line, col: lc.col };
+        state.source = src;
+        state.output = src;
+        state.outputLang = lang;
+        state.treeRenderedFor = null;
+        state.previewFor = null;
+        setView('code');
+        showError(err, lang);
+        renderCode(src, lang, err.line);
+        updateTabsAvailability();
+        setStatus(langLabel(lang) + ' 문법 오류 — ' + err.line + '번째 줄, ' + err.col + '번째 열', 'bad');
+        scrollToErrorLine();
+        return;
+      }
+      hideError();
+      var res = mode === 'minify' ? minifyMarkup(src, lang) : formatMarkup(src, lang, indentUnit);
+      if (res.error) {
+        var lc2 = lineColOf(src, res.error.index);
+        var err2 = { message: res.error.message, index: res.error.index, line: lc2.line, col: lc2.col };
+        state.source = src; state.output = src; state.outputLang = lang;
+        setView('code'); showError(err2, lang); renderCode(src, lang, err2.line); updateTabsAvailability();
+        setStatus(langLabel(lang) + ' 문법 오류 — ' + err2.line + '번째 줄, ' + err2.col + '번째 열', 'bad');
+        scrollToErrorLine();
+        return;
+      }
+      finishOutput(src, res.text, lang, mode);
+      return;
+    }
+
+    if (lang === 'css') {
+      hideError();
+      finishOutput(src, mode === 'minify' ? minifyCss(src) : formatCss(src, indentUnit), 'css', mode);
+      return;
+    }
+
+    if (lang === 'js') {
+      hideError();
+      finishOutput(src, mode === 'minify' ? minifyJs(src) : formatJs(src, indentUnit), 'js', mode);
+      return;
+    }
+  }
+
+  function finishOutput(src, text, lang, mode) {
+    state.source = src;
+    state.output = text;
+    state.outputLang = lang;
+    state.treeRenderedFor = null;
+    state.previewFor = null;
+    var lines = countLines(text);
+    setStatus((mode === 'minify' ? '한 줄 압축 완료' : '정렬 완료') + ' · ' + langLabel(lang) + ' · ' + lines.toLocaleString() + '줄 · ' + text.length.toLocaleString() + '자', 'ok');
+    if (state.view === 'code') {
+      renderCode(text, lang, null);
+    } else if (state.view === 'tree') {
+      renderCode(text, lang, null);
+      renderTreeIfNeeded(true);
+    } else if (state.view === 'preview') {
+      renderCode(text, lang, null);
+      renderPreviewIfNeeded(true);
+    } else {
+      renderCode(text, lang, null);
+    }
+    updateTabsAvailability();
+  }
+
+  /* ── 뷰 전환 ── */
+  function setView(view) {
+    state.view = view;
+    el.tabs.forEach(function (t) {
+      var on = t.getAttribute('data-view') === view;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    el.viewCode.hidden = view !== 'code';
+    el.viewTree.hidden = view !== 'tree';
+    el.viewPreview.hidden = view !== 'preview';
+    if (view === 'tree') renderTreeIfNeeded(false);
+    if (view === 'preview') renderPreviewIfNeeded(false);
+  }
+  el.tabs.forEach(function (t) {
+    t.addEventListener('click', function () { setView(t.getAttribute('data-view')); });
+  });
+
+  /* ── JSON 트리 ── */
+  function countTreeNodes(v, cap) {
+    var count = 0;
+    function walk(x) {
+      count++;
+      if (count > cap) return;
+      if (x && typeof x === 'object') {
+        var keys = Object.keys(x);
+        for (var i = 0; i < keys.length && count <= cap; i++) walk(x[keys[i]]);
+      }
+    }
+    walk(v);
+    return count;
+  }
+  function treeNodeHTML(value, keyLabel, isIndex, isRoot) {
+    var keyHtml = '';
+    if (keyLabel !== null) {
+      if (isIndex) keyHtml = '<span class="tidx">' + escHtml(String(keyLabel)) + '</span><span class="tcolon">: </span>';
+      else keyHtml = '<span class="tkey" data-v="' + escAttr(keyLabel.toLowerCase()) + '">' + escHtml(keyLabel) + '</span><span class="tcolon">: </span>';
+    }
+    if (value === null) {
+      return '<div class="tnode"><div class="trow"><span class="tcaret-space"></span>' + keyHtml + '<span class="tval t-null" data-v="null">null</span></div></div>';
+    }
+    var tp = typeof value;
+    if (tp !== 'object') {
+      var cls = tp === 'string' ? 't-str' : tp === 'number' ? 't-num' : tp === 'boolean' ? 't-bool' : 't-null';
+      var shown = tp === 'string' ? JSON.stringify(value) : String(value);
+      if (shown.length > 400) shown = shown.slice(0, 400) + '…';
+      var vAttr = tp === 'string' ? value.toLowerCase() : String(value).toLowerCase();
+      return '<div class="tnode"><div class="trow"><span class="tcaret-space"></span>' + keyHtml + '<span class="tval ' + cls + '" data-v="' + escAttr(vAttr) + '">' + escHtml(shown) + '</span></div></div>';
+    }
+    var isArr = Array.isArray(value);
+    var keys = isArr ? null : Object.keys(value);
+    var len = isArr ? value.length : keys.length;
+    var html = '<div class="tnode tcontainer' + (isRoot ? ' troot' : '') + '">';
+    html += '<div class="trow"><button type="button" class="tcaret" aria-expanded="true" aria-label="접기/펼치기">▾</button>' + keyHtml + '<span class="tbrace">' + (isArr ? '[ … ]' : '{ … }') + '</span><span class="tcount">' + (isArr ? len + '개 항목' : len + '개 키') + '</span></div>';
+    html += '<div class="tchildren">';
+    if (len === 0) html += '<div class="tempty">비어 있음</div>';
+    else if (isArr) {
+      for (var i = 0; i < len; i++) html += treeNodeHTML(value[i], String(i), true, false);
+    } else {
+      for (var j = 0; j < keys.length; j++) html += treeNodeHTML(value[keys[j]], keys[j], false, false);
+    }
+    html += '</div></div>';
+    return html;
+  }
+  function renderTreeIfNeeded(force) {
+    var ok = state.output && state.outputLang === 'json' && !state.error && jsonValidate(state.output).ok;
+    if (!ok) {
+      el.treeTools.hidden = true;
+      el.treeOut.innerHTML = '<div class="tree-empty">JSON 데이터를 정렬하면 여기에서 객체·배열을 접고 펼치며 키와 값을 검색할 수 있습니다.</div>';
+      state.treeRenderedFor = null;
+      return;
+    }
+    if (!force && state.treeRenderedFor === state.output) { applyTreeSearch(); return; }
+    var data;
+    try { data = JSON.parse(state.output); } catch (e) {
+      el.treeTools.hidden = true;
+      el.treeOut.innerHTML = '<div class="tree-empty">트리로 표시할 수 없는 JSON입니다.</div>';
+      return;
+    }
+    if (countTreeNodes(data, 6000) > 6000) {
+      el.treeTools.hidden = true;
+      el.treeOut.innerHTML = '<div class="tree-empty">항목이 6,000개를 넘어 트리 보기를 생략했습니다. 코드 뷰에서 확인해 주세요.</div>';
+      state.treeRenderedFor = state.output;
+      return;
+    }
+    el.treeTools.hidden = false;
+    el.treeOut.innerHTML = treeNodeHTML(data, null, false, true);
+    state.treeRenderedFor = state.output;
+    applyTreeSearch();
+  }
+  function setCaret(node, expanded) {
+    var btn = node.querySelector(':scope > .trow > .tcaret');
+    if (!btn) return;
+    btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    btn.textContent = expanded ? '▾' : '▸';
+    node.classList.toggle('collapsed', !expanded);
+  }
+  function applyTreeSearch() {
+    var q = el.treeSearch.value.trim().toLowerCase();
+    var nodes = el.treeOut.querySelectorAll('.tnode');
+    if (!nodes.length) return;
+    if (!q) {
+      el.treeInfo.textContent = '키나 값으로 검색할 수 있습니다.';
+      for (var i = 0; i < nodes.length; i++) {
+        nodes[i].style.display = '';
+        nodes[i].classList.remove('thit');
+        nodes[i].dataset.match = '';
+        if (nodes[i].classList.contains('tcontainer')) setCaret(nodes[i], true);
+      }
+      return;
+    }
+    var hits = 0;
+    for (var k = nodes.length - 1; k >= 0; k--) {
+      var n = nodes[k];
+      var row = n.querySelector(':scope > .trow');
+      var spans = row ? row.querySelectorAll('[data-v]') : [];
+      var own = false;
+      for (var s = 0; s < spans.length; s++) {
+        if (spans[s].getAttribute('data-v').indexOf(q) >= 0) { own = true; break; }
+      }
+      if (own) hits++;
+      var sub = own;
+      if (!sub) {
+        var kids = n.querySelectorAll(':scope > .tchildren > .tnode');
+        for (var c = 0; c < kids.length; c++) { if (kids[c].dataset.match === '1') { sub = true; break; } }
+      }
+      n.dataset.match = sub ? '1' : '';
+      n.style.display = sub ? '' : 'none';
+      n.classList.toggle('thit', own);
+      if (sub && n.classList.contains('tcontainer')) setCaret(n, true);
+    }
+    el.treeInfo.textContent = hits ? (hits + '개 일치') : '일치하는 항목이 없습니다.';
+  }
+  el.treeOut.addEventListener('click', function (ev) {
+    var target = ev.target;
+    if (target && target.classList && target.classList.contains('tcaret')) {
+      var node = target.closest('.tnode');
+      if (node) setCaret(node, node.classList.contains('collapsed'));
+    }
+  });
+  el.btnExpandAll.addEventListener('click', function () {
+    Array.prototype.forEach.call(el.treeOut.querySelectorAll('.tcontainer'), function (n) { setCaret(n, true); });
+  });
+  el.btnCollapseAll.addEventListener('click', function () {
+    Array.prototype.forEach.call(el.treeOut.querySelectorAll('.tcontainer'), function (n) { setCaret(n, false); });
+  });
+  el.treeSearch.addEventListener('input', applyTreeSearch);
+
+  /* ── HTML 미리보기 (sandbox + CSP로 스크립트·외부 요청 차단) ── */
+  function sanitizePreviewHTML(html) {
+    var h = html;
+    // 1) 스크립트는 실행되지 않으므로 미리보기 문서에서 아예 제거
+    h = h.replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, '<!-- 미리보기: script 제거 -->');
+    h = h.replace(/<script\b[^>]*\/?>/gi, '');
+    // 2) iframe·base·meta refresh 제거
+    h = h.replace(/<iframe\b[\s\S]*?<\/iframe\s*>/gi, '<!-- 미리보기: iframe 제거 -->');
+    h = h.replace(/<iframe\b[^>]*>/gi, '<!-- 미리보기: iframe 제거 -->');
+    h = h.replace(/<base\b[^>]*>/gi, '');
+    h = h.replace(/<meta\b[^>]*http-equiv\s*=\s*["']?refresh[^>]*>/gi, '');
+    // 3) 외부 URL을 불러오는 속성은 이름을 바꿔 로드를 막음
+    function isExternal(v) { return /^\s*((https?:)?\/\/)/i.test(v); }
+    function neutralizeAttrs(tagHtml) {
+      // 인라인 이벤트 핸들러(on*)는 스크립트이므로 제거
+      tagHtml = tagHtml.replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, ' data-blocked-handler');
+      return tagHtml.replace(/\s(src|srcset|poster|data|action|formaction|background|href|ping)\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/gi, function (m, name, whole, d, sq, u) {
+        var v = d !== undefined ? d : (sq !== undefined ? sq : u);
+        if (!isExternal(v)) return m;
+        var low = name.toLowerCase();
+        var tag = (/^<\s*([a-z0-9-]+)/i.exec(tagHtml) || [])[1] || '';
+        var isLinkish = low === 'href' && !/^(a|area)$/i.test(tag);
+        var isAnchor = low === 'href' && /^(a|area)$/i.test(tag);
+        if (isLinkish || isAnchor) {
+          return ' data-blocked-' + low + '="' + escAttr(v) + '"';
+        }
+        return ' data-blocked-' + low + '="' + escAttr(v) + '"';
+      });
+    }
+    h = h.replace(/<[a-zA-Z][^>]*>/g, neutralizeAttrs);
+    // 4) CSS url()·@import 외부 요청 차단
+    function cleanCss(css) {
+      return css
+        .replace(/@import\s+[^;]+;/gi, '')
+        .replace(/url\(\s*(['"]?)\s*((https?:)?\/\/)[^)]*\)/gi, 'none');
+    }
+    h = h.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style\s*>)/gi, function (m, open, css, close) { return open + cleanCss(css) + close; });
+    h = h.replace(/(\sstyle\s*=\s*)("([^"]*)"|'([^']*)')/gi, function (m, pre, whole, d, sq) {
+      var v = d !== undefined ? d : sq;
+      return pre + '"' + cleanCss(v) + '"';
+    });
+    return h;
+  }
+  function buildPreviewDoc(html) {
+    var csp = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob:; style-src \'unsafe-inline\'; font-src data:; media-src data: blob:;">';
+    var clean = sanitizePreviewHTML(html);
+    if (/<head\b[^>]*>/i.test(clean)) return clean.replace(/(<head\b[^>]*>)/i, '$1' + csp);
+    if (/<html\b[^>]*>/i.test(clean)) return clean.replace(/(<html\b[^>]*>)/i, '$1<head>' + csp + '</head>');
+    return csp + clean;
+  }
+  function renderPreviewIfNeeded(force) {
+    var can = state.output && state.outputLang === 'html' && !state.error;
+    if (can) {
+      el.previewEmpty.hidden = true;
+      el.previewNote.hidden = false;
+      el.previewFrame.hidden = false;
+      if (force || state.previewFor !== state.output) {
+        el.previewFrame.srcdoc = buildPreviewDoc(state.output);
+        state.previewFor = state.output;
+      }
+    } else {
+      el.previewEmpty.hidden = false;
+      el.previewNote.hidden = true;
+      el.previewFrame.hidden = true;
+      el.previewFrame.srcdoc = '';
+      state.previewFor = null;
+    }
+  }
+  el.btnPreviewRefresh.addEventListener('click', function () {
+    if (state.output && state.outputLang === 'html' && !state.error) {
+      el.previewFrame.srcdoc = buildPreviewDoc(state.output);
+      state.previewFor = state.output;
+      toast('미리보기를 새로 표시했습니다.');
+    }
+  });
+
+  /* ── 버튼 동작 ── */
+  el.input.addEventListener('input', function () {
+    updateInputStats();
+    updateLangBadge(getActiveLang(el.input.value));
+  });
+  el.input.addEventListener('paste', function () {
+    if (!el.autoFormat.checked) return;
+    setTimeout(function () {
+      if (el.input.value.trim()) doFormat('format');
+    }, 0);
+  });
+  el.langSelect.addEventListener('change', function () {
+    updateLangBadge(getActiveLang(el.input.value));
+  });
+  el.btnFormat.addEventListener('click', function () { doFormat('format'); });
+  el.btnMinify.addEventListener('click', function () { doFormat('minify'); });
+  el.btnRestore.addEventListener('click', function () {
+    if (state.source === null || state.source === undefined) { toast('복원할 원본이 없습니다.'); return; }
+    hideError();
+    state.output = state.source;
+    state.outputLang = getActiveLang(state.source) || state.outputLang;
+    state.treeRenderedFor = null;
+    state.previewFor = null;
+    updateTabsAvailability();
+    renderCode(state.output, state.outputLang, null);
+    setStatus('원본 복원 완료 · ' + langLabel(state.outputLang) + ' · ' + countLines(state.output).toLocaleString() + '줄 · ' + state.output.length.toLocaleString() + '자', 'ok');
+    if (state.view === 'tree') renderTreeIfNeeded(true);
+    if (state.view === 'preview') renderPreviewIfNeeded(true);
+  });
+  el.btnExample.addEventListener('click', function () {
+    var lang = el.langSelect.value !== 'auto' ? el.langSelect.value : (detectLanguage(el.input.value) || 'json');
+    if (!EXAMPLES[lang]) lang = 'json';
+    el.input.value = EXAMPLES[lang];
+    updateInputStats();
+    updateLangBadge(getActiveLang(el.input.value));
+    doFormat('format');
+    toast(langLabel(lang) + ' 예시를 불러왔습니다.');
+  });
+  el.btnClear.addEventListener('click', function () {
+    el.input.value = '';
+    updateInputStats();
+    hideError();
+    state.output = '';
+    state.outputLang = null;
+    state.source = null;
+    state.treeRenderedFor = null;
+    state.previewFor = null;
+    renderPlaceholder();
+    updateTabsAvailability();
+    el.codeOut.scrollTop = 0;
+    setStatus('입력과 결과를 지웠습니다.', '');
+    updateLangBadge(null);
+    if (state.view !== 'code') setView('code');
+    el.input.focus();
+  });
+  el.btnWrap.addEventListener('click', function () {
+    state.wrap = !state.wrap;
+    el.codeOut.classList.toggle('wrap', state.wrap);
+    el.btnWrap.setAttribute('aria-pressed', state.wrap ? 'true' : 'false');
+    el.btnWrap.textContent = state.wrap ? '줄바꿈 켜짐' : '줄바꿈';
+    toast(state.wrap ? '줄바꿈을 켰습니다.' : '줄바꿈을 껐습니다.');
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  el.btnCopy.addEventListener('click', function () {
+    if (!state.output) { toast('복사할 코드가 없습니다.'); return; }
+    var text = state.output;
+    function done(ok) { toast(ok ? '코드를 복사했습니다.' : '복사하지 못했습니다. 직접 선택해 복사해 주세요.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  });
+  el.btnDownload.addEventListener('click', function () {
+    if (!state.output) { toast('다운로드할 코드가 없습니다.'); return; }
+    var extMap = { json: 'json', html: 'html', css: 'css', js: 'js', xml: 'xml' };
+    var ext = extMap[state.outputLang] || 'txt';
+    var name = 'formatted.' + ext;
+    var blob = new Blob([state.output], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast(name + ' 다운로드를 시작했습니다.');
+  });
+
+  // initial
+  updateInputStats();
+  updateLangBadge(null);
+  updateTabsAvailability();
+  renderPlaceholder();
+  setStatus('코드를 붙여넣으면 언어를 자동으로 감지합니다.', '');
+})();
+
+  </script>
+</body>
+</html>
