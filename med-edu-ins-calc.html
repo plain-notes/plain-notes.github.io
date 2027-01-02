@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>연말정산 의료비·교육비·보장성보험료 세액공제 계산기 — 2026년 귀속 공제율·한도 | 담백한 노트</title>
+  <meta name="description" content="2026년 귀속 연말정산의 의료비·교육비·보장성보험료 세액공제를 계산합니다. 총급여 3% 초과 의료비 15%(미숙아·선천성이상아 20%, 난임시술비 30%, 그 외 부양가족 연 700만 원 한도), 교육비 15%(취학 전·초중고 1명당 300만 원, 대학생 900만 원), 보장성보험료 12%·장애인전용 15%(각 연 100만 원)와 지방소득세 포함 환급 체감액을 보여줍니다.">
+  <meta name="robots" content="index,follow">
+  <meta name="naver-site-verification" content="63dff27089b797ad1bc1ec5f6de086199a63a12e" />
+  <link rel="canonical" href="https://plain-notes.github.io/med-edu-ins-calc.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="담백한 노트">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="연말정산 의료비·교육비·보장성보험료 세액공제 계산기 — 2026년 귀속 공제율·한도 | 담백한 노트">
+  <meta property="og:description" content="총급여와 보장성보험료·의료비·교육비를 넣으면 2026년 귀속 의료비(15%·20%·30%)·교육비(15%)·보장성보험료(12%·15%) 세액공제와 지방소득세 포함 환급 체감액을 계산합니다.">
+  <meta property="og:url" content="https://plain-notes.github.io/med-edu-ins-calc.html">
+  <meta property="og:image" content="https://plain-notes.github.io/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="연말정산 의료비·교육비·보장성보험료 세액공제 계산기 | 담백한 노트">
+  <meta name="twitter:description" content="2026년 귀속 의료비 세액공제(총급여 3% 초과분 15%, 미숙아 20%, 난임시술 30%, 일반 부양가족 연 700만 원 한도), 교육비 15%(300만·900만 원 한도), 보장성보험료 12%·장애인전용 15%를 계산합니다.">
+  <meta name="twitter:image" content="https://plain-notes.github.io/assets/img/og-default.png">
+  <meta name="theme-color" content="#f7f6f2">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Google AdSense: 승인 후 사이트 소유 확인 스크립트와 광고 단위 코드를 이 자리에 추가하세요. (가짜 ID 넣지 않음) -->
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1C1713NPSQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-1C1713NPSQ');
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "연말정산 의료비·교육비·보장성보험료 세액공제 계산기",
+    "url": "https://plain-notes.github.io/med-edu-ins-calc.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko",
+    "description": "총급여와 보장성보험료·의료비·교육비 지출액을 입력해 2026년 귀속 소득세법 제59조의4의 의료비(15%·20%·30%)·교육비(15%)·보장성보험료(12%·15%) 세액공제와 지방소득세 포함 환급 체감액을 계산합니다.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "의료비 세액공제는 얼마부터 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "의료비는 그 해 지출 합계가 총급여액의 3%를 넘어야 그 초과분부터 공제됩니다. 총급여 4,500만 원이면 135만 원까지는 공제가 없습니다. 총급여 3% 기준액은 한도가 있는 일반 부양가족 의료비에서 먼저 빼고, 모자라면 본인·65세 이상·6세 이하·장애인 등, 미숙아·선천성이상아, 난임시술비 순서로 뺍니다." } },
+      { "@type": "Question", "name": "부모님·아이 의료비도 공제되나요? 한도는 얼마인가요?", "acceptedAnswer": { "@type": "Answer", "text": "기본공제대상자(나이·소득 제한 없음)를 위해 근로자가 지출한 의료비가 대상입니다. 본인, 과세기간 종료일 현재 65세 이상, 과세기간 개시일 현재 6세 이하, 장애인, 건강보험 산정특례자, 미숙아·선천성이상아 의료비, 난임시술비는 한도가 없고, 그 외 부양가족(배우자, 7세 이상 65세 미만 자녀 등) 의료비는 연 700만 원이 한도입니다. 공제율은 15%이고 미숙아·선천성이상아 의료비는 20%, 난임시술비는 30%입니다." } },
+      { "@type": "Question", "name": "산후조리원비와 안경 구입비도 의료비 세액공제가 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 산후조리원 비용은 출산 1회당 200만 원까지, 시력교정용 안경·콘택트렌즈는 기본공제대상자 1명당 연 50만 원까지 의료비 세액공제 대상입니다. 산후조리원 비용의 총급여 7,000만 원 이하 요건은 2024년 1월 1일 이후 지출분부터 폐지되어 2026년 귀속에는 소득 제한이 없습니다. 실손의료보험금으로 보전받은 금액과 미용·성형수술비, 건강증진용 의약품비(비타민 등), 간병비는 빼고 계산합니다." } },
+      { "@type": "Question", "name": "미숙아·선천성이상아 의료비와 난임시술비는 공제율이 다른가요?", "acceptedAnswer": { "@type": "Answer", "text": "미숙아·선천성이상아를 위해 지출한 의료비는 20%, 난임시술비는 30%로 다른 의료비(15%)보다 높습니다. 둘 다 공제대상금액 한도가 없지만, 총급여액의 3% 기준액에 미달하면 그 미달금액만큼 차감됩니다. 차감 순서는 한도 있는 일반 의료비, 본인·65세 이상·6세 이하·장애인 등, 미숙아·선천성이상아, 난임시술비 순입니다." } },
+      { "@type": "Question", "name": "교육비 세액공제 한도와 2026년 귀속부터 달라진 점은 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "교육비는 지출액의 15%를 세액공제합니다. 본인 교육비와 장애인 특수교육비는 한도가 없고, 취학 전 아동·초·중·고등학생은 1명당 연 300만 원, 대학생은 1명당 연 900만 원이 한도입니다(대학원은 본인만 가능). 2026년 1월 1일 이후 지출분부터는 자녀 등 기본공제대상자의 소득요건이 폐지되어 소득이 있는 대학생 자녀의 등록금도 공제되고, 과세기간 종료일 현재 9세 미만 또는 초등학교 2학년 이하 자녀의 예능학원(음악·미술·무용) 및 체육시설 수강료도 공제 대상에 포함됩니다(주 1회 이상 월 단위 교습과정)." } },
+      { "@type": "Question", "name": "보장성보험료 세액공제는 얼마이고 어떤 보험이 대상인가요?", "acceptedAnswer": { "@type": "Answer", "text": "만기에 환급되는 금액이 납입보험료를 넘지 않는 보장성 보험에 기본공제대상자를 피보험자로 가입해 근로자가 낸 보험료가 대상입니다. 일반 보장성보험료는 12%, 장애인을 피보험자 또는 수익자로 하는 장애인전용 보장성보험료는 15%를 세액공제하며, 한도는 각각 연 100만 원으로 서로 별도입니다. 환급금이 납입보험료를 넘는 저축성 보험 등은 대상이 아닙니다." } },
+      { "@type": "Question", "name": "지방소득세까지 포함하면 얼마를 돌려받나요?", "acceptedAnswer": { "@type": "Answer", "text": "근로소득에 대한 개인지방소득세는 소득세액의 10%입니다. 소득세 세액공제액이 100만 원이면 지방소득세 10만 원도 함께 줄어 110만 원의 절세 효과가 있습니다. 다만 세액공제는 결정세액 한도 안에서만 반영되므로 표시한 금액은 최종 환급액이 아니며, 표준세액공제 13만 원은 이 세액공제를 하나라도 받으면 함께 받을 수 없습니다." } }
+    ]
+  }
+  </script>
+  <script src="/protect.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">담</span>담백한 노트</a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="salary.html">연봉 실수령액</a>
+        <a href="severance.html">퇴직금</a>
+        <a href="weekly-holiday.html">주휴수당</a>
+        <a href="annual-leave.html">연차수당</a>
+        <a href="rent.html">전월세</a>
+        <a href="index.html#guides">가이드</a>
+        <a href="about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <div class="page-head">
+        <nav class="crumbs" aria-label="현재 위치"><a href="index.html">홈</a><span>/</span><span>연말정산 의료비·교육비·보장성보험료 세액공제 계산기</span></nav>
+        <h1>연말정산 의료비·교육비·보장성보험료 세액공제 계산기</h1>
+        <p class="lead">2026년에 낸 <strong>의료비·교육비·보장성보험료</strong>는 종합소득산출세액에서 빼주는 <strong>세액공제</strong> 대상입니다. 의료비는 총급여의 3%를 넘는 금액부터 <strong>15%</strong>(미숙아·선천성이상아 <strong>20%</strong>, 난임시술비 <strong>30%</strong>), 교육비는 <strong>15%</strong>, 보장성보험료는 <strong>12%·장애인전용 15%</strong>를 공제합니다. 국세청 「2026년 연말정산 신고안내」(2026.12.23.)와 소득세법 제59조의4 기준으로 계산합니다.</p>
+      </div>
+
+      <section class="section" aria-label="의료비·교육비·보장성보험료 세액공제 계산">
+        <div class="calc-grid">
+          <div class="panel">
+            <h2>내 조건 입력</h2>
+            <p class="panel-desc">입력하면 결과가 바로 바뀝니다. 숫자는 서버로 전송되지 않습니다.</p>
+
+            <div class="field">
+              <label for="salary">총급여 (비과세 제외, 연간)</label>
+              <div class="input-unit">
+                <input id="salary" type="number" inputmode="numeric" min="1" max="1000000000" step="100000" value="45000000" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">의료비 세액공제의 ‘총급여 3% 기준액’에만 쓰입니다. 연봉에서 식대 등 비과세 급여를 뺀 원천징수영수증의 총급여액을 넣으세요. 총급여 4,500만 원이면 기준액은 135만 원입니다.</span>
+            </div>
+
+            <p class="panel-desc" style="margin-top:16px"><strong>보장성보험료 (2026년에 낸 금액)</strong> — 기본공제대상자를 피보험자로 한 보장성 보험료. 일반·장애인전용 각각 연 100만 원까지만 공제 대상입니다.</p>
+
+            <div class="field">
+              <label for="insGeneral">일반 보장성보험료</label>
+              <div class="input-unit">
+                <input id="insGeneral" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="1200000" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">만기에 환급되는 금액이 납입보험료를 넘지 않는 생명·상해·질병 등 보장성 보험료. 연 100만 원까지 12%를 공제합니다. 장애인전용 보장성보험료와 저축성·연금보험은 여기가 아니라 아래 칸이나 대상 밖입니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="insDisabled">장애인전용 보장성보험료</label>
+              <div class="input-unit">
+                <input id="insDisabled" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="" placeholder="0" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">기본공제대상자 중 장애인을 피보험자 또는 수익자로 하는 장애인전용 보장성보험료(보험계약 또는 납입영수증에 장애인전용으로 표시된 것). 연 100만 원까지 15% — 일반 보장성보험료와 한도를 따로 적용합니다.</span>
+            </div>
+
+            <p class="panel-desc" style="margin-top:16px"><strong>의료비 (2026년에 지출한 금액)</strong> — 실손의료보험금으로 돌려받은 금액은 빼고 입력하세요. 산후조리원비는 출산 1회당 200만 원, 시력교정용 안경·콘택트렌즈는 1명당 연 50만 원까지만 입력합니다.</p>
+
+            <div class="field">
+              <label for="medGeneral">그 외 부양가족 의료비 (배우자·7세 이상 65세 미만 자녀 등)</label>
+              <div class="input-unit">
+                <input id="medGeneral" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="2000000" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">한도 있는 일반 의료비 — 총급여 3% 기준액을 뺀 뒤 연 700만 원 한도로 15%를 공제합니다. 본인·65세 이상·6세 이하·장애인·산정특례자·미숙아·난임시술비는 아래 칸에 나눠 넣으세요.</span>
+            </div>
+
+            <div class="field">
+              <label for="medSpecial">본인·65세 이상·6세 이하·장애인·산정특례자 의료비</label>
+              <div class="input-unit">
+                <input id="medSpecial" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="500000" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">한도 없음(15%). 65세 이상은 2026.12.31. 현재, 6세 이하는 2026.1.1. 현재 기준입니다. 중증질환·희귀난치성질환·결핵으로 건강보험 산정특례자로 등록된 사람도 포함합니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="medPreterm">미숙아·선천성이상아 의료비</label>
+              <div class="input-unit">
+                <input id="medPreterm" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="" placeholder="0" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">한도 없음(20%). 보건소장·의료기관장이 미숙아 출생을 원인으로 특별한 의료적 관리가 필요하다고 인정한 치료비, 선천성이상 질환 치료비입니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="medInfertile">난임시술비</label>
+              <div class="input-unit">
+                <input id="medInfertile" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="" placeholder="0" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">한도 없음(30%). 「모자보건법」에 따른 보조생식술 비용과 난임시술과 관련해 처방받은 의약품 구입비입니다.</span>
+            </div>
+
+            <p class="panel-desc" style="margin-top:16px"><strong>교육비 (2026년에 지출한 금액)</strong> — 대학원은 본인만, 직계존속(부모)의 일반 교육비는 공제 대상이 아닙니다(장애인 부모의 특수교육비는 가능).</p>
+
+            <div class="field">
+              <label for="eduSelf">본인 교육비</label>
+              <div class="input-unit">
+                <input id="eduSelf" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="" placeholder="0" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">대학·대학원(1학기 이상)·시간제 과정의 등록금, 직업능력개발훈련 수강료, 학자금 대출 원리금 상환액 등. 한도 없이 전액이 15% 공제 대상입니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="eduKidsCount">취학 전·초·중·고 부양가족 수</label>
+              <div class="input-unit">
+                <input id="eduKidsCount" type="number" inputmode="numeric" min="0" max="10" step="1" value="1" autocomplete="off">
+                <span class="unit">명</span>
+              </div>
+              <span class="hint">초등학교 취학 전 아동과 초·중·고등학생 자녀·손자녀 수. 1명당 연 300만 원이 한도입니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="eduKidsAmount">취학 전·초·중·고 교육비 합계</label>
+              <div class="input-unit">
+                <input id="eduKidsAmount" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="4000000" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">수업료·입학금·급식비·교복구입비·방과후학교 수업료·현장체험학습비(고등학생 연 30만 원), 취학 전 아동 학원비, 9세 미만 또는 초등 2학년 이하 아동의 예능학원·체육시설 수강료. 한 자녀가 300만 원을 넘으면 넘은 금액은 빼고 입력하세요.</span>
+            </div>
+
+            <div class="field">
+              <label for="eduCollegeCount">대학생 부양가족 수</label>
+              <div class="input-unit">
+                <input id="eduCollegeCount" type="number" inputmode="numeric" min="0" max="10" step="1" value="0" autocomplete="off">
+                <span class="unit">명</span>
+              </div>
+              <span class="hint">대학생 자녀 수. 1명당 연 900만 원이 한도입니다(대학원생 제외).</span>
+            </div>
+
+            <div class="field">
+              <label for="eduCollegeAmount">대학생 교육비 합계</label>
+              <div class="input-unit">
+                <input id="eduCollegeAmount" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="" placeholder="0" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">등록금·입학금 등. 자녀별 연 900만 원을 넘는 금액은 빼고 입력하세요. 자녀 명의 학자금 대출로 낸 교육비는 부모가 공제할 수 없습니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="eduDisabled">장애인 특수교육비 (직계존속 포함)</label>
+              <div class="input-unit">
+                <input id="eduDisabled" type="number" inputmode="numeric" min="0" max="1000000000" step="10000" value="" placeholder="0" autocomplete="off">
+                <span class="unit">원</span>
+              </div>
+              <span class="hint">기본공제대상자인 장애인을 위해 사회복지시설·비영리법인·발달재활서비스 제공기관 등에 낸 특수교육비. 한도 없이 15%를 공제합니다(발달재활서비스 기관은 과세기간 종료일 현재 18세 미만).</span>
+            </div>
+
+            <div class="preset-row" role="group" aria-label="조건 예시 빠른 선택" style="margin-top:12px">
+              <button type="button" class="preset" data-salary="45000000" data-ins-gen="1200000" data-ins-dis="" data-med-gen="2000000" data-med-spec="500000" data-med-pre="" data-med-inf="" data-edu-self="" data-kids-count="1" data-kids-amount="4000000" data-college-count="0" data-college-amount="" data-edu-dis="">총급여 4,500만 · 자녀 1명 (기본)</button>
+              <button type="button" class="preset" data-salary="30000000" data-ins-gen="" data-ins-dis="" data-med-gen="10000000" data-med-spec="" data-med-pre="" data-med-inf="" data-edu-self="" data-kids-count="0" data-kids-amount="" data-college-count="0" data-college-amount="" data-edu-dis="">총급여 3,000만 · 부양가족 의료비 1,000만 (한도)</button>
+              <button type="button" class="preset" data-salary="60000000" data-ins-gen="1500000" data-ins-dis="" data-med-gen="1000000" data-med-spec="1000000" data-med-pre="" data-med-inf="" data-edu-self="" data-kids-count="0" data-kids-amount="" data-college-count="2" data-college-amount="20000000" data-edu-dis="">총급여 6,000만 · 대학생 자녀 2명</button>
+              <button type="button" class="preset" data-salary="50000000" data-ins-gen="" data-ins-dis="" data-med-gen="" data-med-spec="5000000" data-med-pre="" data-med-inf="2000000" data-edu-self="" data-kids-count="0" data-kids-amount="" data-college-count="0" data-college-amount="" data-edu-dis="">총급여 5,000만 · 65세 부모·난임시술비</button>
+              <button type="button" class="preset" data-salary="55000000" data-ins-gen="" data-ins-dis="1500000" data-med-gen="1000000" data-med-spec="1000000" data-med-pre="3000000" data-med-inf="" data-edu-self="" data-kids-count="0" data-kids-amount="" data-college-count="0" data-college-amount="" data-edu-dis="2000000">총급여 5,500만 · 미숙아·장애인전용 보험</button>
+            </div>
+          </div>
+
+          <div class="panel result-panel" aria-live="polite">
+            <p class="result-label" id="resultLabel">2026년 귀속 세액공제 합계 (소득세)</p>
+            <p class="result-value" id="totalCredit">—<small>원</small></p>
+            <p class="result-sub" id="resultSub">총급여와 보장성보험료·의료비·교육비를 입력하면 계산됩니다.</p>
+            <div class="result-stats">
+              <div class="stat"><span class="stat-label">의료비 세액공제</span><span class="stat-value" id="statMedCredit">—</span></div>
+              <div class="stat"><span class="stat-label">의료비 공제대상금액</span><span class="stat-value" id="statMedEligible">—</span></div>
+              <div class="stat"><span class="stat-label">교육비 세액공제</span><span class="stat-value" id="statEduCredit">—</span></div>
+              <div class="stat"><span class="stat-label">교육비 공제대상금액</span><span class="stat-value" id="statEduEligible">—</span></div>
+              <div class="stat"><span class="stat-label">보장성보험료 세액공제</span><span class="stat-value" id="statInsCredit">—</span></div>
+              <div class="stat"><span class="stat-label">지방소득세 포함 환급 체감액</span><span class="stat-value" id="statTotalWithLocal">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout warn" id="invalidNotice" style="margin-top:16px" hidden>
+          <strong>입력값을 확인해 주세요.</strong> 총급여는 1원 이상 10억 원 이하, 보험료·의료비·교육비는 0원 이상 10억 원 이하, 부양가족 수는 0명 이상 10명 이하의 정수로 입력하면 계산됩니다.
+        </div>
+        <div class="callout" id="medThresholdNotice" style="margin-top:16px" hidden>
+          <strong>총급여 3% 기준액:</strong> <span id="medThresholdText">—</span>
+        </div>
+        <div class="callout warn" id="medCapNotice" style="margin-top:16px" hidden>
+          <strong>부양가족 의료비 한도 적용:</strong> <span id="medCapText">—</span>
+        </div>
+        <div class="callout" id="insCapNotice" style="margin-top:16px" hidden>
+          <strong>보장성보험료 한도 적용:</strong> <span id="insCapText">—</span>
+        </div>
+        <div class="callout" id="eduCapNotice" style="margin-top:16px" hidden>
+          <strong>교육비 한도 적용:</strong> <span id="eduCapText">—</span>
+        </div>
+        <div class="callout" id="standardNotice" style="margin-top:16px">
+          <strong>표준세액공제 13만 원:</strong> <span id="standardText">—</span>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <h2>세액공제 계산 내역</h2>
+          <p class="panel-desc">2026년 귀속 기준입니다. 의료비는 총급여의 3% 기준액을 한도 있는 일반 부양가족 의료비에서 먼저 차감한 뒤 15%·20%·30%를 적용하고, 교육비·보장성보험료는 한도 안의 공제대상금액에 15%·12%를 곱합니다. 총급여 3% 기준액과 세액공제액은 항목별로 원 미만을 버려 계산했으며, 실제 신고 결과는 절사 순서나 최종 납부·환급 단계의 10원 미만 절사(국고금 관리법 제47조) 등에 따라 몇 원가량 다를 수 있습니다.</p>
+          <div class="table-wrap">
+            <table class="breakdown">
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col">계산</th>
+                  <th scope="col" class="num">금액</th>
+                </tr>
+              </thead>
+              <tbody id="breakdownBody"></tbody>
+            </table>
+          </div>
+          <p class="disclaimer"><strong>참고용 모의 계산입니다.</strong> 계산 결과는 예상 세액공제액이며 <strong>최종 환급액이 아닙니다</strong>. 세액공제는 결정세액(내야 할 소득세)을 넘을 수 없어, 다른 세액공제까지 합쳐 산출세액을 넘는 금액은 환급되지 않습니다. 의료비·교육비·보장성보험료 세액공제를 하나라도 받으면 표준세액공제 13만 원은 함께 받을 수 없습니다. 지방소득세는 소득세 세액공제액의 10%로 함께 줄어드는 것을 가정해 표시했습니다(지방세법 제103조의13). 실제 공제액은 부양가족 요건, 지출 증빙, 회사 연말정산 처리에 따라 달라질 수 있습니다.</p>
+        </div>
+      </section>
+
+      <section class="section notes" aria-labelledby="basis-title">
+        <div class="panel">
+          <h2 id="basis-title">2026년 귀속 의료비·교육비·보장성보험료 세액공제 기준</h2>
+
+          <h3>1) 세액공제 3종 한눈에 보기 (소득세법 제59조의4)</h3>
+          <div class="table-wrap">
+            <table class="breakdown">
+              <thead>
+                <tr>
+                  <th scope="col">구분</th>
+                  <th scope="col" class="num">공제율</th>
+                  <th scope="col">공제대상 한도</th>
+                  <th scope="col">대상·요건</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>보장성보험료 (일반)</td><td class="num">12%</td><td>연 100만 원</td><td>기본공제대상자를 피보험자로 한 보장성 보험료(만기 환급금이 납입보험료를 넘지 않는 보험)</td></tr>
+                <tr><td>장애인전용 보장성보험료</td><td class="num">15%</td><td>연 100만 원 (별도)</td><td>기본공제대상자 중 장애인을 피보험자 또는 수익자로 하는 장애인전용 보험으로서 대통령령으로 정하는 보험료</td></tr>
+                <tr><td>의료비 — 그 외 부양가족</td><td class="num">15%</td><td>연 700만 원</td><td>기본공제대상자(나이·소득 제한 없음)를 위해 지출한 총급여 3% 초과분</td></tr>
+                <tr><td>의료비 — 본인·65세 이상·6세 이하·장애인·산정특례자</td><td class="num">15%</td><td>한도 없음</td><td>총급여 3% 기준액에 미달하면 그 미달금액을 차감</td></tr>
+                <tr><td>의료비 — 미숙아·선천성이상아</td><td class="num">20%</td><td>한도 없음</td><td>미숙아 출생 원인의 특별한 관리·치료비, 선천성이상 질환 치료비. 부족하면 미달금액 차감</td></tr>
+                <tr><td>의료비 — 난임시술비</td><td class="num">30%</td><td>한도 없음</td><td>「모자보건법」에 따른 보조생식술 비용과 관련 처방 의약품 구입비. 부족하면 미달금액 차감</td></tr>
+                <tr><td>교육비 — 본인</td><td class="num">15%</td><td>한도 없음</td><td>대학·대학원(1학기 이상)·시간제 과정, 직업능력개발훈련 수강료, 학자금 대출 원리금 상환액 등</td></tr>
+                <tr><td>교육비 — 취학 전 아동·초·중·고</td><td class="num">15%</td><td>1명당 연 300만 원</td><td>직계비속 등(소득요건 폐지). 9세 미만 또는 초등 2학년 이하의 예능학원·체육시설 수강료 포함</td></tr>
+                <tr><td>교육비 — 대학생</td><td class="num">15%</td><td>1명당 연 900만 원</td><td>대학생 자녀. 대학원은 제외(본인만 가능)</td></tr>
+                <tr><td>교육비 — 장애인 특수교육비</td><td class="num">15%</td><td>한도 없음</td><td>직계존속 포함. 발달재활서비스 제공기관은 과세기간 종료일 현재 18세 미만</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint" style="color:var(--muted);font-size:0.86rem;margin-top:6px">보장성보험료 일반·장애인전용의 연 100만 원 한도는 서로 별도로 적용합니다(소득세법 제59조의4 제1항 단서). 의료비의 65세 이상은 과세기간 종료일(2026.12.31.) 현재, 6세 이하는 과세기간 개시일(2026.1.1.) 현재 기준입니다.</p>
+
+          <h3>2) 의료비 3% 기준액 차감 순서 (국세청 계산식)</h3>
+          <p>의료비는 지출 합계가 <strong>총급여액의 3%</strong>를 넘어야 그 초과분부터 공제합니다. 3% 기준액은 한도가 있는 <strong>그 외 부양가족 의료비</strong>에서 먼저 빼고, 모자라면 한도가 없는 의료비를 <strong>본인·65세 이상·6세 이하·장애인 등 → 미숙아·선천성이상아 → 난임시술비</strong> 순서로 뺍니다.</p>
+          <div class="table-wrap">
+            <table class="breakdown">
+              <thead>
+                <tr><th scope="col">상황 (㉮ 난임시술비, ㉯ 미숙아·선천성이상아, ㉰ 본인·65세 이상·6세 이하·장애인·산정특례자, ㉱ 그 외 부양가족)</th><th scope="col">의료비 공제대상금액</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>㉱ ≥ 총급여 3%</td><td>㉮ + ㉯ + ㉰ + min(㉱ − 총급여 3%, 700만 원)</td></tr>
+                <tr><td>㉰ + ㉱ ≥ 총급여 3% &gt; ㉱</td><td>㉮ + ㉯ + ㉰ − (총급여 3% − ㉱)</td></tr>
+                <tr><td>㉯ + ㉰ + ㉱ ≥ 총급여 3% &gt; ㉰ + ㉱</td><td>㉮ + ㉯ − (총급여 3% − ㉰ − ㉱)</td></tr>
+                <tr><td>㉮ + ㉯ + ㉰ + ㉱ ≥ 총급여 3% &gt; ㉯ + ㉰ + ㉱</td><td>㉮ − (총급여 3% − ㉯ − ㉰ − ㉱)</td></tr>
+                <tr><td>합계 &lt; 총급여 3%</td><td>0원 (공제 없음)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint" style="color:var(--muted);font-size:0.86rem;margin-top:6px">국세청 「원천징수의무자를 위한 2026년 연말정산 신고안내」의 ‘의료비 세액공제 대상금액 계산’을 그대로 옮겼습니다. 이 계산기는 총급여 3% 기준액을 원 미만 버림한 금액으로 계산합니다.</p>
+
+          <h3>의료비로 인정되는 항목</h3>
+          <ul>
+            <li>진찰·치료·질병예방을 위해 의료기관에 지급한 비용, 치료·요양을 위한 의약품(한약 포함) 구입비</li>
+            <li>장애인 보장구·의사 등의 처방에 따른 의료기기 구입·임차비, 보청기 구입비</li>
+            <li>시력교정용 안경·콘택트렌즈 구입비 — 기본공제대상자 <strong>1명당 연 50만 원</strong> 이내</li>
+            <li>노인장기요양보험 장기요양급여 본인부담금, 장애인활동지원급여 본인부담금</li>
+            <li>산후조리원 비용 — <strong>출산 1회당 200만 원</strong> 이내. 총급여 7,000만 원 이하 요건은 2024년 1월 1일 이후 지출분부터 폐지되어 2026년 귀속에는 소득 제한이 없습니다(소득세법 시행령 제118조의5 제1항 제7호).</li>
+          </ul>
+          <h3>의료비에서 빼는 항목·주의점</h3>
+          <ul>
+            <li><strong>실손의료보험금</strong>으로 보전받은 금액, 사내근로복지기금 의료비 지원액, 국민건강보험공단 본인부담상한제 사후환급금은 의료비에서 빼거나 공제하지 않습니다.</li>
+            <li>미용·성형수술비, 건강증진을 위한 의약품 구입비(비타민 등), 간병비는 공제 대상이 아닙니다.</li>
+            <li>의료비는 <strong>근로자가 직접 부담해 지출한</strong> 비용만 공제됩니다. 맞벌이 부부는 실제로 낸 사람의 의료비로 각자 계산합니다.</li>
+            <li>의료비의 기본공제대상자는 나이·소득 제한을 받지 않으므로, 나이·소득 요건을 충족하지 못해 기본공제를 받지 못하는 생계를 같이하는 부양가족(예: 60세 미만 부모)을 위해 지출한 의료비도 공제 대상입니다(국세청 국세상담센터 Q&amp;A).</li>
+            <li>한도가 있는 ‘그 외 부양가족 의료비’는 일부러 700만 원을 채우지 않아도 되며, 3% 기준액을 뺀 금액이 700만 원을 넘으면 넘은 금액은 공제되지 않습니다.</li>
+          </ul>
+
+          <h3>3) 교육비 공제 대상·한도 (소득세법 제59조의4 제3항)</h3>
+          <ul>
+            <li><strong>공제율 15%</strong>: 낸 금액 전액이 아니라 한도 안의 공제대상금액에 15%를 곱해 세액에서 뺍니다. 본인 교육비와 장애인 특수교육비만 공제대상금액 한도가 없습니다.</li>
+            <li><strong>한도</strong>: 취학 전 아동·초·중·고등학생 1명당 연 300만 원, 대학생 1명당 연 900만 원. 같은 자녀의 학교 수업료·입학금·급식비·교과서대금·교복구입비·방과후학교 수업료·현장체험학습비(고등학생 연 30만 원)·예체능 학원비 등을 합산해 한도를 적용합니다.</li>
+            <li><strong>취학 전 아동(초등학교 취학 전)</strong>: 유치원·어린이집 수업료, 학원비, 체육시설 이용료. 2026년 귀속은 모든 학원의 학원비가 대상이지만, <strong>2027년 귀속부터</strong>는 예능을 교습하는 학원과 체육시설로 범위가 좁아집니다(2026.12.22. 법률 제22151호, 시행 2027.1.1., 시행 전 지급분은 종전 규정).</li>
+            <li><strong>9세 미만 또는 초등학교 2학년 이하(과세기간 종료일 현재)</strong>: 예능학원(음악·미술·무용)과 체육시설 수강료 — 2026년 1월 1일 이후 지출분부터. 주 1회 이상 월 단위로 실시하는 교습과정만 해당하고 <strong>보습학원은 제외</strong>됩니다. 체육시설은 「체육시설의 설치·이용에 관한 법률」에 따른 체육시설업자 운영 시설 외에 합기도장·국선도장·공수도장·단학장 등 유사 체육시설, 국가·지방자치단체·청소년수련시설 허가·등록 시설운영자가 운영하는 체육시설을 포함합니다. 한도는 같은 자녀의 300만 원에 합산합니다.</li>
+            <li><strong>소득요건 폐지</strong>: 2026년 1월 1일 이후 지출분부터 직계비속 등 기본공제대상자의 소득요건(소득금액 100만 원, 근로소득만 있으면 총급여 500만 원 이하)이 없어졌습니다. 대학생 자녀가 아르바이트 소득이 있어도 부모가 등록금을 교육비 세액공제받을 수 있습니다. 다만 그 자녀를 기본공제(인적공제) 대상으로 삼을 수 있는지는 나이·소득 요건을 따로 따집니다.</li>
+            <li><strong>대상이 아닌 것</strong>: 대학원 교육비(본인 것만 가능), 직계존속(부모)의 일반 교육비(장애인 부모의 특수교육비는 가능), 자녀 명의 학자금 대출로 낸 교육비, 회사·국가가 지원한 비과세 학자금, 초·중·고등학생의 일반 학원비(초등학교 입학 연도 1~2월분은 가능).</li>
+          </ul>
+
+          <h3>4) 보장성보험료 공제 대상·한도 (소득세법 제59조의4 제1항)</h3>
+          <ul>
+            <li><strong>대상</strong>: 만기에 환급되는 금액이 납입보험료를 초과하지 않는 보험의 보험계약에 따라 근로자가 낸 보험료. 기본공제대상자(나이·소득 요건 충족)를 피보험자로 해야 합니다.</li>
+            <li><strong>공제율·한도</strong>: 일반 보장성보험료 12%·연 100만 원, 장애인전용 보장성보험료 15%·연 100만 원. 두 한도는 각각 따로 적용하며 합산하지 않습니다.</li>
+            <li><strong>장애인전용 보장성보험료</strong>는 보험계약 또는 보험료납입영수증에 장애인전용보험으로 표시된 것만 해당합니다.</li>
+            <li><strong>대상이 아닌 것</strong>: 환급금이 납입보험료를 넘는 저축성 보험, 연금보험 등. 만기 환급금이 없는 순수보장성 단체보험료를 회사가 부담하는 등 근로자가 내지 않은 보험료도 해당하지 않습니다.</li>
+            <li>2026년 12월분 보험료를 2027년 1월에 냈다면 실제로 납부한 2027년의 보험료로 보아 2026년 귀속에는 반영되지 않습니다.</li>
+          </ul>
+
+          <h3>5) 2026년 귀속 달라진 점과 자주 놓치는 부분</h3>
+          <ul>
+            <li><strong>교육비 두 가지 확대</strong>: ① 자녀 등 기본공제대상자 소득요건 폐지, ② 과세기간 종료일 현재 9세 미만 또는 초등 2학년 이하 자녀의 예능학원·체육시설 수강료 공제 추가 — 둘 다 2026년 1월 1일 이후 지출분부터(2025.12.23. 법률 제21221호, 소득세법 제59조의4 제3항·시행령 제118조의6).</li>
+            <li><strong>산후조리원비 소득 요건</strong>: 총급여 7,000만 원 이하 요건은 2024년 1월 1일 이후 지출분부터 이미 폐지되었습니다(대통령령 제34265호, 2024.2.29.). 2026년 귀속에는 총급여와 관계없이 출산 1회당 200만 원까지 의료비 세액공제 대상입니다.</li>
+            <li><strong>신용카드 등 소득공제 중복</strong>: 신용카드로 결제한 의료비, 취학 전 아동 학원비·9세 미만(또는 초등 2학년 이하) 예능학원·체육시설 수강비, 교복구입비는 의료비·교육비 세액공제와 신용카드 등 소득공제를 <strong>모두</strong> 받을 수 있습니다. 반대로 보장성보험료는 보험료 세액공제만 받을 수 있고 신용카드 등 소득공제에서는 빠집니다(국세청 「2026년 연말정산 신고안내」 134쪽).</li>
+            <li><strong>표준세액공제 13만 원</strong>: 의료비·교육비·보장성보험료 세액공제(특별세액공제)를 하나라도 받으면 표준세액공제 13만 원은 함께 받을 수 없습니다(소득세법 제59조의4 제9항). 계산한 세액공제가 13만 원보다 작다면 비교해 보세요.</li>
+            <li><strong>결정세액 한도</strong>: 세액공제는 결정세액(내야 할 소득세) 한도 안에서만 반영됩니다. 소득세가 적어 의료비·교육비·보장성보험료 세액공제액이 산출세액을 넘으면 그 초과분은 환급되지 않고 이월되지도 않습니다.</li>
+            <li><strong>부양가족 간소화 자료</strong>: 소득 기준을 넘은 부양가족의 자료는 원칙적으로 조회·일괄제공에서 빠지지만, 의료비·보험료·교육비 자료는 소득 기준과 관계없이 제공됩니다(보험료·교육비는 취업 등 사유가 발생한 날까지 지급한 금액). 다만 조회·제공이 곧 공제는 아니므로 소득을 넘은 부양가족의 보장성보험료처럼 공제 요건을 직접 확인해야 합니다.</li>
+            <li><strong>일정</strong>: 2026년 귀속 연말정산 간소화 서비스는 2027년 1월 15일 개통 예정이고, 회사가 일괄제공 서비스를 이용하는 경우 근로자 동의 기한은 2027년 1월 19일입니다.</li>
+          </ul>
+
+          <h3>6) 이 계산기에 반영하지 않은 것</h3>
+          <ul>
+            <li>근로소득만 있는 거주자(일용근로자 제외)를 가정했습니다. 종합소득이 함께 있는 경우의 합산 과세는 반영하지 않았습니다.</li>
+            <li>시력교정용 안경·콘택트렌즈 1명당 연 50만 원, 산후조리원비 출산 1회당 200만 원 한도는 자동으로 판별할 수 없어 <strong>한도 안의 금액을 직접 입력</strong>해야 합니다.</li>
+            <li>교육비는 자녀 수로 한도를 계산합니다. 한 자녀가 1명당 한도(300만 원·900만 원)를 넘었다면 넘은 금액을 빼고 입력해야 합니다.</li>
+            <li>세액공제 합계가 산출세액을 넘는 경우의 환급 제한, 표준세액공제 13만 원과의 유불리 비교, 다른 소득·세액공제(연금저축·월세·기부금·신용카드 등)는 반영하지 않았습니다.</li>
+            <li>지방자치단체 조례에 따른 지방소득세율 가감, 농어촌특별세 등은 미반영했습니다.</li>
+          </ul>
+
+          <p>2026년 귀속 연말정산 일정(간소화 서비스 2027.1.15. 개통 예정, 일괄제공 동의 1.19.까지)은 <a href="guides/year-end-tax-2026.html">일괄제공 서비스 일정 가이드</a>, 다른 공제 항목은 <a href="guides/year-end-tax-deduction-tips.html">연말정산 소득·세액공제 체크리스트</a>에서 볼 수 있습니다. 카드 사용액 소득공제는 <a href="year-end-card-calc.html">연말정산 신용카드·체크카드 소득공제 계산기</a>, 월세·기부금은 <a href="year-end-rent-gift-calc.html">연말정산 월세·기부금 세액공제 계산기</a>에서 계산하세요.</p>
+          <p class="disclaimer"><strong>면책:</strong> 이 계산기는 참고용 모의 계산이며 법적·세무적 조언이 아닙니다. 실제 공제액은 국세청 홈택스 간소화 자료와 회사 연말정산 결과로 확인하세요.</p>
+          <p style="margin-top:10px">출처: <a href="https://www.law.go.kr/법령/소득세법" rel="noopener">소득세법 제59조의4(특별세액공제)</a>(시행 2027.1.1. 법률 제22151호, 2026.12.22. 일부개정 — 2026.1.1. 시행 법률 제21221호의 교육비 소득요건 폐지·예체능 학원비 포함 반영), <a href="https://www.law.go.kr/법령/소득세법%20시행령" rel="noopener">소득세법 시행령 제118조의5(의료비 세액공제)·제118조의6(교육비 세액공제)</a>, <a href="https://www.law.go.kr/법령/지방세법" rel="noopener">지방세법 제103조의13(개인지방소득세 특별징수)</a>, <a href="https://www.law.go.kr/법령/국고금%20관리법" rel="noopener">국고금 관리법 제47조(10원 미만 끝수 계산)</a>, <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=238938" rel="noopener">국세청 「2026년 귀속 연말정산 종합 안내」</a>(「원천징수의무자를 위한 2026년 연말정산 신고안내」 2026.12.23.), <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239024" rel="noopener">국세청 연말정산 종합 안내 — 교육비 세액공제</a>, <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?cntntsId=238938&amp;nttSn=1356780" rel="noopener">국세청 보도참고자료 「’26년 귀속 연말정산, 달라지는 세금혜택을 꼼꼼히 챙기세요!」(2026.12.16.)</a>, <a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11909&amp;mi=1318" rel="noopener">국세청 국세상담센터 자주묻는 Q&amp;A — 의료비세액공제</a>.</p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq-title">
+        <div class="section-head"><h2 id="faq-title">자주 묻는 질문</h2></div>
+        <div class="faq">
+          <details class="qa">
+            <summary>의료비 세액공제는 얼마부터 받을 수 있나요?</summary>
+            <div class="qa-body">
+              <p>의료비는 그 해 지출 합계가 총급여액의 3%를 넘어야 그 초과분부터 공제됩니다. 총급여 4,500만 원이면 135만 원까지는 공제가 없습니다. 총급여 3% 기준액은 한도가 있는 일반 부양가족 의료비에서 먼저 빼고, 모자라면 본인·65세 이상·6세 이하·장애인 등, 미숙아·선천성이상아, 난임시술비 순서로 뺍니다.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary>부모님·아이 의료비도 공제되나요? 한도는 얼마인가요?</summary>
+            <div class="qa-body">
+              <p>기본공제대상자(나이·소득 제한 없음)를 위해 근로자가 지출한 의료비가 대상입니다. 본인, 과세기간 종료일 현재 65세 이상, 과세기간 개시일 현재 6세 이하, 장애인, 건강보험 산정특례자, 미숙아·선천성이상아 의료비, 난임시술비는 한도가 없고, 그 외 부양가족(배우자, 7세 이상 65세 미만 자녀 등) 의료비는 연 700만 원이 한도입니다. 공제율은 15%이고 미숙아·선천성이상아 의료비는 20%, 난임시술비는 30%입니다.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary>산후조리원비와 안경 구입비도 의료비 세액공제가 되나요?</summary>
+            <div class="qa-body">
+              <p>네. 산후조리원 비용은 출산 1회당 200만 원까지, 시력교정용 안경·콘택트렌즈는 기본공제대상자 1명당 연 50만 원까지 의료비 세액공제 대상입니다. 산후조리원 비용의 총급여 7,000만 원 이하 요건은 2024년 1월 1일 이후 지출분부터 폐지되어 2026년 귀속에는 소득 제한이 없습니다. 실손의료보험금으로 보전받은 금액과 미용·성형수술비, 건강증진용 의약품비(비타민 등), 간병비는 빼고 계산합니다.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary>미숙아·선천성이상아 의료비와 난임시술비는 공제율이 다른가요?</summary>
+            <div class="qa-body">
+              <p>미숙아·선천성이상아를 위해 지출한 의료비는 20%, 난임시술비는 30%로 다른 의료비(15%)보다 높습니다. 둘 다 공제대상금액 한도가 없지만, 총급여액의 3% 기준액에 미달하면 그 미달금액만큼 차감됩니다. 차감 순서는 한도 있는 일반 의료비, 본인·65세 이상·6세 이하·장애인 등, 미숙아·선천성이상아, 난임시술비 순입니다.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary>교육비 세액공제 한도와 2026년 귀속부터 달라진 점은 무엇인가요?</summary>
+            <div class="qa-body">
+              <p>교육비는 지출액의 15%를 세액공제합니다. 본인 교육비와 장애인 특수교육비는 한도가 없고, 취학 전 아동·초·중·고등학생은 1명당 연 300만 원, 대학생은 1명당 연 900만 원이 한도입니다(대학원은 본인만 가능). 2026년 1월 1일 이후 지출분부터는 자녀 등 기본공제대상자의 소득요건이 폐지되어 소득이 있는 대학생 자녀의 등록금도 공제되고, 과세기간 종료일 현재 9세 미만 또는 초등학교 2학년 이하 자녀의 예능학원(음악·미술·무용) 및 체육시설 수강료도 공제 대상에 포함됩니다(주 1회 이상 월 단위 교습과정).</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary>보장성보험료 세액공제는 얼마이고 어떤 보험이 대상인가요?</summary>
+            <div class="qa-body">
+              <p>만기에 환급되는 금액이 납입보험료를 넘지 않는 보장성 보험에 기본공제대상자를 피보험자로 가입해 근로자가 낸 보험료가 대상입니다. 일반 보장성보험료는 12%, 장애인을 피보험자 또는 수익자로 하는 장애인전용 보장성보험료는 15%를 세액공제하며, 한도는 각각 연 100만 원으로 서로 별도입니다. 환급금이 납입보험료를 넘는 저축성 보험 등은 대상이 아닙니다.</p>
+            </div>
+          </details>
+          <details class="qa">
+            <summary>지방소득세까지 포함하면 얼마를 돌려받나요?</summary>
+            <div class="qa-body">
+              <p>근로소득에 대한 개인지방소득세는 소득세액의 10%입니다. 소득세 세액공제액이 100만 원이면 지방소득세 10만 원도 함께 줄어 110만 원의 절세 효과가 있습니다. 다만 세액공제는 결정세액 한도 안에서만 반영되므로 표시한 금액은 최종 환급액이 아니며, 표준세액공제 13만 원은 이 세액공제를 하나라도 받으면 함께 받을 수 없습니다.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="related-title">
+        <div class="section-head">
+          <h2 id="related-title">함께 보면 좋은 계산기·가이드</h2>
+        </div>
+        <div class="card-grid">
+          <a class="card" href="year-end-card-calc.html">
+            <h3>연말정산 신용카드·체크카드 소득공제 계산기</h3>
+            <p>총급여 25% 초과 카드·현금 사용액과 자녀 수별 한도로 소득공제액을 계산합니다.</p>
+            <span class="card-more">계산하기 →</span>
+          </a>
+          <a class="card" href="year-end-rent-gift-calc.html">
+            <h3>연말정산 월세·기부금 세액공제 계산기</h3>
+            <p>총급여와 월세·기부금으로 월세 세액공제(17%·15%)와 기부금 세액공제(15%·30%)를 계산합니다.</p>
+            <span class="card-more">계산하기 →</span>
+          </a>
+          <a class="card" href="guides/year-end-tax-deduction-tips.html">
+            <h3>2026년 귀속 연말정산 소득·세액공제 체크리스트</h3>
+            <p>월세·연금저축·IRP·청약·의료비·교육비·출산·혼인세액공제를 한 장에 정리했습니다.</p>
+            <span class="card-more">가이드 읽기 →</span>
+          </a>
+          <a class="card" href="salary.html">
+            <h3>연봉 실수령액 계산기</h3>
+            <p>2026년 4대보험 요율과 소득세를 반영한 월 예상 실수령액을 계산합니다.</p>
+            <span class="card-more">계산하기 →</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">담백한 노트</div>
+        <p>직장인을 위한 무료 계산기와 공식 자료 기반 생활·절세 가이드</p>
+      </div>
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        <a href="salary.html">연봉 실수령액 계산기</a>
+        <a href="severance.html">퇴직금 계산기</a>
+        <a href="weekly-holiday.html">주휴수당 계산기</a>
+        <a href="annual-leave.html">연차수당 계산기</a>
+        <a href="rent.html">전월세 전환율 계산기</a>
+        <a href="guides/year-end-tax-2026.html">연말정산 가이드</a>
+        <a href="guides/unemployment-benefit-2026.html">실업급여 가이드</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+      <p class="footer-note">© 2026 담백한 노트. 이 사이트의 계산 결과와 내용은 참고용 정보이며 법적·세무적 조언이 아닙니다. 무단 복제·재배포 금지.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var INS_CAP = 1000000;          // 보장성보험료 일반·장애인전용 각각 연 100만 원
+    var MED_GENERAL_CAP = 7000000;  // 그 외 부양가족 의료비 연 700만 원
+    var MED_RATE = 0.03;            // 총급여 3% 기준액
+    var EDU_KID_CAP = 3000000;      // 취학 전·초·중·고 1명당 연 300만 원
+    var EDU_COLLEGE_CAP = 9000000;  // 대학생 1명당 연 900만 원
+    var MAX_AMOUNT = 1000000000;
+
+    function floorWon(x) { return Math.floor(x + 1e-6); }
+    function fmt(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+    function setText(id, t) { var el = document.getElementById(id); if (el) el.textContent = t; }
+    function show(id, on) { var el = document.getElementById(id); if (el) el.hidden = !on; }
+    function num(id) {
+      var s = document.getElementById(id).value;
+      if (s === '' || s === null || s === undefined) return 0;
+      return Number(s);
+    }
+    function count(id) {
+      var s = document.getElementById(id).value;
+      if (s === '' || s === null || s === undefined) return 0;
+      return Number(s);
+    }
+
+    // 의료비 3종 한도·공제율
+    function calc(inp) {
+      var salary = inp.salary;
+      var threshold = floorWon(salary * MED_RATE);
+
+      // 1) 보장성보험료
+      var insGeneralBase = Math.min(inp.insGeneral, INS_CAP);
+      var insDisabledBase = Math.min(inp.insDisabled, INS_CAP);
+      var insGeneralCredit = floorWon(insGeneralBase * 0.12);
+      var insDisabledCredit = floorWon(insDisabledBase * 0.15);
+      var insCredit = insGeneralCredit + insDisabledCredit;
+
+      // 2) 의료비 — 국세청 계산식: 일반(㉱) → 본인 등(㉰) → 미숙아·선천성이상아(㉯) → 난임시술비(㉮) 순으로 3% 기준액 차감
+      var g = inp.medGeneral;    // ㉱ 그 외 부양가족 (연 700만 원 한도)
+      var s = inp.medSpecial;    // ㉰ 본인·65세 이상·6세 이하·장애인·산정특례자
+      var p = inp.medPreterm;    // ㉯ 미숙아·선천성이상아
+      var i = inp.medInfertile;  // ㉮ 난임시술비
+      var medTotal = g + s + p + i;
+      var eligG = 0, eligS = 0, eligP = 0, eligI = 0;
+      if (g >= threshold) {
+        eligG = Math.min(g - threshold, MED_GENERAL_CAP);
+        eligS = s;
+        eligP = p;
+        eligI = i;
+      } else if (s + g >= threshold) {
+        eligS = s + g - threshold;
+        eligP = p;
+        eligI = i;
+      } else if (p + s + g >= threshold) {
+        eligP = p + s + g - threshold;
+        eligI = i;
+      } else if (i + p + s + g >= threshold) {
+        eligI = i + p + s + g - threshold;
+      }
+      var medEligible = eligG + eligS + eligP + eligI;
+      var medCredit15 = floorWon((eligG + eligS) * 0.15);
+      var medCredit20 = floorWon(eligP * 0.20);
+      var medCredit30 = floorWon(eligI * 0.30);
+      var medCredit = medCredit15 + medCredit20 + medCredit30;
+      var medGeneralOver = (g >= threshold) ? Math.max(g - threshold - MED_GENERAL_CAP, 0) : 0;
+
+      // 3) 교육비
+      var kidCap = inp.eduKidsCount * EDU_KID_CAP;
+      var collegeCap = inp.eduCollegeCount * EDU_COLLEGE_CAP;
+      var eduKidBase = Math.min(inp.eduKidsAmount, kidCap);
+      var eduCollegeBase = Math.min(inp.eduCollegeAmount, collegeCap);
+      var eduBase = inp.eduSelf + eduKidBase + eduCollegeBase + inp.eduDisabled;
+      var eduCredit = floorWon(eduBase * 0.15);
+
+      var total = insCredit + medCredit + eduCredit;
+      var local = floorWon(total * 0.1);
+      var totalWithLocal = total + local;
+
+      return {
+        salary: salary, threshold: threshold,
+        insGeneral: inp.insGeneral, insDisabled: inp.insDisabled,
+        insGeneralBase: insGeneralBase, insDisabledBase: insDisabledBase,
+        insGeneralCredit: insGeneralCredit, insDisabledCredit: insDisabledCredit, insCredit: insCredit,
+        medGeneral: g, medSpecial: s, medPreterm: p, medInfertile: i, medTotal: medTotal,
+        eligG: eligG, eligS: eligS, eligP: eligP, eligI: eligI,
+        medEligible: medEligible, medCredit: medCredit, medCredit15: medCredit15, medCredit20: medCredit20, medCredit30: medCredit30, medGeneralOver: medGeneralOver,
+        eduSelf: inp.eduSelf, eduDisabled: inp.eduDisabled,
+        eduKidsCount: inp.eduKidsCount, eduKidsAmount: inp.eduKidsAmount, kidCap: kidCap, eduKidBase: eduKidBase,
+        eduCollegeCount: inp.eduCollegeCount, eduCollegeAmount: inp.eduCollegeAmount, collegeCap: collegeCap, eduCollegeBase: eduCollegeBase,
+        eduBase: eduBase, eduCredit: eduCredit,
+        total: total, local: local, totalWithLocal: totalWithLocal
+      };
+    }
+
+    function resetResult() {
+      document.getElementById('totalCredit').innerHTML = '—<small>원</small>';
+      setText('resultSub', '총급여와 보장성보험료·의료비·교육비를 입력하면 계산됩니다.');
+      ['statMedCredit', 'statMedEligible', 'statEduCredit', 'statEduEligible', 'statInsCredit', 'statTotalWithLocal'].forEach(function (id) { setText(id, '—'); });
+      document.getElementById('breakdownBody').innerHTML = '';
+      setText('standardText', '—');
+      ['medThresholdNotice', 'medCapNotice', 'insCapNotice', 'eduCapNotice'].forEach(function (id) { show(id, false); });
+    }
+
+    function update() {
+      var salary = num('salary');
+      var insGeneral = num('insGeneral'), insDisabled = num('insDisabled');
+      var medGeneral = num('medGeneral'), medSpecial = num('medSpecial'), medPreterm = num('medPreterm'), medInfertile = num('medInfertile');
+      var eduSelf = num('eduSelf'), eduKidsAmount = num('eduKidsAmount'), eduCollegeAmount = num('eduCollegeAmount'), eduDisabled = num('eduDisabled');
+      var eduKidsCount = count('eduKidsCount'), eduCollegeCount = count('eduCollegeCount');
+
+      function badAmount(x) { return !isFinite(x) || x < 0 || x > MAX_AMOUNT; }
+      function badCount(x) { return !isFinite(x) || x < 0 || x > 10 || Math.floor(x) !== x; }
+
+      var invalid = !isFinite(salary) || salary <= 0 || salary > MAX_AMOUNT ||
+        badAmount(insGeneral) || badAmount(insDisabled) ||
+        badAmount(medGeneral) || badAmount(medSpecial) || badAmount(medPreterm) || badAmount(medInfertile) ||
+        badAmount(eduSelf) || badAmount(eduKidsAmount) || badAmount(eduCollegeAmount) || badAmount(eduDisabled) ||
+        badCount(eduKidsCount) || badCount(eduCollegeCount);
+      show('invalidNotice', invalid);
+      if (invalid) {
+        resetResult();
+        return;
+      }
+
+      var r = calc({
+        salary: salary, insGeneral: insGeneral, insDisabled: insDisabled,
+        medGeneral: medGeneral, medSpecial: medSpecial, medPreterm: medPreterm, medInfertile: medInfertile,
+        eduSelf: eduSelf, eduKidsCount: eduKidsCount, eduKidsAmount: eduKidsAmount,
+        eduCollegeCount: eduCollegeCount, eduCollegeAmount: eduCollegeAmount, eduDisabled: eduDisabled
+      });
+
+      document.getElementById('totalCredit').innerHTML = Math.round(r.total).toLocaleString('ko-KR') + '<small>원</small>';
+      setText('resultSub', '의료비 ' + fmt(r.medCredit) + ' + 교육비 ' + fmt(r.eduCredit) + ' + 보장성보험료 ' + fmt(r.insCredit) + ' · 지방소득세 포함하면 약 ' + fmt(r.totalWithLocal));
+
+      setText('statMedCredit', fmt(r.medCredit));
+      setText('statMedEligible', fmt(r.medEligible));
+      setText('statEduCredit', fmt(r.eduCredit));
+      setText('statEduEligible', fmt(r.eduBase));
+      setText('statInsCredit', fmt(r.insCredit));
+      setText('statTotalWithLocal', fmt(r.totalWithLocal));
+
+      // 의료비 3% 기준액 안내
+      if (r.medTotal > 0) {
+        show('medThresholdNotice', true);
+        if (r.medTotal <= r.threshold) {
+          setText('medThresholdText', '의료비 합계 ' + fmt(r.medTotal) + '이(가) 총급여의 3% 기준액 ' + fmt(r.threshold) + ' 이하라 의료비 세액공제는 0원입니다. 기준액을 넘겨 지출한 금액부터 공제됩니다.');
+        } else {
+          setText('medThresholdText', '총급여 ' + fmt(r.salary) + ' × 3% = ' + fmt(r.threshold) + '. 한도가 있는 그 외 부양가족 의료비에서 먼저 빼고, 모자라면 본인·65세 이상·6세 이하·장애인 등 → 미숙아·선천성이상아 → 난임시술비 순으로 차감해 공제대상금액 ' + fmt(r.medEligible) + '을 계산했습니다.');
+        }
+      } else {
+        show('medThresholdNotice', false);
+      }
+
+      // 부양가족 의료비 700만 원 한도 안내
+      if (r.medGeneralOver > 0) {
+        show('medCapNotice', true);
+        setText('medCapText', '그 외 부양가족 의료비는 총급여 3% 기준액을 뺀 금액 중 연 700만 원까지만 공제 대상입니다. 한도를 넘은 ' + fmt(r.medGeneralOver) + '은(는) 공제되지 않습니다.');
+      } else {
+        show('medCapNotice', false);
+      }
+
+      // 보장성보험료 한도 안내
+      if (r.insGeneral > INS_CAP || r.insDisabled > INS_CAP) {
+        show('insCapNotice', true);
+        var insTxt = '보장성보험료는 일반·장애인전용 각각 연 100만 원까지 공제 대상입니다.';
+        if (r.insGeneral > INS_CAP) insTxt += ' 일반 보장성보험료 ' + fmt(r.insGeneral) + ' 중 100만 원만 반영해 ' + fmt(r.insGeneralCredit) + '으로 계산했습니다.';
+        if (r.insDisabled > INS_CAP) insTxt += ' 장애인전용 보장성보험료 ' + fmt(r.insDisabled) + ' 중 100만 원만 반영해 ' + fmt(r.insDisabledCredit) + '으로 계산했습니다.';
+        setText('insCapText', insTxt);
+      } else {
+        show('insCapNotice', false);
+      }
+
+      // 교육비 한도 안내
+      var eduCapParts = [];
+      if (r.eduKidsCount > 0 && r.eduKidsAmount > r.kidCap) {
+        eduCapParts.push('취학 전·초·중·고 교육비는 ' + r.eduKidsCount + '명 × 300만 원 = ' + fmt(r.kidCap) + '이 한도라 공제대상은 ' + fmt(r.eduKidBase) + '으로 계산했습니다(한도 초과 ' + fmt(r.eduKidsAmount - r.kidCap) + ').');
+      }
+      if (r.eduCollegeCount > 0 && r.eduCollegeAmount > r.collegeCap) {
+        eduCapParts.push('대학생 교육비는 ' + r.eduCollegeCount + '명 × 900만 원 = ' + fmt(r.collegeCap) + '이 한도라 공제대상은 ' + fmt(r.eduCollegeBase) + '으로 계산했습니다(한도 초과 ' + fmt(r.eduCollegeAmount - r.collegeCap) + ').');
+      }
+      if (r.eduKidsCount === 0 && r.eduKidsAmount > 0) {
+        eduCapParts.push('취학 전·초·중·고 부양가족 수가 0명이라 해당 교육비는 한도가 0원으로 계산되었습니다.');
+      }
+      if (r.eduCollegeCount === 0 && r.eduCollegeAmount > 0) {
+        eduCapParts.push('대학생 부양가족 수가 0명이라 해당 교육비는 한도가 0원으로 계산되었습니다.');
+      }
+      if (eduCapParts.length > 0) {
+        show('eduCapNotice', true);
+        setText('eduCapText', eduCapParts.join(' ') + ' 한 자녀가 1명당 한도를 넘었다면 넘은 금액은 빼고 입력하세요.');
+      } else {
+        show('eduCapNotice', false);
+      }
+
+      // 표준세액공제 안내
+      if (r.total <= 0) {
+        setText('standardText', '세액공제를 하나도 받지 않으면 표준세액공제 13만 원을 받을 수 있습니다(근로소득이 있는 거주자).');
+      } else {
+        setText('standardText', '의료비·교육비·보장성보험료 세액공제를 하나라도 받으면 표준세액공제 13만 원은 함께 받을 수 없습니다. 계산한 세액공제 합계 ' + fmt(r.total) + '이 13만 원보다 작다면 표준세액공제를 받는 편이 나을 수 있으니 회사에 함께 확인해 보세요.');
+      }
+
+      // 내역 표
+      var html = '';
+      function row(label, expr, amount, cls) {
+        return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td><td>' + expr + '</td><td class="num">' + amount + '</td></tr>';
+      }
+      html += '<tr><td colspan="3"><strong>1. 의료비 세액공제</strong></td></tr>';
+      if (r.medTotal <= 0) {
+        html += row('의료비 세액공제', '입력한 의료비 없음', '0원');
+      } else {
+        html += row('의료비 합계', '그 외 부양가족 ' + fmt(r.medGeneral) + ' + 본인·65세 이상 등 ' + fmt(r.medSpecial) + ' + 미숙아·선천성이상아 ' + fmt(r.medPreterm) + ' + 난임시술비 ' + fmt(r.medInfertile), fmt(r.medTotal));
+        html += row('총급여 3% 기준액', '총급여 ' + fmt(r.salary) + ' × 3%', fmt(r.threshold));
+        html += row('공제대상 — 그 외 부양가족', '총급여 3% 기준액 차감 후 · 연 700만 원 한도 · 15%', fmt(r.eligG));
+        html += row('공제대상 — 본인·65세 이상·6세 이하·장애인·산정특례자', '한도 없음 · 15%', fmt(r.eligS));
+        html += row('공제대상 — 미숙아·선천성이상아', '한도 없음 · 20%', fmt(r.eligP));
+        html += row('공제대상 — 난임시술비', '한도 없음 · 30%', fmt(r.eligI));
+        html += row('의료비 세액공제 — 15% 구간', '공제대상 ' + fmt(r.eligG + r.eligS) + ' × 15%', fmt(r.medCredit15));
+        if (r.eligP > 0) html += row('의료비 세액공제 — 20% 구간 (미숙아·선천성이상아)', '공제대상 ' + fmt(r.eligP) + ' × 20%', fmt(r.medCredit20));
+        if (r.eligI > 0) html += row('의료비 세액공제 — 30% 구간 (난임시술비)', '공제대상 ' + fmt(r.eligI) + ' × 30%', fmt(r.medCredit30));
+        html += row('의료비 세액공제 합계', '15% 구간 + 20% 구간 + 30% 구간', fmt(r.medCredit));
+      }
+      html += '<tr><td colspan="3"><strong>2. 교육비 세액공제</strong></td></tr>';
+      if (r.eduBase <= 0) {
+        html += row('교육비 세액공제', '입력한 교육비 없음', '0원');
+      } else {
+        if (r.eduSelf > 0) html += row('본인 교육비', '한도 없음 · 15%', fmt(r.eduSelf));
+        if (r.eduKidBase > 0 || r.eduKidsAmount > 0) html += row('취학 전·초·중·고 교육비', r.eduKidsCount + '명 × 300만 원 = ' + fmt(r.kidCap) + ' 한도 → ' + fmt(r.eduKidBase) + ' · 15%', fmt(r.eduKidBase));
+        if (r.eduCollegeBase > 0 || r.eduCollegeAmount > 0) html += row('대학생 교육비', r.eduCollegeCount + '명 × 900만 원 = ' + fmt(r.collegeCap) + ' 한도 → ' + fmt(r.eduCollegeBase) + ' · 15%', fmt(r.eduCollegeBase));
+        if (r.eduDisabled > 0) html += row('장애인 특수교육비', '한도 없음 · 15%', fmt(r.eduDisabled));
+        html += row('교육비 세액공제', '공제대상 ' + fmt(r.eduBase) + ' × 15%', fmt(r.eduCredit));
+      }
+      html += '<tr><td colspan="3"><strong>3. 보장성보험료 세액공제</strong></td></tr>';
+      html += row('일반 보장성보험료', '입력 ' + fmt(r.insGeneral) + ' → 공제대상 ' + fmt(r.insGeneralBase) + ' (연 100만 원 한도) × 12%', fmt(r.insGeneralCredit));
+      html += row('장애인전용 보장성보험료', '입력 ' + fmt(r.insDisabled) + ' → 공제대상 ' + fmt(r.insDisabledBase) + ' (연 100만 원 한도) × 15%', fmt(r.insDisabledCredit));
+      html += row('보장성보험료 세액공제 소계', '일반 + 장애인전용', fmt(r.insCredit));
+      html += '<tr class="total"><td>세액공제 합계 (소득세)</td><td>의료비 ' + fmt(r.medCredit) + ' + 교육비 ' + fmt(r.eduCredit) + ' + 보장성보험료 ' + fmt(r.insCredit) + '</td><td class="num">' + fmt(r.total) + '</td></tr>';
+      html += row('지방소득세 포함 환급 체감액', '세액공제 합계 + 지방소득세(소득세 공제액의 10%) ' + fmt(r.local), fmt(r.totalWithLocal));
+      document.getElementById('breakdownBody').innerHTML = html;
+    }
+
+    ['salary', 'insGeneral', 'insDisabled', 'medGeneral', 'medSpecial', 'medPreterm', 'medInfertile',
+     'eduSelf', 'eduKidsCount', 'eduKidsAmount', 'eduCollegeCount', 'eduCollegeAmount', 'eduDisabled'].forEach(function (id) {
+      var el = document.getElementById(id);
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    var presets = document.querySelectorAll('.preset');
+    for (var i = 0; i < presets.length; i++) {
+      presets[i].addEventListener('click', function () {
+        document.getElementById('salary').value = this.getAttribute('data-salary');
+        document.getElementById('insGeneral').value = this.getAttribute('data-ins-gen');
+        document.getElementById('insDisabled').value = this.getAttribute('data-ins-dis');
+        document.getElementById('medGeneral').value = this.getAttribute('data-med-gen');
+        document.getElementById('medSpecial').value = this.getAttribute('data-med-spec');
+        document.getElementById('medPreterm').value = this.getAttribute('data-med-pre');
+        document.getElementById('medInfertile').value = this.getAttribute('data-med-inf');
+        document.getElementById('eduSelf').value = this.getAttribute('data-edu-self');
+        document.getElementById('eduKidsCount').value = this.getAttribute('data-kids-count');
+        document.getElementById('eduKidsAmount').value = this.getAttribute('data-kids-amount');
+        document.getElementById('eduCollegeCount').value = this.getAttribute('data-college-count');
+        document.getElementById('eduCollegeAmount').value = this.getAttribute('data-college-amount');
+        document.getElementById('eduDisabled').value = this.getAttribute('data-edu-dis');
+        update();
+      });
+    }
+    update();
+  })();
+  </script>
+</body>
+</html>
