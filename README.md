@@ -40,11 +40,11 @@
 | `styles.css` | 공통 스타일 (모바일 반응형) |
 | `favicon.svg` | 사이트 아이콘 |
 | `robots.txt`, `sitemap.xml` | 검색엔진 안내 (sitemap 27 URL). 검색엔진은 허용, AI 학습·수집 크롤러는 차단 |
-| `assets/img/og-default.png` | 기본 OG·트위터 대표 이미지 (1200×630, 네이비 `#1D4E79`). 모든 공개 HTML `<head>`에 `og:image`·`og:image:width`·`og:image:height`·`twitter:card(summary_large_image)`·`twitter:image` 메타가 들어 있습니다(개별 대표 이미지가 있는 연말정산 가이드 2종은 해당 썸네일 사용) |
+| `assets/img/og-default.png` | 기본 OG·트위터 대표 이미지 (1200×630, 네이비 `#1D4E79`). 모든 공개 HTML `<head>`에 `og:image`·`og:image:width`·`og:image:height`·`twitter:card(summary_large_image)`·`twitter:image` 메타가 들어 있습니다(개별 대표 이미지가 있는 연말정산 가이드 2종은 `assets/img/year-end-tax-2026-thumb.png` 1024×1024 사용, width/height도 1024) |
 | `protect.js` | 60자 이상 본문 복사 시 클립보드 끝에 `출처: 담백한 노트 (현재 페이지 URL)` 자동 표기 (모든 콘텐츠 페이지에 `defer`로 포함) |
 | `.nojekyll` | GitHub Pages에서 Jekyll 처리 생략 |
 
-모든 공개 페이지 `<head>`에는 GA4 측정 ID `G-1C1713NPSQ`의 `gtag.js` 스니펫, 네이버 서치어드바이저 인증 메타(`naver-site-verification`), `og:image`·`twitter:card` 메타가 들어 있습니다.
+모든 공개 페이지 `<head>`에는 GA4 측정 ID `G-1C1713NPSQ`의 `gtag.js` 스니펫과 `og:image`·`twitter:card` 메타가 들어 있고, 네이버 서치어드바이저 인증 메타(`naver-site-verification`)는 메인 `index.html`에만 들어 있습니다.
 
 ## 계산 기준 요약
 
@@ -168,7 +168,7 @@
 
 ## 저작권 및 콘텐츠 보호
 
-© 2026 담백한 노트. 무단 복제·재배포 금지. (All Rights Reserved — 오픈소스 라이선스 없음)
+© 2027 담백한 노트. 무단 복제·재배포 금지. (All Rights Reserved — 오픈소스 라이선스 없음)
 
 - 이 사이트의 계산기, 가이드, 글과 디자인 등 모든 콘텐츠의 저작권은 담백한 노트에 있습니다. 인용 시 출처와 원문 링크를 밝혀 주세요.
 - `robots.txt`: 검색엔진(Googlebot·Naver Yeti·Bingbot 등)은 `User-agent: *` / `Allow: /`로 허용하고, AI 학습·수집 크롤러(`GPTBot`, `ChatGPT-User`, `CCBot`, `Bytespider`, `ClaudeBot`, `anthropic-ai`, `Google-Extended`, `PerplexityBot`, `meta-externalagent`)는 `Disallow: /`로 차단합니다.
