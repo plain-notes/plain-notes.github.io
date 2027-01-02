@@ -315,6 +315,43 @@
   .guide-meta { margin: 0 0 16px; }
   .guide-copy { margin: 0 0 4px; }
 
+  /* 06 클로드 필수 세팅 4단계 패키지 */
+  .step-card {
+    margin: 0 0 16px; padding: 20px; min-width: 0;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--surface); box-shadow: var(--shadow);
+  }
+  .step-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 8px; min-width: 0; }
+  .step-badge {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    height: 28px; padding: 0 10px; border-radius: var(--radius-sm);
+    background: var(--accent); color: var(--accent-ink);
+    font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1; font-variant-numeric: tabular-nums;
+  }
+  .step-head h3 { margin: 0; font-size: 1.06rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.4; color: var(--ink); }
+  .step-lead { margin: 0 0 12px; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.7; }
+  .step-lead code { overflow-wrap: anywhere; }
+  .step-card .spec-card { margin: 0 0 12px; padding: 6px 16px; background: var(--surface-2); box-shadow: none; }
+  .step-card .prompt-card { margin: 0 0 12px; box-shadow: none; }
+  .step-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .course-list { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .course-item {
+    display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start;
+    padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+    background: var(--surface-2); min-width: 0;
+  }
+  .course-rank {
+    display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+    border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--accent-dark);
+    font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .course-body { min-width: 0; }
+  .course-title { display: inline-block; font-size: 0.94rem; font-weight: 600; line-height: 1.45; color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .course-title:hover { color: var(--accent); }
+  .course-meta { margin: 2px 0 4px; color: var(--muted); font-size: 0.8rem; font-weight: 600; line-height: 1.6; font-variant-numeric: tabular-nums; }
+  .course-why { margin: 0; color: var(--ink-soft); font-size: 0.86rem; line-height: 1.65; }
+  .step-card .callout { margin: 0; box-shadow: none; background: var(--surface-2); }
+
   .callout {
     margin: 0 0 16px; padding: 16px 20px; min-width: 0;
     border: 1px solid var(--line); border-radius: var(--radius);
@@ -377,7 +414,9 @@
     .specs dt { flex: none; }
     .prompt-head { padding: 12px 16px; }
     .prompt-code { padding: 16px; font-size: 0.82rem; line-height: 1.7; }
-    .skill-card, .callout, .notice, .ex-card, .guide-card { padding: 16px; }
+    .skill-card, .callout, .notice, .ex-card, .guide-card, .step-card { padding: 16px; }
+    .step-card .spec-card { padding: 4px 12px; }
+    .course-item { padding: 12px; gap: 8px; }
     .ex-row { grid-template-columns: 1fr; gap: 2px; }
     .theme-btn .label { display: none; }
     .theme-btn { width: 40px; padding: 0; justify-content: center; }
@@ -405,9 +444,10 @@
       <section class="hero" aria-label="페이지 안내">
         <p class="eyebrow"><span aria-hidden="true">🔒</span> 비공개 개인 전용 · 검색 노출 차단</p>
         <h1>AI 설정 프롬프트 · 스킬 다운로드</h1>
-        <p class="lead">Claude와 ChatGPT에 한 번 붙여 넣어 두고 쓰는 <b>최종 설정 프롬프트 2종</b>과, Claude에 바로 올려 쓰는 <b>스킬 ZIP 7종</b>, 그리고 스킬마다 <b>상황별 실무 예시</b>를 한곳에 모았습니다. 프롬프트·예시는 복사 버튼 한 번으로, 스킬은 다운로드 버튼으로 가져갑니다.</p>
+        <p class="lead">Claude와 ChatGPT에 한 번 붙여 넣어 두고 쓰는 <b>최종 설정 프롬프트 2종</b>과, Claude에 바로 올려 쓰는 <b>스킬 ZIP 7종</b>, 그리고 스킬마다 <b>상황별 실무 예시</b>를 한곳에 모았습니다. 프롬프트·예시는 복사 버튼 한 번으로, 스킬은 다운로드 버튼으로 가져갑니다. 맨 아래 <b>06번</b>에는 처음 세팅할 때 필요한 <b>클로드 필수 세팅 4단계 패키지</b>를 정리했습니다.</p>
         <div class="hero-links">
           <a class="btn btn-primary" href="./index.html">← 허브로 돌아가기</a>
+          <a class="btn" href="#claude-setup">⚙️ 클로드 4단계 세팅</a>
           <a class="btn" href="./design-vault.html">🎨 디자인 보관함</a>
         </div>
       </section>
@@ -427,6 +467,7 @@
         <a href="#skills"><span class="toc-no" aria-hidden="true">03</span> Claude 스킬 ZIP 7종 다운로드</a>
         <a href="#examples"><span class="toc-no" aria-hidden="true">04</span> 상황별 실무 예시 (그대로 따라 하기)</a>
         <a href="#guide-v15"><span class="toc-no" aria-hidden="true">05</span> AI 업무 가이드 v1.5 (PNG · PDF)</a>
+        <a href="#claude-setup"><span class="toc-no" aria-hidden="true">06</span> 클로드 필수 세팅 4단계 패키지</a>
       </nav>
 
       <!-- ========== 01 Claude ========== -->
@@ -1050,6 +1091,179 @@
           <p class="fine">팁: AI 대화창에 이미지를 첨부할 때 모바일에서 깨져 보이면, 캡처 이미지 대신 이 <b>PNG 원본 파일</b>로 업로드하세요. <b>PDF</b>는 인쇄·메일 첨부용으로, 글자를 선택해 검색·복사할 수 있습니다. 이전 버전 <code>v1.4</code>·<code>v1.3</code>·<code>v1.2</code> PNG·PDF도 같은 <code>assets</code> 폴더에 그대로 보관합니다.</p>
         </div>
       </section>
+
+      <!-- ========== 06 클로드 필수 세팅 4단계 패키지 ========== -->
+      <section class="sec" id="claude-setup" aria-labelledby="claude-setup-title">
+        <div class="sec-head">
+          <span class="sec-no" aria-hidden="true">06</span>
+          <h2 id="claude-setup-title">클로드 필수 세팅 4단계 패키지</h2>
+        </div>
+        <p class="sec-desc">인스타그램 릴스(<b>@ai_easy_</b>)에서 소개된 <b>클로드 필수 세팅 4가지</b>를 Anthropic 공식 문서로 다시 확인해(2027-01-02) 순서대로 정리했습니다. ① 기억력 켜기 ② AI 말투 없애기 ③ 클로드 아카데미 무료 강의 ④ 챗GPT 기억 이사 순이며, 맨 아래 <a href="#monday-checklist">월요일 세팅용 체크리스트</a>만 따라 하면 됩니다.</p>
+
+        <!-- STEP 1 -->
+        <article class="step-card" id="setup-memory" aria-labelledby="setup-memory-title">
+          <div class="step-head">
+            <span class="step-badge" aria-hidden="true">STEP 1</span>
+            <h3 id="setup-memory-title">기억력 켜기</h3>
+          </div>
+          <p class="step-lead">Claude가 대화에서 내 취향과 일하는 방식을 기억하도록 켭니다. 켜 두면 다음 대화부터 "기억해 줘" 하지 않아도 알아서 이어서 씁니다.</p>
+          <div class="spec-card">
+            <dl class="specs">
+              <div><dt>최신 경로</dt><dd><code>Settings</code> → <code>Your Claude</code> (구버전 레이아웃은 <code>Settings</code> → <code>Memory</code>) → <code>Generate memory from chats</code> <b>ON</b></dd></div>
+              <div><dt>구버전 경로</dt><dd><code>Settings</code> → <code>Capabilities</code> → <code>Memory</code> <b>ON</b> (업데이트된 레이아웃의 구버전 기억은 <code>Settings</code> → <code>Your Claude</code> → <code>Generate memory from chat history</code>)</dd></div>
+              <div><dt>기본값</dt><dd>공식 도움말 기준 무료(Free)·Pro·Max·Ultra는 <b>기본 ON</b>입니다. 꺼져 있거나 한번 껐다면 위 경로에서 다시 켜면 됩니다.</dd></div>
+              <div><dt>주의</dt><dd>끌 때 나오는 <code>Reset memory</code>는 기존 기억을 영구히 지웁니다(되돌리기 불가). 잠깐 멈추려면 <code>Pause memory</code>를 고르세요.</dd></div>
+            </dl>
+          </div>
+          <p class="fine">공식 도움말 <b>Use Claude's chat search and memory</b> · support.claude.com/en/articles/11817273</p>
+        </article>
+
+        <!-- STEP 2 -->
+        <article class="step-card" id="setup-tone" aria-labelledby="setup-tone-title">
+          <div class="step-head">
+            <span class="step-badge" aria-hidden="true">STEP 2</span>
+            <h3 id="setup-tone-title">AI 말투 없애기 (문체 규칙 블록)</h3>
+          </div>
+          <p class="step-lead">번역투·기계적인 도입/맺음말·상투어·과한 이모지를 걷어 내고, 한국어 실무자가 동료에게 말하듯 자연스럽게 쓰도록 하는 짧은 문체 규칙입니다. <b>01 Claude 최종 설정 프롬프트 맨 아래에 그대로 덧붙이면</b> 됩니다. 문체만 따로 바꾸고 싶으면 이 블록만 <code>Instructions</code>에 넣어도 되고, ChatGPT 맞춤 지침 끝에 붙여도 그대로 통합니다.</p>
+          <div class="prompt-card">
+            <div class="prompt-head">
+              <div class="prompt-title">
+                <h3>문체 규칙 블록</h3>
+                <span class="char-pill" id="toneCount">444자 · 공백 포함</span>
+              </div>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="tonePrompt" data-kind="tone" data-label="문체 규칙 복사" aria-label="AI 말투 없애기 문체 규칙 블록 복사">
+                <span aria-hidden="true">📋</span><span class="copy-label">문체 규칙 복사</span>
+              </button>
+            </div>
+            <pre class="prompt-code" id="tonePrompt" tabindex="0" aria-label="AI 말투 없애기 문체 규칙 블록 전문">아래 문체 규칙은 모든 답변에 적용해 줘.
+
+- 한국어 실무자가 동료에게 말하듯 자연스러운 문장으로 써. 영어를 직역한 번역투("~하는 것이 중요합니다", "당신의 ~", "~에 대해 알아보겠습니다")를 쓰지 마.
+- 인사말·도입부·맺음말을 붙이지 마. "좋은 질문이에요", "결론부터 말씀드리면", "도움이 되셨길 바랍니다", "궁금한 점이 있으면 언제든 물어보세요" 같은 상투어는 금지야.
+- 이모지는 정말 필요한 곳에만 1개 이하로 쓰고, 느낌표·과장어("완벽한", "혁신적인", "놀라운")는 쓰지 마.
+- 핵심을 첫 문장에 두고, 문단은 2~3문장으로 짧게 끊어. "먼저·다음으로·마지막으로"로 기계적으로 나누지 마.
+- 같은 말을 표현만 바꿔 반복하지 마. 목록·굵게 표시는 정말 나열이 필요할 때만 써.
+- 존댓말은 "해요"체로 통일하고, 답변 끝에 질문을 습관적으로 덧붙이지 마.</pre>
+          </div>
+        </article>
+
+        <!-- STEP 3 -->
+        <article class="step-card" id="setup-academy" aria-labelledby="setup-academy-title">
+          <div class="step-head">
+            <span class="step-badge" aria-hidden="true">STEP 3</span>
+            <h3 id="setup-academy-title">클로드 아카데미 무료 공식 강의</h3>
+          </div>
+          <p class="step-lead">Anthropic이 직접 운영하는 무료 강의 사이트입니다. <b>로그인 없이 카탈로그 열람</b>이 가능하고, 무료 Claude 계정으로 로그인하면 진도가 저장되고 <b>수료 배지</b>를 받을 수 있습니다. 유료 플랜이나 회사 계정은 필요 없습니다. 수료 배지는 레슨을 다 보는 것만으로는 주어지지 않고 코스의 퀴즈를 통과해야 나옵니다.</p>
+          <div class="step-actions">
+            <a class="btn btn-primary" href="https://academy.claude.com/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> 클로드 아카데미 열기</a>
+            <a class="btn" href="https://academy.claude.com/courses" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> 전체 코스 목록</a>
+          </div>
+          <span class="mini-label">추천 코스 4개 · 추천순</span>
+          <ol class="course-list">
+            <li class="course-item">
+              <span class="course-rank" aria-hidden="true">1</span>
+              <div class="course-body">
+                <a class="course-title" href="https://academy.claude.com/courses/claude-101" target="_blank" rel="noopener noreferrer">Claude 101 <span aria-hidden="true">↗</span></a>
+                <p class="course-meta">9 lessons · 1 quiz · 1.5 hr · 완료 배지</p>
+                <p class="course-why">처음 쓰는 클로드의 기본 기능을 가장 빠르게 훑는 입문 코스라 1순위입니다.</p>
+              </div>
+            </li>
+            <li class="course-item">
+              <span class="course-rank" aria-hidden="true">2</span>
+              <div class="course-body">
+                <a class="course-title" href="https://academy.claude.com/courses/introduction-to-agent-skills" target="_blank" rel="noopener noreferrer">Introduction to agent skills <span aria-hidden="true">↗</span></a>
+                <p class="course-meta">6 lessons · 1 hr</p>
+                <p class="course-why">업로드해 둔 스킬 7종이 언제, 어떻게 자동으로 불리는지 이해하기 좋습니다.</p>
+              </div>
+            </li>
+            <li class="course-item">
+              <span class="course-rank" aria-hidden="true">3</span>
+              <div class="course-body">
+                <a class="course-title" href="https://academy.claude.com/courses/give-claude-the-right-context" target="_blank" rel="noopener noreferrer">Give Claude the right context <span aria-hidden="true">↗</span></a>
+                <p class="course-meta">11 lessons · 1 quiz · 2 hr · 완료 배지</p>
+                <p class="course-why">프롬프트와 자료 등 맥락을 넣는 법을 다뤄, 업무 문서와 함께 쓸 때 도움이 됩니다.</p>
+              </div>
+            </li>
+            <li class="course-item">
+              <span class="course-rank" aria-hidden="true">4</span>
+              <div class="course-body">
+                <a class="course-title" href="https://academy.claude.com/courses/ai-fluency-framework-foundations" target="_blank" rel="noopener noreferrer">AI Fluency: Framework and foundations <span aria-hidden="true">↗</span></a>
+                <p class="course-meta">14 lessons · 1 quiz · 4 hr · 완료 배지</p>
+                <p class="course-why">AI와 일하는 기본 틀(4D 프레임워크)을 잡는 코스로 분량이 가장 길어 시간 여유 있을 때 들으면 좋습니다.</p>
+              </div>
+            </li>
+          </ol>
+          <p class="fine">공식 확인처: academy.claude.com (홈) · academy.claude.com/courses (전체 코스) · academy.claude.com/help/faq (FAQ) — 로그인 없이 카탈로그 열람, 무료 Claude 계정 로그인 시 진도 저장·수료 배지 · 코스 정보 확인일 2027-01-02</p>
+        </article>
+
+        <!-- STEP 4 -->
+        <article class="step-card" id="setup-import" aria-labelledby="setup-import-title">
+          <div class="step-head">
+            <span class="step-badge" aria-hidden="true">STEP 4</span>
+            <h3 id="setup-import-title">챗GPT 기억 이사 (기억 내보내기 프롬프트)</h3>
+          </div>
+          <p class="step-lead">다른 AI에 쌓인 기억을 Claude로 옮기는 공식 기능입니다. <b>개인 ChatGPT 계정</b>의 기억만 옮긴다는 점이 가장 중요합니다.</p>
+          <div class="spec-card">
+            <dl class="specs">
+              <div><dt>공식 페이지</dt><dd><a href="https://claude.com/import-memory" target="_blank" rel="noopener noreferrer">claude.com/import-memory <span aria-hidden="true">↗</span></a></dd></div>
+              <div><dt>공식 경로</dt><dd>Claude <code>Settings</code> → <code>Your Claude</code> (구버전 레이아웃은 <code>Settings</code> → <code>Memory</code>) → <code>Import</code> → 내보내기 결과 붙여넣기 → <code>Add to memory</code> → <b>최대 24시간 안에 반영</b></dd></div>
+              <div><dt>순서</dt><dd>① 아래 프롬프트를 <b>개인 ChatGPT</b> 대화창에 붙여 넣고 ② 받은 결과를 확인·정리한 뒤 ③ Claude의 <code>Import</code> 입력 칸에 붙여 넣고 <code>Add to memory</code>를 누릅니다.</dd></div>
+              <div><dt>참고</dt><dd>실험 기능이라 일부 항목은 반영되지 않을 수 있습니다. 옮겨지는 것은 대화 내용이 아니라 선호·맥락이고, Claude의 기억은 업무 관련 주제 중심으로 저장됩니다.</dd></div>
+            </dl>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-head">
+              <div class="prompt-title">
+                <h3>공식 내보내기 프롬프트 · 영문 원문</h3>
+                <span class="char-pill">Anthropic 지원 문서 12123587</span>
+              </div>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="memoryExportEn" data-kind="memory" data-label="영문 복사" aria-label="챗GPT 기억 내보내기 프롬프트 영문 원문 복사">
+                <span aria-hidden="true">📋</span><span class="copy-label">영문 복사</span>
+              </button>
+            </div>
+            <pre class="prompt-code" id="memoryExportEn" tabindex="0" aria-label="챗GPT 기억 내보내기 프롬프트 영문 원문">I'm moving to another service and need to export my data. List every memory you have stored about me, as well as any context you've learned about me from past conversations. Output everything in a single code block so I can easily copy it. Format each entry as: [date saved, if available] - memory content. Make sure to cover all of the following — preserve my words verbatim where possible: Instructions I've given you about how to respond (tone, format, style, 'always do X', 'never do Y'). Personal details: name, location, job, family, interests. Projects, goals, and recurring topics. Tools, languages, and frameworks I use. Preferences and corrections I've made to your behavior. Any other stored context not covered above. Do not summarize, group, or omit any entries. After the code block, confirm whether that is the complete set or if any remain.</pre>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-head">
+              <div class="prompt-title">
+                <h3>같은 프롬프트 · 한국어판</h3>
+              </div>
+              <button class="copy-btn copy-btn-sm" type="button" data-copy="memoryExportKo" data-kind="memory" data-label="한국어 복사" aria-label="챗GPT 기억 내보내기 프롬프트 한국어판 복사">
+                <span aria-hidden="true">📋</span><span class="copy-label">한국어 복사</span>
+              </button>
+            </div>
+            <pre class="prompt-code" id="memoryExportKo" tabindex="0" aria-label="챗GPT 기억 내보내기 프롬프트 한국어판">저는 다른 서비스로 옮기려고 합니다. 제 데이터를 내보내야 하니, 저에 대해 저장해 둔 모든 기억과 과거 대화에서 배운 제 맥락을 모두 나열해 주세요. 쉽게 복사할 수 있도록 전체 내용을 코드 블록 하나에 담아 출력해 주세요. 각 항목은 [저장 날짜(있으면)] - 기억 내용 형식으로 적어 주세요. 아래 항목을 빠짐없이 다뤄 주세요 — 가능하면 제가 쓴 표현을 그대로 살려 주세요: 답변 방식(말투, 형식, 스타일, '항상 X를 해라', 'Y는 절대 하지 마라')에 대해 제가 준 지침. 개인 정보: 이름, 거주지, 직업, 가족, 관심사. 프로젝트, 목표, 반복되는 주제. 제가 쓰는 도구, 언어, 프레임워크. 제가 요청해 바로잡은 선호와 수정 사항. 그 밖에 저장된 맥락. 요약하거나 묶거나 일부를 빼지 말아 주세요. 코드 블록 뒤에는 이게 전부인지, 남은 항목이 있는지 확인해 주세요.</pre>
+          </div>
+
+          <div class="callout">
+            <div class="callout-head">
+              <span class="badge badge-warn">필수 주의</span>
+              <h3>회사 ChatGPT 기억은 개인 Claude 계정에 절대 그대로 옮기지 마세요</h3>
+            </div>
+            <ul class="checks">
+              <li><b>개인 계정 기억만</b> — 회사·업무용 ChatGPT 계정에는 업무 내용과 내부 정보가 섞여 있을 수 있으니 내보내기 자체를 하지 않습니다.</li>
+              <li><b>붙이기 전에 확인</b> — 내보낸 결과에서 민감정보(연락처·계정·주소·거래처 정보), 회사 내부 내용, 낡은 항목을 지우고 나서 Claude에 붙여 넣습니다.</li>
+              <li><b>가져온 뒤 점검</b> — 기억은 개별 항목으로 저장되니, <code>Settings</code> → <code>Your Claude</code>의 기억 패널에서 무엇이 들어왔는지 확인합니다.</li>
+            </ul>
+          </div>
+        </article>
+
+        <div class="callout" id="monday-checklist">
+          <div class="callout-head">
+            <span class="badge">월요일 세팅용 체크리스트</span>
+            <h3>2027-01-04(월) 개인 Claude 계정 세팅 순서</h3>
+          </div>
+          <ol class="steps">
+            <li><b>개인 Claude 로그인</b> — claude.ai에 개인 계정으로 로그인합니다. 비밀번호는 채팅의 <b>보안 카드</b>로만 입력하고 이 페이지·메모·파일에는 적지 않습니다.</li>
+            <li><b>기억력 ON (1단계)</b> — <code>Settings</code> → <code>Your Claude</code> → <code>Generate memory from chats</code>를 켭니다. (구버전: <code>Settings</code> → <code>Capabilities</code> → <code>Memory</code>)</li>
+            <li><b>기본 프롬프트 + 문체 규칙 (2단계)</b> — <a href="#claude">01 Claude 최종 설정 프롬프트</a>의 <b>전문 복사</b>를 <code>Instructions</code>에 붙여 넣고, 그 아래에 <a href="#setup-tone">문체 규칙 블록</a>을 이어 붙입니다.</li>
+            <li><b>스킬 ZIP 7종 업로드</b> — <a href="#skills">03 스킬</a>의 ZIP 7종을 <code>Customize</code> → <code>Skills</code> → <code>Add</code> → <code>Upload skill</code>로 하나씩 올리고 켭니다.</li>
+            <li><b>(선택) 개인 ChatGPT 기억 이사 (4단계)</b> — <a href="#setup-import">4단계</a>의 프롬프트로 <b>개인 계정</b> 기억만 내보내고, 민감정보를 지운 뒤 Claude의 <code>Import</code>에 붙여 넣습니다.</li>
+          </ol>
+          <p class="fine">1~4번을 마치면 <a href="#examples">04 상황별 실무 예시</a>의 복붙 예시로 스킬이 자동으로 불리는지 바로 시험해 볼 수 있습니다. (선택) 3단계 아카데미는 여유 있을 때 <code>Claude 101</code>부터 들으면 됩니다.</p>
+        </div>
+      </section>
     </main>
 
     <footer>
@@ -1139,16 +1353,16 @@
       var resetTimer = null;
       var kind = button.getAttribute('data-kind') || 'prompt';
       var resetText = button.getAttribute('data-label') || '전문 복사';
-      var okMsg = kind === 'example'
-        ? '예시 요청을 복사했어요. AI 대화창에 붙여 넣으세요.'
-        : (kind === 'guide'
-          ? '안내문을 복사했어요. AI 대화창에 이미지와 함께 붙여 넣으세요.'
-          : '프롬프트를 복사했어요. 설정 칸에 붙여 넣으세요.');
-      var failMsg = kind === 'example'
-        ? '복사에 실패했어요. 예시 문장을 길게 눌러 직접 복사해 주세요.'
-        : (kind === 'guide'
-          ? '복사에 실패했어요. 안내문을 길게 눌러 직접 복사해 주세요.'
-          : '복사에 실패했어요. 프롬프트를 길게 눌러 직접 복사해 주세요.');
+      var msgs = {
+        example: ['예시 요청을 복사했어요. AI 대화창에 붙여 넣으세요.', '복사에 실패했어요. 예시 문장을 길게 눌러 직접 복사해 주세요.'],
+        guide: ['안내문을 복사했어요. AI 대화창에 이미지와 함께 붙여 넣으세요.', '복사에 실패했어요. 안내문을 길게 눌러 직접 복사해 주세요.'],
+        tone: ['문체 규칙을 복사했어요. Claude 지침 맨 아래에 붙여 넣으세요.', '복사에 실패했어요. 문체 규칙을 길게 눌러 직접 복사해 주세요.'],
+        memory: ['기억 내보내기 프롬프트를 복사했어요. 개인 ChatGPT 대화창에 붙여 넣으세요.', '복사에 실패했어요. 프롬프트를 길게 눌러 직접 복사해 주세요.'],
+        prompt: ['프롬프트를 복사했어요. 설정 칸에 붙여 넣으세요.', '복사에 실패했어요. 프롬프트를 길게 눌러 직접 복사해 주세요.']
+      };
+      var pair = msgs[kind] || msgs.prompt;
+      var okMsg = pair[0];
+      var failMsg = pair[1];
       button.addEventListener('click', function () {
         var target = document.getElementById(button.getAttribute('data-copy'));
         if (!target) return;
