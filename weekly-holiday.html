@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>주휴수당 계산기 — 2026·2027 최저임금 알바 월급 계산 | 담백한 노트</title>
-  <meta name="description" content="시급·주당 근무일수·1일 근무시간·개근 여부를 입력하면 주휴수당 발생 여부와 주휴수당, 주급(주휴 포함·제외), 월 예상 급여(4.345주 기준), 3.3% 원천징수 참고 금액을 계산합니다. 2026년 최저임금 10,320원·2027년 10,700원 기준.">
+  <meta name="description" content="시급·주당 근무일수·1일 근무시간·개근 여부를 입력하면 주휴수당 발생 여부와 주휴수당, 주급(주휴 포함·제외), 월 예상 급여(4.345주 기준), 3.3% 원천징수 참고 금액을 계산합니다. 2027년 최저임금 10,700원 기준이며 2026년 10,320원도 선택할 수 있습니다.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://plain-notes.github.io/weekly-holiday.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="담백한 노트">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="주휴수당 계산기 — 2026·2027 최저임금 알바 월급 계산 | 담백한 노트">
-  <meta property="og:description" content="주휴수당 발생 여부와 주급·월 예상 급여를 바로 계산합니다. 2026년 최저임금 10,320원·2027년 10,700원 기준.">
+  <meta property="og:description" content="주휴수당 발생 여부와 주급·월 예상 급여를 바로 계산합니다. 2027년 최저임금 10,700원 기준.">
   <meta property="og:url" content="https://plain-notes.github.io/weekly-holiday.html">
   <meta property="og:image" content="https://plain-notes.github.io/assets/img/og-default.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="주휴수당 계산기 — 주휴수당·알바 월급 계산 | 담백한 노트">
-  <meta name="twitter:description" content="주 15시간 이상·개근이면 주휴수당 발생. 주급과 월 예상 급여를 2026·2027 최저임금 기준으로 계산합니다.">
+  <meta name="twitter:description" content="주 15시간 이상·개근이면 주휴수당 발생. 주급과 월 예상 급여를 2027년 최저임금 10,700원 기준으로 계산합니다.">
   <meta name="twitter:image" content="https://plain-notes.github.io/assets/img/og-default.png">
   <meta name="theme-color" content="#f7f6f2">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -57,7 +57,7 @@
       <div class="page-head">
         <nav class="crumbs" aria-label="현재 위치"><a href="index.html">홈</a><span>/</span><span>주휴수당 계산기</span></nav>
         <h1>주휴수당 · 알바 월급 계산기</h1>
-        <p class="lead">시급과 주당 근무일수·1일 근무시간을 입력하면 주휴수당 발생 여부, 주휴수당, 주급(주휴 포함·제외), 월 예상 급여(4.345주 기준)를 바로 계산합니다. 2026년 최저임금 10,320원, 2027년 최저임금 10,700원을 버튼으로 불러올 수 있습니다.</p>
+        <p class="lead">시급과 주당 근무일수·1일 근무시간을 입력하면 주휴수당 발생 여부, 주휴수당, 주급(주휴 포함·제외), 월 예상 급여(4.345주 기준)를 바로 계산합니다. 2027년 최저임금 10,700원(2026년 10,320원)을 버튼으로 불러올 수 있습니다.</p>
       </div>
 
       <section class="section" aria-label="주휴수당 계산">
@@ -69,7 +69,7 @@
             <div class="field">
               <label for="wage">시급</label>
               <div class="input-unit">
-                <input id="wage" type="number" inputmode="numeric" min="0" step="10" value="10320" autocomplete="off">
+                <input id="wage" type="number" inputmode="numeric" min="0" step="10" value="10700" autocomplete="off">
                 <span class="unit">원 / 시간</span>
               </div>
               <div class="preset-row" role="group" aria-label="최저임금 빠른 선택">
@@ -177,7 +177,7 @@
           <h3>계산식</h3>
           <ul>
             <li><strong>주휴시간(1일 소정근로시간)</strong> = 주 소정근로시간 ÷ 통상근로자의 1주 소정근로일수(5일). 주 40시간 이상이면 8시간으로 봅니다. (통상근로자가 주 5일·1일 8시간 근무하는 사업장을 가정. 주 6일제 사업장은 통상근로자 소정근로일수 6일로 나눕니다.)</li>
-            <li><strong>주휴수당</strong> = 주휴시간 × 시급. 예: 주 5일·1일 8시간(40시간), 시급 10,320원 → 8시간 × 10,320원 = 82,560원.</li>
+            <li><strong>주휴수당</strong> = 주휴시간 × 시급. 예: 주 5일·1일 8시간(40시간), 시급 10,700원 → 8시간 × 10,700원 = 85,600원.</li>
             <li><strong>월 예상 급여</strong> = (주 소정근로 임금 + 주휴수당) × 4.345주. 4.345는 365일 ÷ 7일 ÷ 12개월로, 주 40시간 근무자의 월 환산 기준시간 209시간(주 40시간 + 주휴 8시간 = 48시간 × 4.345 ≈ 208.6시간)과 거의 같습니다.</li>
             <li>시급제·일급제는 시급에 주휴수당이 포함된 것으로 보지 않으므로 별도로 계산해 지급해야 합니다. 월급제는 월급에 주휴수당이 포함된 것으로 봅니다.</li>
           </ul>
@@ -301,7 +301,7 @@
 
     var WEEKS_PER_MONTH = 4.345; // 365 ÷ 7 ÷ 12
     var WITHHOLD_RATE = 0.033;   // 사업소득 원천징수 (소득세 3% + 지방소득세 0.3%)
-    var MIN_WAGE_2026 = 10320;   // 고용노동부고시 제2025-47호 (2027년 10,700원은 preset 버튼·안내 문구 참고)
+    var MIN_WAGE_2027 = 10700;   // 고용노동부고시 제2026-60호 (2027.1.1.~12.31. 적용, 2026년 10,320원은 preset 버튼·연혁 참고)
 
     function num(id) {
       var n = parseFloat(document.getElementById(id).value);
@@ -378,9 +378,9 @@
       }
 
       // 최저임금 안내
-      if (wage < MIN_WAGE_2026) {
+      if (wage < MIN_WAGE_2027) {
         show('minWageNotice', true);
-        setText('minWageText', '입력한 시급 ' + fmt(wage) + '은 2026년 최저임금 ' + fmt(MIN_WAGE_2026) + '보다 낮습니다. 최저임금에 미달하는 임금은 무효이며 최저임금 이상을 지급해야 합니다.');
+        setText('minWageText', '입력한 시급 ' + fmt(wage) + '은 2027년 최저임금 ' + fmt(MIN_WAGE_2027) + '보다 낮습니다. 최저임금에 미달하는 임금은 무효이며 최저임금 이상을 지급해야 합니다.');
       }
 
       // 연장근로 안내
